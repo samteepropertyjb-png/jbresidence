@@ -3,12 +3,18 @@
 Check GitHub main and this file before starting any new article. Confirm the title, path and latest main commit with Sam before writing. The GitHub main branch is the source of truth; this file is a publishing record, not a substitute for checking branch status.
 
 ## Latest article
+- Title: Can a Singaporean Buy JB Property Under RM 1M? Forest City SFZ vs Medini vs State-Approved Condos
+- Path: /articles/singaporean-buy-jb-property-under-rm1m
+- Date: 2026-12-10
+- Status: Committed to main; live deployment to be verified
+
+## Previous articles (recent)
+- Title: JB Elevated ART (e-ART) & RTS Link: Which Property Areas Actually Benefit?
+- Path: /articles/jb-elevated-art-rts-property-impact
+- Date: 2026-12-10
 - Title: Forest City MM2H: Buy a Property, Retire Somewhere Else?
 - Path: /articles/forest-city-sfz-mm2h-retirement-strategy
 - Date: 2026-10-21
-- Status: Committed to main; live deployment to be verified
-
-## Previous article
 - Title: Sunway Iskandar vs Eco Botanic Semi-D: Which Is Better for Own Stay?
 - Path: /articles/sunway-iskandar-vs-eco-botanic-semi-d
 - Date: 2026-10-21
