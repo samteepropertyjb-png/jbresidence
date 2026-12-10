@@ -564,3 +564,10 @@ Sam approved publication on 7 October 2026. The article was added to the article
 
 - **Cloudflare Dashboard (`thejbresidence.com`, `Security → Settings → Bot traffic`):** Disabled **Enable Bot Preference Sync** (Managed `robots.txt` override) and set **Training** and **Agents** to **Allow (do not block)**.
 - **Live production verification (10 Dec 2026):** `https://thejbresidence.com/robots.txt` now serves the clean site file (`User-agent: *` / `Allow: /` / `Sitemap: https://thejbresidence.com/sitemap.xml`) with zero AI/search crawler disallows. Both Priority 4 pages (`jb-condo-vs-landed-investment-2026` and `iskandar-puteri-landed-property-guide-2026`) also verified live with updated Johor State Authority consent and RM 2M landed wording.
+
+
+## 2026-12-10 — Priority 5 orphan articles & under-linked project pages fixed (Sam approved)
+
+- Added natural contextual links across the 3 area hubs (`jb-town.html`, `iskandar-puteri.html`, `forest-city.html`) and 8 high-traffic/relevant articles (`medini-iskandar-2026`, `medini-condo-guide-2026`, `walk-to-ciq-vs-walk-to-rts-jb-condo`, `sunway-city-vs-horizon-hills-vs-eco-botanic`, `international-schools-iskandar-puteri-2026`, `retiring-iskandar-puteri-golf-healthcare`, `iskandar-puteri-landed-property-guide-2026`, `is-forest-city-worth-buying-2026`).
+- Result (excluding `/articles` and `/projects` directories): `/projects/verte-medini` 0 → 3, `/projects/aethera-residences` 1 → 4, `/projects/mbw-bay` 1 → 3; all 10 previously orphaned articles now have 2–4 contextual inbound links each. Zero broken internal links across all 11 modified files.
+- **Next action:** Verify live production deployment after Cloudflare Pages builds, then optionally complete Priority 6 (consolidate legacy `main-v3.98.js`, confirm 2 PropertyGuru links, update `llms.txt` and `LATEST_ARTICLE.md`).
