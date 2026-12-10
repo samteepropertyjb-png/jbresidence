@@ -558,3 +558,9 @@ Sam approved publication on 7 October 2026. The article was added to the article
 - **`jb-condo-vs-landed-investment-2026.html`:** Removed inaccurate claim that foreigners can buy strata condos above RM 1M *"without state approval"*. Clarified that both RM 1M+ strata and RM 2M+ landed in designated international zones require Johor State Authority consent under Section 433B of the National Land Code (PTG Johor), plus 8% MOT stamp duty and 3% state levy (min RM 30k). Linked to `/articles/singaporean-buying-property-jb-guide` and upgraded closing CTA to the concrete budget/options offer.
 - **`iskandar-puteri-landed-property-guide-2026.html`:** Resolved internal contradiction between line 89 (RM 1M) and line 90 (RM 2M); aligned to Johor's general RM 2M landed threshold in designated international zones and corrected "EPU" references to Johor State Authority consent (PTG Johor). Linked to `/articles/singaporean-buying-property-jb-guide`.
 - **Next action:** Sam to disable Cloudflare Managed `robots.txt` AI/search-crawler blocks (Priority 3) in Cloudflare Dashboard (*Security → Bots*), then verify `https://thejbresidence.com/robots.txt` live.
+
+
+## 2026-12-10 — Priority 3 Cloudflare AI crawlers unblocked & Priority 4 verified live
+
+- **Cloudflare Dashboard (`thejbresidence.com`, `Security → Settings → Bot traffic`):** Disabled **Enable Bot Preference Sync** (Managed `robots.txt` override) and set **Training** and **Agents** to **Allow (do not block)**.
+- **Live production verification (10 Dec 2026):** `https://thejbresidence.com/robots.txt` now serves the clean site file (`User-agent: *` / `Allow: /` / `Sitemap: https://thejbresidence.com/sitemap.xml`) with zero AI/search crawler disallows. Both Priority 4 pages (`jb-condo-vs-landed-investment-2026` and `iskandar-puteri-landed-property-guide-2026`) also verified live with updated Johor State Authority consent and RM 2M landed wording.
