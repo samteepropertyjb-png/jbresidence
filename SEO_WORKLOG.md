@@ -598,3 +598,9 @@ Sam approved publication on 7 October 2026. The article was added to the article
 - Fact note: the prices, unit counts and completion dates come from a third-party agent page that cites the developer's price list. Sam should confirm them against the current WM Senibong price list before promoting the pages.
 - Merged to `main` (`fa744da`) and verified live on 2026-12-14: both project URLs return 200 with the new content. `/projects`, `js/main.js`, the Kews article, `sitemap.xml` and the new images all serve the updated versions.
 - Next action: request indexing in GSC, and track impressions for "the kews", "kew green" and "kew woods" queries.
+
+## 2026-12-14 — The Kews pages: floor plans first (Sam requested)
+
+- Sam prefers the floor plan over the exterior render because the layout matters more to buyers. On both Kews pages, a house type card now leads with its floor plan (tap to open full size), and the exterior render becomes a small thumbnail.
+- Only two plans are public: Pine (Kew Green) and Maple A5 (Kew Woods). The other 15 types keep the render with a "Floor plan on request" tag until Sam provides the brochure plans.
+- The page generator is saved as `tools/build-the-kews-pages.py`. To add a plan: save `photos/the-kews/<name>-floor-plan.jpg`, set `plan=` on that house type, and rerun the script.
