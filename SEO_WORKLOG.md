@@ -596,4 +596,5 @@ Sam approved publication on 7 October 2026. The article was added to the article
 - Developer renders saved to `photos/the-kews/`, with 720w WebP copies made by `tools/make-responsive-images.py`. That run also filled the missing `img-r/photos/investment-2026` copies.
 - Registered both pages in `js/main.js`, `js/main-v3.98.js`, the `projects.html` static cards and `sitemap.xml`. Linked both from `/articles/the-kews-iskandar-puteri-landed-near-second-link`, in the body and the related cards, with `dateModified` set to 2026-12-14.
 - Fact note: the prices, unit counts and completion dates come from a third-party agent page that cites the developer's price list. Sam should confirm them against the current WM Senibong price list before promoting the pages.
-- Next action: merge to `main`, verify both URLs live, request indexing in GSC, and track impressions for "the kews", "kew green" and "kew woods" queries.
+- Merged to `main` (`fa744da`) and verified live on 2026-12-14: both project URLs return 200 with the new content. `/projects`, `js/main.js`, the Kews article, `sitemap.xml` and the new images all serve the updated versions.
+- Next action: request indexing in GSC, and track impressions for "the kews", "kew green" and "kew woods" queries.
