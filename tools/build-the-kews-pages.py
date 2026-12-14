@@ -25,17 +25,18 @@ CSS += """
     .rg-faq a, .rg-sam-copy a:not(.rg-btn), .rg-related a { color: var(--rg-blue); }
     .rg-related { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 34px; }
     .rg-related a { display: block; padding: 20px 22px; border: 1px solid #d8e5ec; border-radius: 12px; background: #fff; color: var(--rg-navy); font-weight: 700; text-decoration: none; line-height: 1.45; }
-    .rg-plan-media { grid-column: 2; position: relative; display: flex; align-items: center; justify-content: center; min-height: 440px; padding: 28px; background: #fff; border-left: 1px solid #d8e5ec; }
+    .rg-plan-media { grid-column: 2; position: relative; display: flex; flex-direction: column; justify-content: center; gap: 16px; min-height: 440px; padding: 60px 28px 22px; background: #fff; border-left: 1px solid #d8e5ec; }
     .rg-plan-link { display: block; width: 100%; cursor: zoom-in; }
     .rg-plan-link img { width: 100%; height: auto; display: block; }
     .rg-plan-tag { position: absolute; top: 16px; left: 16px; padding: 6px 11px; border-radius: 999px; background: var(--rg-navy); color: #fff; font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
-    .rg-plan-thumb { position: absolute; right: 16px; bottom: 16px; width: 150px; border: 3px solid #fff; border-radius: 8px; box-shadow: 0 8px 22px rgba(16,40,63,.22); }
-    .rg-plan-hint { position: absolute; left: 16px; bottom: 16px; color: var(--rg-muted); font-size: .74rem; }
+    .rg-plan-foot { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+    .rg-plan-thumb { width: 130px; flex: none; border-radius: 8px; box-shadow: 0 6px 18px rgba(16,40,63,.18); }
+    .rg-plan-hint { color: var(--rg-muted); font-size: .78rem; }
     .rg-img-wrap { grid-column: 2; position: relative; }
     .rg-img-wrap .rg-product-image { grid-column: auto; height: 100%; }
     .rg-img-wrap .rg-plan-tag { background: rgba(16,40,63,.85); }
-    @media (max-width: 900px) { .rg-plan-media, .rg-img-wrap { grid-column: 1; grid-row: 1; border-left: 0; border-bottom: 1px solid #d8e5ec; } .rg-plan-media { min-height: 0; padding: 52px 14px 14px; } }
-    @media (max-width: 640px) { .rg-plan-thumb { width: 96px; right: 10px; bottom: 10px; } .rg-plan-hint { display: none; } }
+    @media (max-width: 900px) { .rg-plan-media, .rg-img-wrap { grid-column: 1; grid-row: 1; border-left: 0; border-bottom: 1px solid #d8e5ec; } .rg-plan-media { min-height: 0; padding: 56px 14px 16px; } }
+    @media (max-width: 640px) { .rg-plan-thumb { width: 92px; } }
     .rg-related a span { display: block; margin-top: 6px; color: var(--rg-muted); font-size: .84rem; font-weight: 400; }"""
 
 WA = 'https://wa.me/601156348518?text='
@@ -59,8 +60,8 @@ def product(p, precinct):
         media = (f'<div class="rg-plan-media"><span class="rg-plan-tag">Floor plan</span>'
                  f'<a class="rg-plan-link" href="{plan}" target="_blank" rel="noopener" aria-label="Open the {esc(p["name"])} floor plan in full size">'
                  f'<img src="{plan}" alt="{esc(alt)} ground and first floor plan" loading="lazy" decoding="async"></a>'
-                 f'<span class="rg-plan-hint">Tap the plan to enlarge</span>'
-                 f'<img class="rg-plan-thumb" src="/img-r/photos/the-kews/{p["img"]}-720.webp" alt="{esc(alt)} exterior, developer artist impression" loading="lazy" decoding="async"></div>')
+                 f'<div class="rg-plan-foot"><span class="rg-plan-hint">Tap the plan to enlarge. Exterior shown on the right.</span>'
+                 f'<img class="rg-plan-thumb" src="/img-r/photos/the-kews/{p["img"]}-720.webp" alt="{esc(alt)} exterior, developer artist impression" loading="lazy" decoding="async"></div></div>')
     else:
         media = (f'<div class="rg-img-wrap"><img class="rg-product-image" {img(p["img"], alt + " - developer artist impression")}>'
                  f'<span class="rg-plan-tag">Floor plan on request</span></div>')
@@ -92,30 +93,30 @@ PROJECTS = {
   types_title='Nine house types. Two phases.',
   types_intro='Start with the space your family needs. Kew Green 1 is link homes only. Kew Green 2 adds a wider link home, cluster homes and semi-detached homes. Land size describes the lot; built-up describes the house. Tap a floor plan to enlarge it, or ask Sam for the plan of any other type.',
   phases=[
-   ('Kew Green 1', 'Pine, Fir & Elm · 171 link homes · expected completion October 2027', [
+   ('Kew Green 1', 'Pine, Fir & Elm · 171 link homes · RM1,063,000 – RM2,099,000 · expected completion October 2027', [
     dict(name='Pine', img='kew-green-pine', plan='kew-green-pine-floor-plan', label="20' × 70' · Double-storey link",
          specs=[('Published price', 'From RM1,063,000'), ('Land size', "20' × 70'"), ('Built-up', '2,003 sq ft'), ('Bedrooms / bathrooms', '4 / 4'), ('Units', '55')],
          note='The entry point to Kew Green. A ground-floor bedroom with its own bathroom sits beside the kitchen, useful for a parent or helper. Three bedrooms and a family area upstairs.'),
-    dict(name='Fir', img='kew-green-fir', label="22' × 80' · Double-storey link",
+    dict(name='Fir', img='kew-green-fir', plan='kew-green-fir-floor-plan', label="22' × 80' · Double-storey link",
          specs=[('Price', 'Ask Sam'), ('Land size', "22' × 80'"), ('Built-up', '2,581 sq ft'), ('Bedrooms / bathrooms', '4 / 4'), ('Units', '77')],
-         note="A wider and deeper lot than Pine, with more built-up space on the same four-bedroom plan, including the ground-floor bedroom."),
-    dict(name='Elm', img='kew-green-elm', label="22' × 90' · Three-storey link",
-         specs=[('Price', 'Ask Sam'), ('Land size', "22' × 90'"), ('Built-up', '3,433 sq ft'), ('Bedrooms', '4'), ('Units', '39')],
-         note='Three floors. Bedrooms on the ground and first floors, and a separate top-floor entertainment level with its own bathroom and balcony.'),
+         note="A wider and deeper lot than Pine. Bedroom 4 and its bathroom are on the ground floor near the foyer, with the kitchen and patio at the back. Three bedrooms and a family area upstairs."),
+    dict(name='Elm', img='kew-green-elm', plan='kew-green-elm-floor-plan', label="22' × 90' · Three-storey link",
+         specs=[('Price', 'Ask Sam'), ('Land size', "22' × 90'"), ('Built-up', '3,433 sq ft'), ('Bedrooms / bathrooms', '4 / 6'), ('Units', '39')],
+         note='Three floors. Bedroom 4 is on the ground floor at the front. The master bedroom and two more bedrooms are on the first floor. The second floor is an entertainment area with its own bathroom and balcony.'),
    ]),
    ('Kew Green 2', 'Palm, Cassia, Oak & Birch · expected completion September 2028', [
     dict(name='Palm', img='kew-green-palm', label="24' × 70' · Double-storey link",
-         specs=[('Published price', 'RM1,397,000 – RM1,891,000'), ('Land size', "24' × 70'"), ('Built-up', '2,497 sq ft'), ('Bedrooms / bathrooms', '4 / 4'), ('Units', '16')],
+         specs=[('Published price', 'RM1,397,000 – RM1,891,000'), ('Land size', "24' × 70'"), ('Built-up', 'Ask Sam'), ('Bedrooms', '4'), ('Units', '16')],
          note="A 24' frontage, wider than the Kew Green 1 link homes, with two store rooms, a patio and an upstairs balcony."),
     dict(name='Cassia', img='kew-green-cassia', label="34' × 75' · Double-storey cluster",
-         specs=[('Published price', 'RM1,655,000 – RM2,198,000'), ('Land size', "34' × 75'"), ('Built-up', '2,710 sq ft (2,787 sq ft with balcony)'), ('Bedrooms / bathrooms', '4 / 4')],
+         specs=[('Published price', 'RM1,655,000 – RM2,198,000'), ('Land size', "34' × 75'"), ('Built-up', '2,710 sq ft (2,787 sq ft with balcony)'), ('Bedrooms / bathrooms', 'Ask Sam'), ('Units', '76')],
          note='A cluster home with a wet and dry kitchen and a ground-floor bedroom. A balcony version adds space off the first-floor family area.'),
     dict(name='Oak', img='kew-green-oak-basement', label="39'–45' × 90' · Three-storey semi-D",
-         specs=[('Published price (Oak & Birch)', 'RM2,648,000 – RM3,814,000'), ('Land size', "39' / 40' / 45' × 90'"), ('Built-up', '4,679 sq ft (4,975 sq ft with basement)'), ('Bedrooms / bathrooms', '6 / 6 (6 / 7 with basement)')],
-         note='The largest Kew Green home. Six bedrooms, a powder room and a wide frontage. Six units come with a basement level that adds a junior master suite and an entertainment area opening to a garden patio.'),
+         specs=[('Published price (Oak & Birch)', 'RM2,648,000 – RM3,814,000'), ('Land size', "39' / 40' / 45' × 90'"), ('Built-up', '4,679 sq ft (4,975 sq ft with basement)'), ('Bedrooms / bathrooms', 'Ask Sam')],
+         note='The largest Kew Green home, with a powder room and a wide frontage. Six units come with a basement level that adds a junior master suite and an entertainment area opening to a garden patio.'),
     dict(name='Birch', img='kew-green-birch', label="39' × 90'/120' · Double-storey semi-D",
-         specs=[('Published price (Oak & Birch)', 'RM2,648,000 – RM3,814,000'), ('Land size', "39' × 90' or 39' × 120'"), ('Built-up', '3,660 – 4,091 sq ft'), ('Bedrooms', '4 – 5')],
-         note='A two-storey semi-D in two sizes. The larger plan adds a ground-floor bedroom and an upstairs family area.'),
+         specs=[('Published price (Oak & Birch)', 'RM2,648,000 – RM3,814,000'), ('Land size', "39' × 90' or 39' × 120'"), ('Built-up', '3,660 – 4,091 sq ft'), ('Bedrooms / bathrooms', 'Ask Sam')],
+         note='A two-storey semi-D in two lot depths, 90 ft and 120 ft. The deeper lot gives a much larger backyard.'),
    ]),
   ],
   fac_img='kew-green-guardhouse', fac_alt='Kew Green guarded entrance, developer artist impression',
@@ -151,18 +152,18 @@ PROJECTS = {
   types_title='Eight house types. Two phases.',
   types_intro='Kew Woods 1 is terrace homes. Kew Woods 2 adds a larger Cedar terrace, cluster homes and the two-unit Redwood link bungalow. Land size describes the lot; built-up describes the house. Tap a floor plan to enlarge it, or ask Sam for the plan of any other type.',
   phases=[
-   ('Kew Woods 1', 'Maple & Cedar terrace homes · expected completion January 2029', [
+   ('Kew Woods 1', 'Maple & Cedar terrace homes · 163 units · expected completion January 2029', [
     dict(name='Maple (Type A5)', img='kew-woods-maple-a5', plan='kew-woods-maple-a5-floor-plan', label="20' × 70' · Double-storey terrace",
-         specs=[('Published price', 'From RM1,222,000'), ('Land size', "20' × 70'"), ('Built-up', '2,137 sq ft'), ('Bedrooms / bathrooms', '4 / 4'), ('Units', '62')],
+         specs=[('Published price', 'RM1,222,000 – RM1,725,000'), ('Land size', "20' × 70'"), ('Built-up', '2,137 sq ft'), ('Bedrooms / bathrooms', '4 / 4'), ('Units', '62')],
          note='The entry point to Kew Woods. A ground-floor bedroom with its own bathroom beside the kitchen, and three bedrooms plus a family area upstairs.'),
-    dict(name='Maple (Type A4)', img='kew-woods-maple-a4', label="22' × 70' · Double-storey terrace",
-         specs=[('Price', 'Ask Sam'), ('Land size', "22' × 70'"), ('Built-up', '2,350 sq ft'), ('Bedrooms / bathrooms', '4 / 4'), ('Units', '28')],
+    dict(name='Maple (Type A4)', img='kew-woods-maple-a4', plan='kew-woods-maple-a4-floor-plan', label="22' × 70' · Double-storey terrace",
+         specs=[('Published price', 'RM1,344,000 – RM1,688,000'), ('Land size', "22' × 70'"), ('Built-up', '2,350 sq ft'), ('Bedrooms / bathrooms', '4 / 4'), ('Units', '28')],
          note="The wider version of Maple, with the same four-bedroom plan, more built-up space and a rear garden terrace."),
-    dict(name='Cedar (Type A3)', img='kew-woods-cedar-a3', label="22' × 70' · Three-storey terrace",
-         specs=[('Price', 'Ask Sam'), ('Land size', "22' × 70'"), ('Built-up', '3,156 sq ft'), ('Bedrooms / bathrooms', '4 / 4'), ('Units', '53')],
-         note='Three floors on a 22\' lot. A ground-floor bedroom, three en-suite bedrooms on the first floor and a family area away from the bedrooms.'),
-    dict(name='Cedar (Type A1)', img='kew-woods-cedar-a1', label="22' × 100' · Three-storey terrace",
-         specs=[('Price', 'Ask Sam'), ('Land size', "22' × 100'"), ('Built-up', '4,256 – 4,311 sq ft'), ('Bedrooms / bathrooms', '5 / 5'), ('Units', '20')],
+    dict(name='Cedar (Type A3)', img='kew-woods-cedar-a3', plan='kew-woods-cedar-a3-floor-plan', label="22' × 70' · Three-storey terrace",
+         specs=[('Published price', 'RM1,599,000 – RM2,012,000'), ('Land size', "22' × 70'"), ('Built-up', '3,156 – 3,183 sq ft'), ('Bedrooms / bathrooms', '5 / 5'), ('Units', '53')],
+         note='Three floors on a 22\' lot. A ground-floor bedroom beside the kitchen, three bedrooms and a family area on the first floor, and a second-floor junior master suite with a rumpus area.'),
+    dict(name='Cedar (Type A1)', img='kew-woods-cedar-a1', plan='kew-woods-cedar-a1-floor-plan', label="22' × 100' · Three-storey terrace",
+         specs=[('Published price', 'RM2,130,000 – RM2,538,000'), ('Land size', "22' × 100'"), ('Built-up', '4,256 – 4,311 sq ft'), ('Bedrooms / bathrooms', '5 / 5'), ('Units', '20')],
          note='The largest Cedar, on a deep 100 ft lot. A courtyard and wet and dry kitchen downstairs, and a private second-floor junior master suite with its own rumpus room and pantry.'),
    ]),
    ('Kew Woods 2', 'Cedar A2, Acacia, Banyan & Redwood · expected completion April 2029', [
@@ -295,7 +296,7 @@ def build(d):
         <a href="/articles/iskandar-puteri-landed-property-by-budget-2026">Iskandar Puteri landed property by budget<span>Set your price range first</span></a>
       </div>
     </div></section>
-    <section class="rg-cta"><div class="rg-wrap rg-cta-inner"><p class="rg-eyebrow">Latest project information</p><h2 class="rg-section-title">{d["cta_title"]}</h2><p>Tell me your budget and your goal (own stay or investment). I will send you 2–3 house types that fit, the current price and a rough all-in cost breakdown.</p><a class="rg-btn" href="{wa(d["wa_main"])}" target="_blank" rel="noopener">Ask for latest prices &amp; available units</a><p class="rg-fineprint">Prices, sizes, unit counts and completion dates are based on published project information and are indicative only. Availability, promotions and final pricing must be confirmed against the developer's latest price list and sale and purchase agreement. Developer: WM Senibong (developing company Kews Senibong Sdn Bhd). Images are developer artist impressions for illustration only.</p></div></section>
+    <section class="rg-cta"><div class="rg-wrap rg-cta-inner"><p class="rg-eyebrow">Latest project information</p><h2 class="rg-section-title">{d["cta_title"]}</h2><p>Tell me your budget and your goal (own stay or investment). I will send you 2–3 house types that fit, the current price and a rough all-in cost breakdown.</p><a class="rg-btn" href="{wa(d["wa_main"])}" target="_blank" rel="noopener">Ask for latest prices &amp; available units</a><p class="rg-fineprint">Prices, sizes, unit counts and completion dates are based on published project information and are indicative only. Availability, promotions and final pricing must be confirmed against the developer's latest price list and sale and purchase agreement. Developer: WM Senibong (developing company Kews Senibong Sdn Bhd). Kew Green 1 and Kew Woods 1 details follow the developer's approved brochures (advertisement and sales permits 30871-1/12-2027/1107(N)-(S) and 30871-3/02-2029/0144(N)-(S)). Images and floor plans are developer material for illustration only.</p></div></section>
   </main>
   <footer class="footer"><div class="wrap"><div class="footer-top"><div><div class="footer-brand">THE JB RESIDENCE <span>| Property Guide</span></div><p class="footer-tagline">Helping families choose a Johor home that fits the way they actually live.</p></div><div class="footer-cols"><div class="footer-col"><div class="footer-col-head">Areas</div><a href="/jb-town">JB Town</a><a href="/iskandar-puteri">Iskandar Puteri</a><a href="/forest-city">Forest City</a></div><div class="footer-col"><div class="footer-col-head">Explore</div><a href="/projects">Projects</a><a href="/articles">Buyer Guides</a><a href="/about-sam-tee">About Sam</a></div><div class="footer-col"><div class="footer-col-head">Contact</div><a href="{wa(f"Hi Sam, I'm interested in The Kews {n}. Can we have a chat?")}" target="_blank" rel="noopener">WhatsApp Sam</a><a href="https://www.youtube.com/@SamTeeJBProperty" target="_blank" rel="noopener">YouTube</a><a href="https://www.facebook.com/samteejb/" target="_blank" rel="noopener">Facebook</a></div></div></div><div class="footer-bottom"><span>&copy; The JB Residence. Sam Tee, Property Advisor · REN 80322.</span></div></div></footer>
   <a class="rg-float" href="{wa(f"Hi Sam, I'm interested in The Kews {n}.")}" target="_blank" rel="noopener" aria-label="Ask Sam about The Kews {n} on WhatsApp">WA</a>

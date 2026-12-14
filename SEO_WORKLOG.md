@@ -604,3 +604,12 @@ Sam approved publication on 7 October 2026. The article was added to the article
 - Sam prefers the floor plan over the exterior render because the layout matters more to buyers. On both Kews pages, a house type card now leads with its floor plan (tap to open full size), and the exterior render becomes a small thumbnail.
 - Only two plans are public: Pine (Kew Green) and Maple A5 (Kew Woods). The other 15 types keep the render with a "Floor plan on request" tag until Sam provides the brochure plans.
 - The page generator is saved as `tools/build-the-kews-pages.py`. To add a plan: save `photos/the-kews/<name>-floor-plan.jpg`, set `plan=` on that house type, and rerun the script.
+
+## 2026-12-14 — The Kews pages: 7 developer floor plans added and facts checked against Sam's brochures
+
+- Sam uploaded three brochures: Kew Green Phase 1 & 2 (internal PropNex deck with the developer brochure pages), Kew Green Phase 2 & Phase 1 Bumi release (internal), and the Kew Woods 1 developer loose sheet.
+- Added clean floor plans for Pine, Fir and Elm (Kew Green 1) and Maple A4/A5 and Cedar A1/A3 (Kew Woods 1), cropped from the developer brochure pages and excluding the permit/spec text. The Phase 2 plans (Palm, Cassia, Oak, Birch) in the deck are watermarked "PropNex / Not For Public Circulation", so they were **not** used. Kew Woods 2 plans were not provided.
+- Corrections from the approved brochures (permits 30871-1/12-2027/1107(N)-(S) and 30871-3/02-2029/0144(N)-(S)): Elm has 6 bathrooms; Cedar A3 is 5 bed / 5 bath and 3,156–3,183 sq ft; Fir and Elm have bedroom 4 at the front of the ground floor. Added official price ranges: Kew Green 1 RM1,063,000–RM2,099,000; Maple A5 RM1,222,000–1,725,000; Maple A4 RM1,344,000–1,688,000; Cedar A3 RM1,599,000–2,012,000; Cedar A1 RM2,130,000–2,538,000.
+- Kew Green 2 conflict: the internal sheet gives Palm 2,880 sq ft (Jie Ling: 2,497) and different bedroom/bathroom counts for Cassia, Oak and Birch. These fields now say "Ask Sam" until Sam confirms them with the developer's Phase 2 brochure.
+- Internal-only information (commission, booking cheques, discounts, bank contacts, waitlist link) was not published.
+- Moved the exterior thumbnail below each plan so it no longer covers 3-floor plans on mobile.

@@ -1065,7 +1065,7 @@ const EXTENDED_PROJECTS = [
       { type: 'Pine (link)', size: '20\' x 70\' land · 2,003 sq ft built-up' },
       { type: 'Fir (link)', size: '22\' x 80\' land · 2,581 sq ft built-up' },
       { type: 'Elm (3-storey link)', size: '22\' x 90\' land · 3,433 sq ft built-up' },
-      { type: 'Palm (link)', size: '24\' x 70\' land · 2,497 sq ft built-up' },
+      { type: 'Palm (link)', size: '24\' x 70\' land' },
       { type: 'Cassia (cluster)', size: '34\' x 75\' land · 2,710–2,787 sq ft built-up' },
       { type: 'Oak (3-storey semi-D)', size: '39–45\' x 90\' land · 4,679–4,975 sq ft built-up' },
       { type: 'Birch (semi-D)', size: '39\' x 90\'/120\' land · 3,660–4,091 sq ft built-up' },
@@ -1091,7 +1091,7 @@ const EXTENDED_PROJECTS = [
     unit_types: [
       { type: 'Maple A5 (terrace)', size: '20\' x 70\' land · 2,137 sq ft built-up' },
       { type: 'Maple A4 (terrace)', size: '22\' x 70\' land · 2,350 sq ft built-up' },
-      { type: 'Cedar A3 (3-storey terrace)', size: '22\' x 70\' land · 3,156 sq ft built-up' },
+      { type: 'Cedar A3 (3-storey terrace)', size: '22\' x 70\' land · 3,156–3,183 sq ft built-up' },
       { type: 'Cedar A1 (3-storey terrace)', size: '22\' x 100\' land · 4,256–4,311 sq ft built-up' },
       { type: 'Cedar A2 (3-storey terrace)', size: '22\' x 80\' land · 3,659–3,702 sq ft built-up' },
       { type: 'Acacia (cluster)', size: '34\' x 70\' land · 2,895 sq ft built-up' },
