@@ -33,25 +33,69 @@ CSS += """
     .rg-related a span { display: block; margin-top: 6px; color: var(--rg-muted); font-size: .84rem; font-weight: 400; }
     .rg-hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
     .rg-btn-ghost { background: rgba(255,255,255,.14); color: #fff; border: 1px solid rgba(255,255,255,.55); box-shadow: none; }
-    /* Project intro */
+    /* Project intro, brochure palette */
+    .kt-b { --b-sage: #87917f; --b-sage-d: #6c7766; --b-clay: #86432f; --b-char: #3b3f42; --b-sand: #cdcbbd; --b-cream: #f2ece2; }
+    .kt-serif { font-family: 'Cormorant Garamond', 'Libre Baskerville', serif; font-weight: 500; letter-spacing: -.01em; }
+    .kt-about { background: var(--b-cream); }
+    .kt-about .rg-eyebrow { color: var(--b-clay); }
+    .kt-about .kt-about-copy a { color: var(--b-clay) !important; text-underline-offset: 3px; }
+    .kt-about .rg-section-title { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(2.3rem, 4.6vw, 3.9rem); line-height: 1.05; color: var(--b-char); }
     .kt-about-grid { display: grid; grid-template-columns: 1.25fr .75fr; gap: 56px; align-items: start; }
-    .kt-about-copy p:not(.rg-eyebrow) { margin: 18px 0 0; color: var(--rg-muted); font-size: 1rem; line-height: 1.8; }
-    .kt-facts { padding: 26px 26px 18px; border-radius: 16px; background: var(--rg-navy); color: #fff; }
-    .kt-facts h3 { margin: 0 0 8px; font-family: 'Libre Baskerville', serif; font-size: 1.15rem; }
+    .kt-about-copy p:not(.rg-eyebrow) { margin: 18px 0 0; color: #55524c; font-size: 1rem; line-height: 1.85; }
+    .kt-facts { position: relative; overflow: hidden; padding: 30px 28px 20px; border-radius: 6px; background: #4a2f20 url('../photos/the-kews/brochure-wood-texture.jpg') center / cover; color: #f6efe4; box-shadow: 0 24px 50px rgba(59,40,28,.28); }
+    .kt-facts::before { content: ''; position: absolute; inset: 0; background: linear-gradient(160deg, rgba(40,24,14,.55), rgba(40,24,14,.78)); }
+    .kt-facts > * { position: relative; }
+    .kt-facts h3 { margin: 0 0 10px; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 1.8rem; }
     .kt-facts dl { margin: 0; }
-    .kt-facts div { padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,.14); }
+    .kt-facts div { padding: 12px 0; border-bottom: 1px solid rgba(246,239,228,.18); }
     .kt-facts div:last-child { border-bottom: 0; }
-    .kt-facts dt { color: var(--rg-sky); font-size: .68rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .kt-facts dt { color: #e3c9a6; font-size: .66rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
     .kt-facts dd { margin: 4px 0 0; font-size: .95rem; line-height: 1.5; }
-    .kt-points { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 48px; }
-    .kt-point { padding: 24px; border: 1px solid #d8e5ec; border-radius: 14px; background: #fff; }
-    .kt-point b { display: block; color: var(--rg-blue); font-size: 1.6rem; font-family: 'Libre Baskerville', serif; line-height: 1.1; }
-    .kt-point h3 { margin: 10px 0 0; color: var(--rg-navy); font-size: 1.02rem; }
-    .kt-point p { margin: 8px 0 0; color: var(--rg-muted); font-size: .9rem; line-height: 1.65; }
-    .kt-dev { display: grid; grid-template-columns: 1fr auto; gap: 24px 40px; align-items: center; margin-top: 18px; padding: 26px 28px; border-radius: 14px; background: #eef5f8; }
-    .kt-dev h3 { margin: 0; color: var(--rg-navy); font-size: 1.05rem; }
-    .kt-dev p { margin: 8px 0 0; color: var(--rg-muted); font-size: .92rem; line-height: 1.7; }
-    .kt-point h3, .kt-dev h3, .rg-location h3, .kt-nearby h3 { font-family: 'DM Sans', system-ui, sans-serif; font-weight: 700; letter-spacing: 0; }
+    .kt-points { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 56px; border-radius: 6px; overflow: hidden; box-shadow: 0 24px 50px rgba(59,63,66,.14); }
+    .kt-point { position: relative; padding: 34px 30px 32px; color: #f6efe4; min-height: 250px; }
+    .kt-point:nth-child(1) { background: var(--b-sage); }
+    .kt-point:nth-child(2) { background: var(--b-clay); }
+    .kt-point:nth-child(3) { background: var(--b-char); }
+    .kt-point:nth-child(4) { background: var(--b-sand); color: var(--b-char); }
+    .kt-point:nth-child(5) { background: #4a2f20 url('../photos/the-kews/brochure-wood-texture.jpg') center / cover; }
+    .kt-point:nth-child(5)::before { content: ''; position: absolute; inset: 0; background: rgba(40,24,14,.45); }
+    .kt-point:nth-child(6) { background: var(--b-sage-d); }
+    .kt-point > * { position: relative; }
+    .kt-ico { display: grid; place-items: center; width: 54px; height: 54px; border: 1px solid currentColor; border-radius: 50%; opacity: .95; }
+    .kt-ico svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+    .kt-point b { display: block; margin-top: 20px; font-family: 'Cormorant Garamond', serif; font-size: 2.6rem; font-weight: 500; line-height: 1; }
+    .kt-point h3 { margin: 10px 0 0; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; }
+    .kt-point p { margin: 10px 0 0; font-size: .9rem; line-height: 1.65; opacity: .88; }
+    .kt-dev { display: grid; grid-template-columns: 1fr auto; gap: 24px 40px; align-items: center; margin-top: 24px; padding: 30px 32px; border-radius: 6px; background: var(--b-char); color: #f6efe4; }
+    .kt-dev h3 { margin: 0; font-family: 'Cormorant Garamond', serif !important; font-weight: 500 !important; font-size: 1.7rem; }
+    .kt-dev p { margin: 8px 0 0; color: rgba(246,239,228,.78); font-size: .92rem; line-height: 1.75; }
+    .kt-dev .rg-btn { background: var(--b-sand); color: var(--b-char); box-shadow: none; }
+    /* Brochure-style spreads */
+    .kt-spreads { background: var(--b-cream); }
+    .kt-spread { display: grid; grid-template-columns: 1.45fr 1fr; min-height: 520px; }
+    .kt-spread:nth-child(even) { grid-template-columns: 1fr 1.45fr; }
+    .kt-spread:nth-child(even) .kt-spread-img { order: 2; }
+    .kt-spread-img { position: relative; overflow: hidden; background: #ddd; }
+    .kt-spread-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .kt-spread-img small { position: absolute; left: 14px; bottom: 10px; color: rgba(255,255,255,.85); font-size: .7rem; text-shadow: 0 1px 4px rgba(0,0,0,.6); }
+    .kt-spread-copy { display: flex; flex-direction: column; justify-content: center; padding: 64px clamp(28px, 5vw, 72px); color: #f6efe4; }
+    .kt-spread-copy .rg-eyebrow { color: inherit; opacity: .75; }
+    .kt-spread-copy h2 { margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(2.1rem, 3.6vw, 3.2rem); line-height: 1.05; }
+    .kt-spread-copy p { margin: 18px 0 0; max-width: 460px; font-size: .98rem; line-height: 1.8; opacity: .9; }
+    .kt-spread-copy img { width: min(100%, 420px); margin-top: 26px; border-radius: 2px; box-shadow: 0 14px 30px rgba(0,0,0,.25); }
+    .kt-c-sage { background: var(--b-sage); } .kt-c-clay { background: var(--b-clay); } .kt-c-char { background: var(--b-char); } .kt-c-sage-d { background: var(--b-sage-d); }
+    .kt-c-sand { background: var(--b-sand); color: var(--b-char) !important; }
+    .kt-spread-note { margin: 0; padding: 18px 20px; text-align: center; color: #6b665d; font-size: .8rem; }
+    .kt-b .rg-location { background: var(--b-char); }
+    .kt-b .rg-location .rg-eyebrow, .kt-b .kt-dist strong { color: #e3c9a6; }
+    .kt-b .rg-location .rg-section-title { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(2.2rem, 4.2vw, 3.5rem); line-height: 1.08; }
+    @media (max-width: 900px) {
+      .kt-spread, .kt-spread:nth-child(even) { grid-template-columns: 1fr; min-height: 0; }
+      .kt-spread:nth-child(even) .kt-spread-img { order: 0; }
+      .kt-spread-img { aspect-ratio: 16 / 10; }
+      .kt-spread-copy { padding: 36px 24px 40px; }
+    }
+    .kt-dev h3, .rg-location h3, .kt-nearby h3 { font-family: 'DM Sans', system-ui, sans-serif; font-weight: 700; letter-spacing: 0; }
     .rg-location h3 { font-size: 1.05rem; }
     /* Interactive site plan */
     .kt-explore { background: #fff; }
@@ -134,6 +178,7 @@ CSS += """
     @media (max-width: 1000px) {
       .kt-about-grid, .kt-loc-grid { grid-template-columns: 1fr; gap: 32px; }
       .kt-points { grid-template-columns: repeat(2, 1fr); }
+      .kt-point { min-height: 0; }
       .kt-cards { grid-template-columns: repeat(2, 1fr); }
       .kt-nearby { grid-template-columns: repeat(2, 1fr); }
       .kt-detail { grid-template-columns: 1fr; }
@@ -242,6 +287,14 @@ def card(p):
             f'<span class="kt-card-body"><strong>{p["name"]}</strong><small>{p["label"]}</small>'
             f'<span class="kt-card-meta">{meta}</span><span class="kt-card-cta">View layout →</span></span></button>')
 
+def spread(color, eyebrow, title, image, alt, text, inset=None):
+    ins = ''
+    if inset:
+        ins = f'<img src="/img-r/photos/the-kews/{inset[0]}-720.webp" alt="{esc(inset[1])}" loading="lazy" decoding="async">'
+    big = f'../photos/the-kews/{image}.jpg'
+    return (f'<article class="kt-spread"><div class="kt-spread-img"><img src="/img-r/photos/the-kews/{image}-720.webp" srcset="/img-r/photos/the-kews/{image}-720.webp 720w, {big} 1600w" sizes="(max-width: 900px) 100vw, 60vw" alt="{esc(alt)}" loading="lazy" decoding="async"><small>Artist\'s impression</small></div>'
+            f'<div class="kt-spread-copy kt-c-{color}"><p class="rg-eyebrow">{eyebrow}</p><h2>{title}</h2><p>{text}</p>{ins}</div></article>')
+
 def detail(p, precinct, total):
     specs = ''.join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in p['specs'] if 'price' not in k.lower())
     msg = f"Hi Sam, please send me the latest price, floor plan and available units for {precinct} {p['name']} at The Kews."
@@ -282,14 +335,24 @@ FAQ_DEV = ('WM Senibong, through its developing company Kews Senibong Sdn Bhd. I
 FAQ_FOREIGN = ('Foreigners can buy landed homes in Johor, but each purchase needs Johor State Authority consent and must meet the state\'s minimum price rules for that property type. '
                'Rules are reviewed from time to time, so I check the exact unit before you book. See my <a href="/articles/singaporean-buying-property-jb-guide">Singaporean buyer guide to JB property</a> for the full cost and approval steps.')
 
+ICONS = {
+    'home': '<path d="M4 11 12 4l8 7v9H4z"/><path d="M9.5 20v-5.5h5V20"/>',
+    'golf': '<path d="M8 20V3l9 4-9 4"/><ellipse cx="11" cy="20.5" rx="7" ry="1.5"/>',
+    'bridge': '<path d="M2 17h20M2 10.5c4 0 6-4.5 10-4.5s6 4.5 10 4.5M5 17v-6M19 17v-6M9 17v-8M15 17v-8M12 17V7"/>',
+    'shield': '<path d="M12 3 5 6v5.5c0 4.6 3 7.8 7 9.5 4-1.7 7-4.9 7-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/>',
+    'family': '<circle cx="6.5" cy="7" r="2.3"/><circle cx="17.5" cy="7" r="2.3"/><circle cx="12" cy="11.5" r="1.8"/><path d="M2.5 20c0-3.3 1.8-6 4-6s4 2.7 4 6M13.5 20c0-3.3 1.8-6 4-6s4 2.7 4 6M9.8 20c0-2.2 1-3.8 2.2-3.8s2.2 1.6 2.2 3.8"/>',
+    'tree': '<path d="M12 3c-3.2 0-5.5 2.6-5.5 5.6S8.8 14 12 14s5.5-2.4 5.5-5.4S15.2 3 12 3z"/><path d="M12 14v4.5"/><path d="M3 20.5c1.5 1 3 1 4.5 0s3-1 4.5 0 3 1 4.5 0 3-1 4.5 0"/>',
+}
+def icon(k): return f'<span class="kt-ico" aria-hidden="true"><svg viewBox="0 0 24 24">{ICONS[k]}</svg></span>'
+
 def points(fac_title, fac_text):
     return [
-        ('Freehold', 'Freehold title', 'Every home in both phases is freehold, according to the developer\'s approved advertisements.'),
-        ('100 m', 'Next to Senibong Golf Club', 'The golf club is listed at 100 m away, so the township has a green, open setting.'),
-        ('5 km', 'Near the Second Link', 'The brochure map shows about 5 km to the Second Link checkpoint through the Coastal Highway Southern Link.'),
-        ('Gated', 'Guarded entry', 'The developer says secure entry points manage local traffic, visitor registration and neighbourhood surveillance.'),
-        ('3 gen', 'Built for multi-generation families', 'Most house types have a bedroom on the ground floor for parents or a helper, and the 3-storey plans give a whole floor to a junior master or master suite.'),
-        ('Club', fac_title, fac_text),
+        ('home', 'Freehold', 'Freehold title', 'Every home in both phases is freehold, according to the developer\'s approved advertisements.'),
+        ('golf', '100 m', 'Next to Senibong Golf Club', 'The golf club is listed at 100 m away, so the township has a green, open setting.'),
+        ('bridge', '5 km', 'Near the Second Link', 'The brochure map shows about 5 km to the Second Link checkpoint through the Coastal Highway Southern Link.'),
+        ('shield', 'Gated', 'Guarded entry', 'The developer says secure entry points manage local traffic, visitor registration and neighbourhood surveillance.'),
+        ('family', '3 gen', 'Built for multi-generation families', 'Most house types have a bedroom on the ground floor for parents or a helper, and the 3-storey plans give a whole floor to a junior master or master suite.'),
+        ('tree', 'Club', fac_title, fac_text),
     ]
 
 PROJECTS = {
@@ -341,6 +404,16 @@ PROJECTS = {
          specs=[('Land size', "39' × 90' or 39' × 120'"), ('Built-up', '3,660 – 4,091 sq ft'), ('Bedrooms / bathrooms', '5 / 6 + powder room'), ('Units', '12')],
          note='A two-storey semi-D on a 90 ft or 120 ft deep lot. Bedroom 5 is on the ground floor; the master bedroom and three more bedrooms are upstairs. The plan shows both versions.'),
    ]),
+  ],
+  spreads=[
+   ('sage', 'Township life', 'Inspired by living well.', 'kews-vision-lifestyle', 'The Kews lake, pool and clubhouse surrounded by homes, developer artist impression',
+    'The Kews is planned around an easy, healthy outdoor life. The developer lists swimming pools, an outdoor gym and a clubhouse, plus playgrounds, open lawns and a community pavilion, all close to home.'),
+   ('char', 'Security', 'A safe and connected community.', 'kews-vision-safety', 'The Kews security gatehouse at the entrance, developer artist impression',
+    'Secure entry points manage local traffic, visitor registration and neighbourhood surveillance, so children can play outside and you can leave home with peace of mind.'),
+   ('sand', 'Parks', 'Calm green spaces, minutes from the city.', 'kews-vision-convenience', 'The Kews park with lawns, flower beds and a playground, developer artist impression',
+    'Parks with winding paths, lawns and a playground give the township a calm feel. Medini, EduCity and the Second Link are still a short drive away.'),
+   ('clay', 'Sustainability', 'Designed for a sustainable future.', 'kews-vision-sustainable', 'The Kews pond and park between rows of homes, developer artist impression',
+    'The developer plans green spaces and eco-friendly housing designs across The Kews, for a healthier and greener place to live.'),
   ],
   fac_img='kew-green-guardhouse', fac_alt='Kew Green guarded entrance, developer artist impression',
   fac_title='Guarded entry and township facilities.',
@@ -415,6 +488,18 @@ PROJECTS = {
          note='The largest home at Kew Woods, with gardens on both sides. Downstairs: a bedroom with its own bathroom, a powder room and a wet and dry kitchen. Two bedrooms, a junior master suite and a family area are on the first floor, and the whole second floor is the master suite with a rumpus area, pantry and balcony. Only two units are being built.'),
    ]),
   ],
+  spreads=[
+   ('char', 'Arrival', 'The Main Entrance.', 'brochure-main-entrance', 'Kew Woods main entrance and guardhouse, developer artist impression',
+    'Kew Woods has its own guarded main entrance, designed with clean lines and natural textures. The developer says secure entry points manage traffic, visitor registration and neighbourhood surveillance.'),
+   ('clay', 'Facilities', 'The Clubhouse.', 'brochure-clubhouse-pool', 'Kew Woods clubhouse and swimming pool, developer artist impression',
+    'The clubhouse sits beside a swimming pool at the heart of Kew Woods. Inside is a fully equipped gym with floor-to-ceiling windows that look over the pool.', ('brochure-clubhouse-gym', 'Kew Woods clubhouse gym overlooking the pool, developer artist impression')),
+   ('sage', 'Nature', 'By The Pond.', 'brochure-by-the-pond', 'Kew Woods three-storey homes facing the pond, developer artist impression',
+    'Some homes face a pond, with walking paths and planting along the water. It is a quiet place to relax and unwind at the end of the day.'),
+   ('sand', 'Parks', 'Parks &amp; Recreation.', 'brochure-central-park', 'Kew Woods central park with paths, pavilion and clubhouse, developer artist impression',
+    'A central park runs through the middle of the precinct. It has walking paths, pavilions and a children\'s playground, set in about two acres of woodland.'),
+   ('sage-d', 'Inside the home', 'Peace, Privacy &amp; Privilege.', 'brochure-living-room', 'Kew Woods living and dining area opening to the garden, developer artist impression',
+    'The interiors are designed for space, light and nature. Large openings bring in natural light and cross ventilation, and the living areas open to the greenery outside.'),
+  ],
   fac_img='township-aerial', fac_alt='The Kews township park and pool, developer artist impression',
   fac_title='A central park, clubhouse and guarded entrance.',
   facilities=['Central park with walking paths, pavilions and a children\'s playground', 'Clubhouse with a swimming pool', 'Fully equipped gym that overlooks the pool', 'Pond-side homes and green spaces', 'Guarded main entrance'],
@@ -458,7 +543,8 @@ def build(d):
     pills = ''.join(f'<span class="rg-pill">{p}</span>' for p in d['pills'])
     about = ''.join(f'<p>{t}</p>' for t in d['about'])
     facts = ''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a, b in d['facts'])
-    pts = ''.join(f'<div class="kt-point"><b>{a}</b><h3>{b}</h3><p>{c}</p></div>' for a, b, c in points(*d['fac_point']))
+    pts = ''.join(f'<div class="kt-point">{icon(i)}<b>{a}</b><h3>{b}</h3><p>{c}</p></div>' for i, a, b, c in points(*d['fac_point']))
+    spreads = ''.join(spread(*x) for x in d['spreads'])
     facs = ''.join(f'<li>{f}</li>' for f in d['facilities'])
     take = ''.join(f'<p>{t}</p>' for t in d['take'])
     faq = '\n        '.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in d['faq'])
@@ -504,7 +590,7 @@ def build(d):
 {CSS}
   </style>
 </head>
-<body>
+<body class="kt-b">
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MZJ9L88" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <nav class="nav">
     <a href="/" class="nav-brand">THE JB RESIDENCE <span>| Property Guide</span></a>
@@ -539,11 +625,7 @@ def build(d):
       <p class="kt-map-cap"><span>{d["site_cap"]} <span class="kt-swipe">Swipe sideways to see the whole plan.</span></span><a href="../photos/the-kews/{d["site_plan"]}.jpg" target="_blank" rel="noopener">Open the site plan in full size</a></p>{groups}
       <div class="kt-details">{details}</div>
     </div></section>
-    <section class="rg-lifestyle"><img {img("township-clubhouse-pool", "The Kews township clubhouse and swimming pool, developer artist impression")}><div class="rg-wrap"><div class="rg-lifestyle-content"><p class="rg-eyebrow">The Kews township</p><h2 class="rg-section-title">A freehold garden township with pools, parks and lawns.</h2><p class="rg-intro">{n} is one of two landed precincts at The Kews. The developer plans swimming pools, an outdoor gym, a clubhouse, playgrounds, open lawns and a community pavilion.</p></div></div></section>
-    <section class="rg-section"><div class="rg-wrap rg-split">
-      <div class="rg-split-media"><img {img(d["fac_img"], d["fac_alt"])}></div>
-      <div><p class="rg-eyebrow">Facilities</p><h2 class="rg-section-title">{d["fac_title"]}</h2><ul class="rg-list">{facs}</ul><p class="rg-intro">Final facility designs, locations and access rules follow the developer's approved plans.</p></div>
-    </div></section>
+    <section class="kt-spreads" aria-label="Life at The Kews {n}">{spreads}<p class="kt-spread-note">Images are developer artist's impressions. Final facility designs, locations and access rules follow the developer's approved plans.</p></section>
     <section class="rg-section rg-location" id="location"><div class="rg-wrap">
       <p class="rg-eyebrow">Location &amp; accessibility</p><h2 class="rg-section-title">Tanjung Kupang, about 5 km from the Second Link checkpoint.</h2><p class="rg-intro">{LOC_INTRO}</p>
       <div class="kt-loc-grid">
