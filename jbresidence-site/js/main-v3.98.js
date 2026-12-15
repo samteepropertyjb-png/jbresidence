@@ -996,7 +996,7 @@ const EXTENDED_PROJECTS = [
   {
     slug: 'sanubari', area: 'Other JB Areas', project_name: "Sanubari @ Bandar Dato' Onn",
     tagline: "Freehold 20' x 70' smart-home terrace houses with rooftop solar panels, gated security & clubhouse",
-    price_range: 'From RM1,228,700 (KPKT)',
+    price_range: 'From RM1,073,000',
     tenure: 'Freehold · Individual Title',
     commute_note: "3 min to AEON Mall Bandar Dato' Onn · 7 min to KPJ BDO · ~20 min to JB CIQ",
     description: "Sanubari is a 762-unit freehold landed residential precinct by JLand Group in Bandar Dato' Onn (Perjiranan 13). Phase 1 and Phase 2 are sold out; Phase 3A, 3B, 4A and 4B are currently selling. Homes feature built-in smart home automation, rooftop solar panels, gated and guarded security, 25 acres of green space and a private clubhouse.",
