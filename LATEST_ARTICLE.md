@@ -9,6 +9,10 @@ Check GitHub main and this file before starting any new article. Confirm the tit
 - Status: Published to main on 2026-12-15 (live check pending)
 
 ## Previous articles (recent)
+- Title: Sanubari Bandar Dato' Onn Review: Is It Worth Buying Near RM1M?
+- Path: /articles/sanubari-bandar-dato-onn-review
+- Date: 2026-12-15
+- Status: Live on production (verified 2026-12-15)
 - Title: JB Elevated ART (e-ART) & RTS Link: Which Property Areas Actually Benefit?
 - Path: /articles/jb-elevated-art-rts-property-impact
 - Date: 2026-12-10
