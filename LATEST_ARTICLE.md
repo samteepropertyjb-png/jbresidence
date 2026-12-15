@@ -3,12 +3,16 @@
 Check GitHub main and this file before starting any new article. Confirm the title, path and latest main commit with Sam before writing. The GitHub main branch is the source of truth; this file is a publishing record, not a substitute for checking branch status.
 
 ## Latest article
+- Title: Riveria Garden vs Estuari vs The Kews: Which New Terrace House Fits You?
+- Path: /articles/riveria-garden-vs-estuari-vs-the-kews-terrace
+- Date: 2026-12-15
+- Status: Published to main on 2026-12-15 (live check pending)
+
+## Previous articles (recent)
 - Title: JB Elevated ART (e-ART) & RTS Link: Which Property Areas Actually Benefit?
 - Path: /articles/jb-elevated-art-rts-property-impact
 - Date: 2026-12-10
 - Status: Live on production (verified 2026-12-10)
-
-## Previous articles (recent)
 - Title: Forest City MM2H: Buy a Property, Retire Somewhere Else?
 - Path: /articles/forest-city-sfz-mm2h-retirement-strategy
 - Date: 2026-10-21
