@@ -330,7 +330,7 @@ NEARBY = [
 ]
 
 FAQ_COMMON_LOC = ('The Kews is at Tanjung Kupang, Gelang Patah, in the Iskandar Puteri city council area (MBIP), on the western side of Johor near the Second Link to Tuas. '
-                  'The developer\'s Kew Woods brochure lists these distances: Senibong Golf Club 100 m, Nusajaya Tech Park 5 km, EduCity 9 km, Gleneagles Hospital Medini and Legoland Malaysia 10 km, Puteri Harbour 15 km, Singapore 21 km and Senai International Airport 34 km. Its map also shows about 5 km to the Second Link checkpoint through the Coastal Highway Southern Link. Drive times depend on traffic and the checkpoint queue, so test the drive at the times you will travel.')
+                  'Kew Green and Kew Woods are neighbouring precincts, so they share the same location. The developer\'s brochure lists these distances: Senibong Golf Club 100 m, Nusajaya Tech Park 5 km, EduCity 9 km, Gleneagles Hospital Medini and Legoland Malaysia 10 km, Puteri Harbour 15 km, Singapore 21 km and Senai International Airport 34 km. Its map also shows about 5 km to the Second Link checkpoint through the Coastal Highway Southern Link. Drive times depend on traffic and the checkpoint queue, so test the drive at the times you will travel.')
 FAQ_DEV = ('WM Senibong, through its developing company Kews Senibong Sdn Bhd. Its brochure says it has built master-planned communities such as Senibong Cove, Crest@Austin and Centennial ParcVista, and it manages more than 2,000 acres of land in southern Malaysia.')
 FAQ_FOREIGN = ('Foreigners can buy landed homes in Johor, but each purchase needs Johor State Authority consent and must meet the state\'s minimum price rules for that property type. '
                'Rules are reviewed from time to time, so I check the exact unit before you book. See my <a href="/articles/singaporean-buying-property-jb-guide">Singaporean buyer guide to JB property</a> for the full cost and approval steps.')
@@ -368,7 +368,7 @@ PROJECTS = {
   pills=['Freehold', 'Link · Cluster · Semi-D', '7 house types · 2 phases'],
   stats=[('RM1.06M – 3.81M', 'Price range, Phase 1 & 2'), ('Freehold', 'Land tenure'), ('2,003–4,975 sq ft', 'Built-up range'), ('2027 · 2028', 'Expected completion')],
   about_title='A freehold precinct inside The Kews township.',
-  about=['Kew Green is one of two landed precincts at The Kews, a freehold township by WM Senibong at Tanjung Kupang, Gelang Patah, in Iskandar Puteri. The other precinct is <a href="/projects/the-kews-kew-woods">Kew Woods</a>. Kew Green has link, cluster and semi-detached homes, and it completes first: Phase 1 is expected in October 2027 and Phase 2 in September 2028.',
+  about=['Kew Green is one of two landed precincts at The Kews, a freehold township by WM Senibong at Tanjung Kupang, Gelang Patah, in Iskandar Puteri. Its neighbour, right next door, is <a href="/projects/the-kews-kew-woods">Kew Woods</a>, by the same developer. Kew Green has link, cluster and semi-detached homes, and it completes first: Phase 1 is expected in October 2027 and Phase 2 in September 2028.',
          'The developer describes The Kews as a resort-style address surrounded by greenery, designed for multi-generation families. You can see this in the plans. Most Kew Green homes have a bedroom on the ground floor for parents or a helper, and the 3-storey Elm and Oak give a whole floor to older children or grandparents.',
          'The township sits right beside Senibong Golf Club and close to the Second Link, so it is worth a look if your family often travels to the Tuas side of Singapore.'],
   facts=[('Developer', 'WM Senibong (Kews Senibong Sdn Bhd)'), ('Location', 'Tanjung Kupang, Gelang Patah, Iskandar Puteri'), ('Tenure', 'Freehold'), ('Homes', '331 units in 2 phases (171 + 160)'), ('House types', 'Link, cluster and semi-detached'), ('Price range', 'RM1,063,000 – RM3,814,000'), ('Expected completion', 'October 2027 (Phase 1) · September 2028 (Phase 2)')],
@@ -429,7 +429,7 @@ PROJECTS = {
    ('Who is the developer of The Kews?', FAQ_DEV),
    ('Where is The Kews?', FAQ_COMMON_LOC),
    ('Can foreigners or Singaporeans buy at Kew Green?', FAQ_FOREIGN),
-   ('What is the difference between Kew Green and Kew Woods?', 'Both are freehold precincts of The Kews by the same developer. Kew Green completes earlier (2027–2028) and has the lowest entry price plus semi-D homes. Kew Woods completes in 2029 and has terrace homes, cluster homes and a two-unit link bungalow. <a href="/projects/the-kews-kew-woods">Compare Kew Woods</a>.'),
+   ('What is the difference between Kew Green and Kew Woods?', 'They are neighbouring freehold precincts of The Kews, side by side and by the same developer, so the location is the same. Kew Green completes earlier (2027–2028) and has the lowest entry price plus semi-D homes. Kew Woods completes in 2029 and has terrace homes, cluster homes and a two-unit link bungalow. <a href="/projects/the-kews-kew-woods">Compare Kew Woods</a>.'),
   ],
   wa_main="Hi Sam, I'm interested in The Kews Kew Green. My budget is RM____ and my goal is own stay / investment. Please send me the latest available units and prices.",
   cta_title='Which Kew Green home fits you?',
@@ -448,7 +448,7 @@ PROJECTS = {
   pills=['Freehold', 'Terrace · Cluster · Link Bungalow', '8 house types · 2 phases'],
   stats=[('RM1.22M – 3.39M', 'Price range, Phase 1 & 2'), ('Freehold', 'Land tenure'), ('2,137–4,574 sq ft', 'Built-up range'), ('Jan · Apr 2029', 'Expected completion')],
   about_title='Your retreat in the woods, inside The Kews township.',
-  about=['Kew Woods is one of two landed precincts at The Kews, a freehold township by WM Senibong at Tanjung Kupang, Gelang Patah, in Iskandar Puteri. The other precinct is <a href="/projects/the-kews-kew-green">Kew Green</a>. Kew Woods offers 2- and 3-storey terrace homes, 2- and 3-storey cluster homes and 3-storey link bungalows.',
+  about=['Kew Woods is one of two landed precincts at The Kews, a freehold township by WM Senibong at Tanjung Kupang, Gelang Patah, in Iskandar Puteri. Its neighbour, right next door, is <a href="/projects/the-kews-kew-green">Kew Green</a>, by the same developer. Kew Woods offers 2- and 3-storey terrace homes, 2- and 3-storey cluster homes and 3-storey link bungalows.',
          'A central park runs through the middle of the precinct, with walking paths, pavilions and a children\'s playground in about two acres of woodland. Beside it is the clubhouse, with a swimming pool and a fully equipped gym that looks over the pool. Some homes face a pond, and a guarded main entrance controls who comes in.',
          'The homes are planned for multi-generation families. Most types have a bedroom on the ground floor, and the 3-storey Cedar, Banyan and Redwood plans give a whole floor to a junior master or master suite.'],
   facts=[('Developer', 'WM Senibong (Kews Senibong Sdn Bhd)'), ('Location', 'Tanjung Kupang, Gelang Patah, Iskandar Puteri'), ('Tenure', 'Freehold'), ('Homes', '260 units in 2 phases (163 + 97)'), ('House types', 'Terrace, cluster and link bungalow'), ('Price range', 'RM1,222,000 – RM3,390,000'), ('Expected completion', 'January 2029 (Phase 1) · April 2029 (Phase 2)')],
@@ -514,7 +514,7 @@ PROJECTS = {
    ('Who is the developer of The Kews?', FAQ_DEV),
    ('Where is The Kews?', FAQ_COMMON_LOC),
    ('Can foreigners or Singaporeans buy at Kew Woods?', FAQ_FOREIGN),
-   ('What is the difference between Kew Woods and Kew Green?', 'Both are freehold precincts of The Kews by the same developer. Kew Green completes earlier (2027–2028), has a lower entry price and offers semi-D homes. Kew Woods completes in 2029 and adds cluster homes and the two-unit Redwood link bungalow. <a href="/projects/the-kews-kew-green">Compare Kew Green</a>.'),
+   ('What is the difference between Kew Woods and Kew Green?', 'They are neighbouring freehold precincts of The Kews, side by side and by the same developer, so the location is the same. Kew Green completes earlier (2027–2028), has a lower entry price and offers semi-D homes. Kew Woods completes in 2029 and adds cluster homes and the two-unit Redwood link bungalow. <a href="/projects/the-kews-kew-green">Compare Kew Green</a>.'),
   ],
   wa_main="Hi Sam, I'm interested in The Kews Kew Woods. My budget is RM____ and my goal is own stay / investment. Please send me the latest available units and prices.",
   cta_title='Which Kew Woods home fits you?',
@@ -629,11 +629,11 @@ def build(d):
     <section class="rg-section rg-location" id="location"><div class="rg-wrap">
       <p class="rg-eyebrow">Location &amp; accessibility</p><h2 class="rg-section-title">Tanjung Kupang, about 5 km from the Second Link checkpoint.</h2><p class="rg-intro">{LOC_INTRO}</p>
       <div class="kt-loc-grid">
-        <figure class="kt-loc-map"><a href="../photos/the-kews/the-kews-location-map.jpg" target="_blank" rel="noopener" aria-label="Open the location map in full size"><img src="../photos/the-kews/the-kews-location-map.jpg" alt="Location map of The Kews Kew Woods with the Second Link, Coastal Highway, Medini, EduCity and Johor Bahru" loading="lazy" decoding="async"></a><figcaption>Location map from the developer's Kew Woods brochure. Tap to enlarge.</figcaption></figure>
+        <figure class="kt-loc-map"><a href="../photos/the-kews/the-kews-location-map.jpg" target="_blank" rel="noopener" aria-label="Open the location map in full size"><img src="../photos/the-kews/the-kews-location-map.jpg" alt="Location map of The Kews (Kew Green and Kew Woods) with the Second Link, Coastal Highway, Medini, EduCity and Johor Bahru" loading="lazy" decoding="async"></a><figcaption>Location map from the developer's brochure. Kew Green is right next to Kew Woods. Tap to enlarge.</figcaption></figure>
         <div><h3>Getting around</h3><ul class="rg-list">{access}</ul></div>
       </div>
-      <ul class="kt-dist" aria-label="Distances from Kew Woods, developer brochure">{dist}</ul>
-      <p class="kt-loc-note">Distances are from Kew Woods, as listed in the developer's brochure. Kew Green is in the same township, so expect similar figures. Drive times depend on traffic and checkpoint queues, so test the drive at the times you will travel.</p>
+      <ul class="kt-dist" aria-label="Distances from The Kews, developer brochure">{dist}</ul>
+      <p class="kt-loc-note">Distances are from the developer's brochure. Kew Green and Kew Woods sit side by side, so the same figures apply to both. Drive times depend on traffic and checkpoint queues, so test the drive at the times you will travel.</p>
       <div class="kt-nearby">{near}</div>
     </div></section>
     <section class="rg-section rg-closer"><div class="rg-wrap">
@@ -645,7 +645,7 @@ def build(d):
         {faq}
       </div>
       <div class="rg-related">
-        <a href="/projects/{d["other_slug"]}">The Kews {d["other"]}<span>The other freehold precinct at The Kews</span></a>
+        <a href="/projects/{d["other_slug"]}">The Kews {d["other"]}<span>The neighbouring precinct, right next door</span></a>
         <a href="/articles/the-kews-iskandar-puteri-landed-near-second-link">The Kews: is this landed location right for you?<span>Compared with Eco Botanic and Sunway Iskandar</span></a>
         <a href="/articles/iskandar-puteri-landed-property-by-budget-2026">Iskandar Puteri landed property by budget<span>Set your price range first</span></a>
       </div>
