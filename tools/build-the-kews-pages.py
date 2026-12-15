@@ -309,12 +309,13 @@ def detail(p, precinct, total):
             f'<img class="kt-d-ext" src="/img-r/photos/the-kews/{p["img"]}-720.webp" alt="{esc(alt)} exterior, developer artist impression" loading="lazy" decoding="async">'
             f'<a class="rg-btn" href="{wa(msg)}" target="_blank" rel="noopener">Ask Sam about {p["name"]}</a></div></article>')
 
-DEV = ('The developer is <strong>WM Senibong</strong>, and the developing company is Kews Senibong Sdn Bhd. Its brochure says it is a multiple award-winning developer of master-planned communities in southern Malaysia, including Senibong Cove, Crest@Austin and Centennial ParcVista. It manages a landbank of more than 2,000 acres with a projected gross development value of over RM30 billion. '
+DEV = ('The developer is <strong>WM Senibong</strong> with Walker Corporation, and the developing company is Kews Senibong Sdn Bhd. Its brochure says it is a multiple award-winning developer of master-planned communities in southern Malaysia, including Senibong Cove, Crest@Austin and Centennial ParcVista. It manages a landbank of more than 2,000 acres with a projected gross development value of over RM30 billion. '
        'The Kews Sales Gallery is at KM 36, Mukim Tanjung Kupang, 81550 Gelang Patah. The developer lists its hours as 8:30am–5:30pm on weekdays and 10am–4pm on weekends.')
 
 LOC_INTRO = ('The Kews is on the western side of Johor Bahru, in Iskandar Puteri, right next to Senibong Golf Club. '
              'The developer\'s brochure map shows about 5 km of road to the Second Link customs checkpoint through the Coastal Highway Southern Link.')
 ACCESS = [
+    '<strong>Drive times:</strong> about 10 minutes to the Second Link CIQ; about 15 minutes to Eco Botanic, Legoland, Gleneagles Hospital Medini, EduCity, Mall of Medini and Sunway Big Box; about 20 minutes to AEON Mall Bukit Indah, Puteri Harbour, Raffles American School and Marlborough College. These are the sales team\'s estimates and depend on traffic.',
     '<strong>Second Link to Singapore:</strong> about 5 km to the Sultan Abu Bakar CIQ through the Coastal Highway Southern Link, based on the brochure map. Singapore is listed at 21 km.',
     '<strong>Highways:</strong> the Second Link Expressway runs north to the North–South Expressway and Senai International Airport (34 km).',
     '<strong>Coastal Highway:</strong> connects Iskandar Puteri with Puteri Harbour, Kota Iskandar and Johor Bahru city along the Straits of Johor.',
@@ -325,13 +326,13 @@ DISTANCES = [('100 m', 'Senibong Golf Club'), ('5 km', 'Nusajaya Tech Park'), ('
 NEARBY = [
     ('Schools &amp; universities', ['EduCity', 'University of Southampton Malaysia', 'Marlborough College Malaysia', 'Raffles American School', 'Sunway International School', 'Invictus International School']),
     ('Healthcare', ['Gleneagles Hospital Medini', 'Columbia Asia Hospital']),
-    ('Shopping &amp; leisure', ['Mall of Medini (Jaya Grocer)', 'Sunway Big Box Retail Park', 'Eco Galleria (Jaya Grocer)', 'Legoland Malaysia', 'X Park Sunway Iskandar', 'Puteri Harbour', 'Leisure Farm']),
+    ('Shopping &amp; leisure', ['Bazar Mydin', 'Eco Botanic', 'AEON Mall Bukit Indah', 'Mall of Medini (Jaya Grocer)', 'Sunway Big Box Retail Park', 'Eco Galleria (Jaya Grocer)', 'Legoland Malaysia', 'X Park Sunway Iskandar', 'Puteri Harbour', 'Leisure Farm']),
     ('Work &amp; transport', ['Second Link CIQ', 'Nusajaya Tech Park', 'Nusa Cemerlang Industrial Park', 'Setia Business Park', 'Kota Iskandar', 'Port of Tanjung Pelepas']),
 ]
 
 FAQ_COMMON_LOC = ('The Kews is at Tanjung Kupang, Gelang Patah, in the Iskandar Puteri city council area (MBIP), on the western side of Johor near the Second Link to Tuas. '
                   'Kew Green and Kew Woods are neighbouring precincts, so they share the same location. The developer\'s brochure lists these distances: Senibong Golf Club 100 m, Nusajaya Tech Park 5 km, EduCity 9 km, Gleneagles Hospital Medini and Legoland Malaysia 10 km, Puteri Harbour 15 km, Singapore 21 km and Senai International Airport 34 km. Its map also shows about 5 km to the Second Link checkpoint through the Coastal Highway Southern Link. Drive times depend on traffic and the checkpoint queue, so test the drive at the times you will travel.')
-FAQ_DEV = ('WM Senibong, through its developing company Kews Senibong Sdn Bhd. Its brochure says it has built master-planned communities such as Senibong Cove, Crest@Austin and Centennial ParcVista, and it manages more than 2,000 acres of land in southern Malaysia.')
+FAQ_DEV = ('WM Senibong with Walker Corporation, through the developing company Kews Senibong Sdn Bhd. Its brochure says it has built master-planned communities such as Senibong Cove, Crest@Austin and Centennial ParcVista, and it manages more than 2,000 acres of land in southern Malaysia.')
 FAQ_FOREIGN = ('Foreigners can buy landed homes in Johor, but each purchase needs Johor State Authority consent and must meet the state\'s minimum price rules for that property type. '
                'Rules are reviewed from time to time, so I check the exact unit before you book. See my <a href="/articles/singaporean-buying-property-jb-guide">Singaporean buyer guide to JB property</a> for the full cost and approval steps.')
 
@@ -350,7 +351,7 @@ def points(fac_title, fac_text):
         ('home', 'Freehold', 'Freehold title', 'Every home in both phases is freehold, according to the developer\'s approved advertisements.'),
         ('golf', '100 m', 'Next to Senibong Golf Club', 'The golf club is listed at 100 m away, so the township has a green, open setting.'),
         ('bridge', '5 km', 'Near the Second Link', 'The brochure map shows about 5 km to the Second Link checkpoint through the Coastal Highway Southern Link.'),
-        ('shield', 'Gated', 'Guarded entry', 'The developer says secure entry points manage local traffic, visitor registration and neighbourhood surveillance.'),
+        ('shield', 'Gated', 'Gated &amp; guarded', 'A gated and guarded community. The developer says secure entry points manage local traffic, visitor registration and neighbourhood surveillance.'),
         ('family', '3 gen', 'Built for multi-generation families', 'Most house types have a bedroom on the ground floor for parents or a helper, and the 3-storey plans give a whole floor to a junior master or master suite.'),
         ('tree', 'Club', fac_title, fac_text),
     ]
@@ -368,11 +369,11 @@ PROJECTS = {
   pills=['Freehold', 'Link · Cluster · Semi-D', '7 house types · 2 phases'],
   stats=[('RM1.06M – 3.81M', 'Price range, Phase 1 & 2'), ('Freehold', 'Land tenure'), ('2,003–4,975 sq ft', 'Built-up range'), ('2027 · 2028', 'Expected completion')],
   about_title='A freehold precinct inside The Kews township.',
-  about=['Kew Green is one of two landed precincts at The Kews, a freehold township by WM Senibong at Tanjung Kupang, Gelang Patah, in Iskandar Puteri. Its neighbour, right next door, is <a href="/projects/the-kews-kew-woods">Kew Woods</a>, by the same developer. Kew Green has link, cluster and semi-detached homes, and it completes first: Phase 1 is expected in October 2027 and Phase 2 in September 2028.',
+  about=['Kew Green is one of two landed precincts at The Kews, a freehold township of about 260 acres by WM Senibong at Tanjung Kupang, Gelang Patah, in Iskandar Puteri. Its neighbour, right next door, is <a href="/projects/the-kews-kew-woods">Kew Woods</a>, by the same developer. Kew Green has link, cluster and semi-detached homes, and it completes first: Phase 1 is expected in October 2027 and Phase 2 in September 2028.',
          'The developer describes The Kews as a resort-style address surrounded by greenery, designed for multi-generation families. You can see this in the plans. Most Kew Green homes have a bedroom on the ground floor for parents or a helper, and the 3-storey Elm and Oak give a whole floor to older children or grandparents.',
          'The township sits right beside Senibong Golf Club and close to the Second Link, so it is worth a look if your family often travels to the Tuas side of Singapore.'],
-  facts=[('Developer', 'WM Senibong (Kews Senibong Sdn Bhd)'), ('Location', 'Tanjung Kupang, Gelang Patah, Iskandar Puteri'), ('Tenure', 'Freehold'), ('Homes', '331 units in 2 phases (171 + 160)'), ('House types', 'Link, cluster and semi-detached'), ('Price range', 'RM1,063,000 – RM3,814,000'), ('Expected completion', 'October 2027 (Phase 1) · September 2028 (Phase 2)')],
-  fac_point=('Township facilities', 'The developer plans swimming pools, an outdoor gym, a clubhouse, playgrounds, open lawns and a community pavilion.'),
+  facts=[('Developer', 'WM Senibong with Walker Corporation (Kews Senibong Sdn Bhd)'), ('Location', 'Tanjung Kupang, Gelang Patah, Iskandar Puteri, next to Senibong Golf Club'), ('Tenure &amp; title', 'Freehold, strata title'), ('Township', 'About 260 acres in total'), ('Security', 'Gated and guarded'), ('Homes', '331 units in 2 phases (171 + 160) on about 37 acres'), ('Maintenance fee', 'About RM0.15 per sq ft of built-up (estimate)'), ('House types', 'Link, cluster and semi-detached'), ('Price range', 'RM1,063,000 – RM3,814,000'), ('Expected completion', 'October 2027 (Phase 1) · September 2028 (Phase 2)')],
+  fac_point=('Clubhouse facilities', 'A swimming pool, gym, function room, BBQ area, landscaped garden and children\'s playground, plus parks and a community pavilion.'),
   site_plan='kew-green-site-plan', site_alt='Kew Green site plan with Phase 1 and Phase 2 house types',
   site_cap='Kew Green site plan from the developer. Colours follow the legend at the top right.',
   pins=[('pine', 30, 24), ('fir', 55, 38.5), ('elm', 42, 52), ('palm', 83.5, 54), ('cassia', 30, 68), ('cassia', 91, 77), ('oak', 25, 81), ('oak', 10.5, 70), ('birch', 79, 71.5), ('birch', 40.4, 66)],
@@ -407,7 +408,7 @@ PROJECTS = {
   ],
   spreads=[
    ('sage', 'Township life', 'Inspired by living well.', 'kews-vision-lifestyle', 'The Kews lake, pool and clubhouse surrounded by homes, developer artist impression',
-    'The Kews is planned around an easy, healthy outdoor life. The developer lists swimming pools, an outdoor gym and a clubhouse, plus playgrounds, open lawns and a community pavilion, all close to home.'),
+    'The Kews is planned around an easy, healthy outdoor life. The clubhouse has a swimming pool, gym, function room, BBQ area, landscaped garden and children\'s playground, and the township adds parks, open lawns and a community pavilion.'),
    ('char', 'Security', 'A safe and connected community.', 'kews-vision-safety', 'The Kews security gatehouse at the entrance, developer artist impression',
     'Secure entry points manage local traffic, visitor registration and neighbourhood surveillance, so children can play outside and you can leave home with peace of mind.'),
    ('sand', 'Parks', 'Calm green spaces, minutes from the city.', 'kews-vision-convenience', 'The Kews park with lawns, flower beds and a playground, developer artist impression',
@@ -448,10 +449,10 @@ PROJECTS = {
   pills=['Freehold', 'Terrace · Cluster · Link Bungalow', '8 house types · 2 phases'],
   stats=[('RM1.22M – 3.39M', 'Price range, Phase 1 & 2'), ('Freehold', 'Land tenure'), ('2,137–4,574 sq ft', 'Built-up range'), ('Jan · Apr 2029', 'Expected completion')],
   about_title='Your retreat in the woods, inside The Kews township.',
-  about=['Kew Woods is one of two landed precincts at The Kews, a freehold township by WM Senibong at Tanjung Kupang, Gelang Patah, in Iskandar Puteri. Its neighbour, right next door, is <a href="/projects/the-kews-kew-green">Kew Green</a>, by the same developer. Kew Woods offers 2- and 3-storey terrace homes, 2- and 3-storey cluster homes and 3-storey link bungalows.',
+  about=['Kew Woods is one of two landed precincts at The Kews, a freehold township of about 260 acres by WM Senibong at Tanjung Kupang, Gelang Patah, in Iskandar Puteri. Its neighbour, right next door, is <a href="/projects/the-kews-kew-green">Kew Green</a>, by the same developer. Kew Woods offers 2- and 3-storey terrace homes, 2- and 3-storey cluster homes and 3-storey link bungalows.',
          'A central park runs through the middle of the precinct, with walking paths, pavilions and a children\'s playground in about two acres of woodland. Beside it is the clubhouse, with a swimming pool and a fully equipped gym that looks over the pool. Some homes face a pond, and a guarded main entrance controls who comes in.',
          'The homes are planned for multi-generation families. Most types have a bedroom on the ground floor, and the 3-storey Cedar, Banyan and Redwood plans give a whole floor to a junior master or master suite.'],
-  facts=[('Developer', 'WM Senibong (Kews Senibong Sdn Bhd)'), ('Location', 'Tanjung Kupang, Gelang Patah, Iskandar Puteri'), ('Tenure', 'Freehold'), ('Homes', '260 units in 2 phases (163 + 97)'), ('House types', 'Terrace, cluster and link bungalow'), ('Price range', 'RM1,222,000 – RM3,390,000'), ('Expected completion', 'January 2029 (Phase 1) · April 2029 (Phase 2)')],
+  facts=[('Developer', 'WM Senibong with Walker Corporation (Kews Senibong Sdn Bhd)'), ('Location', 'Tanjung Kupang, Gelang Patah, Iskandar Puteri, next to Senibong Golf Club'), ('Tenure &amp; title', 'Freehold, strata title'), ('Township', 'About 260 acres in total'), ('Security', 'Gated and guarded'), ('Homes', '260 units in 2 phases (163 + 97)'), ('House types', 'Terrace, cluster and link bungalow'), ('Price range', 'RM1,222,000 – RM3,390,000'), ('Expected completion', 'January 2029 (Phase 1) · April 2029 (Phase 2)')],
   fac_point=('Central park and clubhouse', 'About two acres of woodland with paths, pavilions and a playground, next to a clubhouse with a pool and gym.'),
   site_plan='kew-woods-site-plan-map', site_alt='Kew Woods site plan with Phase 1 and Phase 2 house types',
   site_cap='Kew Woods site plan from the developer\'s brochure. Phase 2 is on the left, Phase 1 on the right, with the clubhouse in the middle.',
