@@ -6,7 +6,7 @@ Check GitHub main and this file before starting any new article. Confirm the tit
 - Title: Riveria Garden vs Estuari vs The Kews: Which New Terrace House Fits You?
 - Path: /articles/riveria-garden-vs-estuari-vs-the-kews-terrace
 - Date: 2026-12-15
-- Status: Published to main on 2026-12-15 (live check pending)
+- Status: Live on production (verified 2026-12-15)
 
 ## Previous articles (recent)
 - Title: Sanubari Bandar Dato' Onn Review: Is It Worth Buying Near RM1M?
