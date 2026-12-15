@@ -3,12 +3,15 @@
 Check GitHub main and this file before starting any new article. Confirm the title, path and latest main commit with Sam before writing. The GitHub main branch is the source of truth; this file is a publishing record, not a substitute for checking branch status.
 
 ## Latest article
+- Title: Sanubari Bandar Dato' Onn Review: Is It Worth Buying Near RM1M?
+- Path: /articles/sanubari-bandar-dato-onn-review
+- Date: 2026-12-15
+- Status: Pending commit & live verification
+
+## Previous articles (recent)
 - Title: JB Elevated ART (e-ART) & RTS Link: Which Property Areas Actually Benefit?
 - Path: /articles/jb-elevated-art-rts-property-impact
 - Date: 2026-12-10
-- Status: Live on production (verified 2026-12-10)
-
-## Previous articles (recent)
 - Title: Forest City MM2H: Buy a Property, Retire Somewhere Else?
 - Path: /articles/forest-city-sfz-mm2h-retirement-strategy
 - Date: 2026-10-21
