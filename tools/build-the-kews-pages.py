@@ -37,6 +37,11 @@ CSS += """
     .rg-img-wrap .rg-plan-tag { background: rgba(16,40,63,.85); }
     @media (max-width: 900px) { .rg-plan-media, .rg-img-wrap { grid-column: 1; grid-row: 1; border-left: 0; border-bottom: 1px solid #d8e5ec; } .rg-plan-media { min-height: 0; padding: 56px 14px 16px; } }
     @media (max-width: 640px) { .rg-plan-thumb { width: 92px; } }
+    .rg-siteplan { margin: 40px 0 0; padding: 22px; border: 1px solid #d8e5ec; border-radius: 16px; background: #fff; box-shadow: 0 18px 48px rgba(16,40,63,.08); }
+    .rg-siteplan a { display: block; cursor: zoom-in; }
+    .rg-siteplan img { width: 100%; height: auto; display: block; }
+    .rg-siteplan figcaption { margin-top: 12px; color: var(--rg-muted); font-size: .84rem; }
+    @media (max-width: 640px) { .rg-siteplan { padding: 10px; } }
     .rg-related a span { display: block; margin-top: 6px; color: var(--rg-muted); font-size: .84rem; font-weight: 400; }"""
 
 WA = 'https://wa.me/601156348518?text='
@@ -52,7 +57,7 @@ def img(name, alt, hero=False):
     return f'src="{src}" srcset="{srcset}" sizes="(max-width: 860px) 100vw, 860px" alt="{esc(alt)}" loading="lazy" decoding="async"'
 
 def product(p, precinct):
-    specs = ''.join(f'<div class="rg-product-spec"><small>{k}</small><strong>{v}</strong></div>' for k, v in p['specs'])
+    specs = ''.join(f'<div class="rg-product-spec"><small>{k}</small><strong>{v}</strong></div>' for k, v in p['specs'] if 'price' not in k.lower())
     msg = f"Hi Sam, please send me the latest price, floor plan and available units for {precinct} {p['name']} at The Kews."
     alt = p["name"] + " at The Kews " + precinct
     if p.get('plan'):
@@ -80,7 +85,7 @@ FAQ_FOREIGN = ('Foreigners can buy landed homes in Johor, but each purchase need
 
 PROJECTS = {
  'kew-green': dict(
-  slug='the-kews-kew-green', name='Kew Green', other='Kew Woods', other_slug='the-kews-kew-woods',
+  slug='the-kews-kew-green', name='Kew Green', site_plan='kew-green-site-plan', site_cap='Kew Green site plan: Phase 1 link homes (Pine, Fir, Elm) and Phase 2 link, cluster and semi-D homes (Palm, Cassia, Birch, Oak).', other='Kew Woods', other_slug='the-kews-kew-woods',
   title='The Kews Kew Green - Freehold Link, Cluster &amp; Semi-D | Sam Tee',
   desc='The Kews Kew Green, Gelang Patah: freehold link, cluster and semi-D homes from RM1,063,000. Compare 9 house types, sizes and completion dates.',
   og_title='The Kews Kew Green - Freehold Landed Homes near Second Link',
@@ -89,9 +94,9 @@ PROJECTS = {
   h1='Freehold landed homes, from first home to multi-generation.',
   hero_copy='Kew Green is the first precinct of The Kews by WM Senibong at Tanjung Kupang, Gelang Patah. Nine house types across two phases, from a 20\' × 70\' link home to a semi-D with a basement.',
   pills=['Freehold', 'Link · Cluster · Semi-D', '9 house types · 2 phases'],
-  stats=[('From RM1.063M', 'Published starting price'), ('Freehold', 'Land tenure'), ('2,003–4,975 sq ft', 'Built-up range'), ('2027 · 2028', 'Expected completion')],
+  stats=[('RM1.06M – 3.81M', 'Price range, Phase 1 & 2'), ('Freehold', 'Land tenure'), ('2,003–4,975 sq ft', 'Built-up range'), ('2027 · 2028', 'Expected completion')],
   types_title='Nine house types. Two phases.',
-  types_intro='Start with the space your family needs. Kew Green 1 is link homes only. Kew Green 2 adds a wider link home, cluster homes and semi-detached homes. Land size describes the lot; built-up describes the house. Tap a floor plan to enlarge it, or ask Sam for the plan of any other type.',
+  types_intro='Start with the space your family needs. Kew Green 1 is link homes only. Kew Green 2 adds a wider link home, cluster homes and semi-detached homes. Land size describes the lot; built-up describes the house. Tap a floor plan to enlarge it.',
   phases=[
    ('Kew Green 1', 'Pine, Fir & Elm · 171 link homes · RM1,063,000 – RM2,099,000 · expected completion October 2027', [
     dict(name='Pine', img='kew-green-pine', plan='kew-green-pine-floor-plan', label="20' × 70' · Double-storey link",
@@ -132,14 +137,14 @@ PROJECTS = {
    ('When will Kew Green be completed?', 'Kew Green 1 (Pine, Fir, Elm) is expected to complete in October 2027. Kew Green 2 (Palm, Cassia, Oak, Birch) is expected in September 2028.'),
    ('Where is The Kews?', FAQ_COMMON_LOC),
    ('Can foreigners or Singaporeans buy at Kew Green?', FAQ_FOREIGN),
-   ('What is the difference between Kew Green and Kew Woods?', 'Both are freehold precincts of The Kews by the same developer. Kew Green completes earlier (2027–2028) and has the lowest entry price plus semi-D homes. Kew Woods completes in 2029 and adds larger three-storey terrace and cluster homes and a two-unit link bungalow. <a href="/projects/the-kews-kew-woods">Compare Kew Woods</a>.'),
+   ('What is the difference between Kew Green and Kew Woods?', 'Both are freehold precincts of The Kews by the same developer. Kew Green completes earlier (2027–2028) and has the lowest entry price plus semi-D homes. Kew Woods 1 completes in January 2029, and Kew Woods 2 adds cluster homes and a two-unit linked bungalow. <a href="/projects/the-kews-kew-woods">Compare Kew Woods</a>.'),
   ],
   wa_main="Hi Sam, I'm interested in The Kews Kew Green. My budget is RM____ and my goal is own stay / investment. Please send me the latest available units and prices.",
   cta_title='Which Kew Green home fits you?',
   price_range='From RM1,063,000', card_desc='Freehold link, cluster and semi-D homes by WM Senibong at Gelang Patah, near the Second Link.',
  ),
  'kew-woods': dict(
-  slug='the-kews-kew-woods', name='Kew Woods', other='Kew Green', other_slug='the-kews-kew-green',
+  slug='the-kews-kew-woods', name='Kew Woods', site_plan='kew-woods-site-plan', site_cap='Kew Woods site plan: Phase 1 Maple and Cedar link homes, and Phase 2 Cedar link homes, Acacia and Banyan cluster homes and the Redwood linked bungalow.', other='Kew Green', other_slug='the-kews-kew-green',
   title='The Kews Kew Woods - Freehold Terrace, Cluster &amp; Link Bungalow | Sam Tee',
   desc='The Kews Kew Woods, Gelang Patah: freehold terrace, cluster and link-bungalow homes from RM1,222,000. Compare 8 house types, sizes and completion dates.',
   og_title='The Kews Kew Woods - Freehold Landed Homes near Second Link',
@@ -148,11 +153,11 @@ PROJECTS = {
   h1='Bigger freehold homes, with room for every generation.',
   hero_copy='Kew Woods is the second precinct of The Kews by WM Senibong at Tanjung Kupang, Gelang Patah. Eight house types across two phases, from a 20\' × 70\' terrace to a three-storey link bungalow with a private lift.',
   pills=['Freehold', 'Terrace · Cluster · Link Bungalow', '8 house types · 2 phases'],
-  stats=[('From RM1.222M', 'Published starting price'), ('Freehold', 'Land tenure'), ('2,137–5,001 sq ft', 'Built-up range'), ('2029', 'Expected completion')],
+  stats=[('From RM1.222M', 'Phase 1 starting price'), ('Freehold', 'Land tenure'), ('2,137–5,001 sq ft', 'Built-up range'), ('Jan 2029', 'Phase 1 completion')],
   types_title='Eight house types. Two phases.',
-  types_intro='Kew Woods 1 is terrace homes. Kew Woods 2 adds a larger Cedar terrace, cluster homes and the two-unit Redwood link bungalow. Land size describes the lot; built-up describes the house. Tap a floor plan to enlarge it, or ask Sam for the plan of any other type.',
+  types_intro='Kew Woods 1 is terrace homes. Kew Woods 2 adds a larger Cedar terrace, cluster homes and the two-unit Redwood link bungalow. Land size describes the lot; built-up describes the house. Tap a floor plan to enlarge it.',
   phases=[
-   ('Kew Woods 1', 'Maple & Cedar terrace homes · 163 units · expected completion January 2029', [
+   ('Kew Woods 1', 'Maple & Cedar terrace homes · 163 units · RM1,222,000 – RM2,538,000 · expected completion January 2029', [
     dict(name='Maple (Type A5)', img='kew-woods-maple-a5', plan='kew-woods-maple-a5-floor-plan', label="20' × 70' · Double-storey terrace",
          specs=[('Published price', 'RM1,222,000 – RM1,725,000'), ('Land size', "20' × 70'"), ('Built-up', '2,137 sq ft'), ('Bedrooms / bathrooms', '4 / 4'), ('Units', '62')],
          note='The entry point to Kew Woods. A ground-floor bedroom with its own bathroom beside the kitchen, and three bedrooms plus a family area upstairs.'),
@@ -166,10 +171,10 @@ PROJECTS = {
          specs=[('Published price', 'RM2,130,000 – RM2,538,000'), ('Land size', "22' × 100'"), ('Built-up', '4,256 – 4,311 sq ft'), ('Bedrooms / bathrooms', '5 / 5'), ('Units', '20')],
          note='The largest Cedar, on a deep 100 ft lot. A courtyard and wet and dry kitchen downstairs, and a private second-floor junior master suite with its own rumpus room and pantry.'),
    ]),
-   ('Kew Woods 2', 'Cedar A2, Acacia, Banyan & Redwood · expected completion April 2029', [
+   ('Kew Woods 2', 'Cedar, Acacia, Banyan & Redwood · terrace, cluster and linked bungalow homes', [
     dict(name='Cedar (Type A2)', img='kew-woods-cedar-a2', label="22' × 80' · Three-storey terrace",
          specs=[('Published price', 'RM1,922,000 – RM2,295,000'), ('Land size', "22' × 80'"), ('Built-up', '3,659 – 3,702 sq ft'), ('Bedrooms / bathrooms', '5 / 5'), ('Units', '14')],
-         note='The same three-level plan as Cedar A1 on a shorter 80 ft lot, with a second-floor junior master suite.'),
+         note='The same three-level plan as Cedar A1 on a shorter 80 ft lot, with a second-floor junior master suite. The Phase 2 site plan also has some 22\' × 100\' Cedar homes.'),
     dict(name='Acacia', img='kew-woods-acacia', label="34' × 70' · Double-storey cluster",
          specs=[('Published price', 'RM1,925,000 – RM2,306,000'), ('Land size', "34' × 70'"), ('Built-up', '2,895 sq ft'), ('Bedrooms / bathrooms', '5 / 5'), ('Units', '32')],
          note='A cluster home with five bedrooms on two floors, a wet and dry kitchen, a store room and an upstairs balcony.'),
@@ -187,14 +192,14 @@ PROJECTS = {
   take_h='For bigger families who want more floors, more bedrooms and a freehold title.',
   take=['Kew Woods leans towards larger homes. Most types have five bedrooms, and the three-storey Cedar and Banyan plans give older children or parents a private top floor.',
         'If you drive through the Second Link to Tuas and want a large new landed home in a quieter part of Iskandar Puteri, it is worth comparing with Kew Green and other freehold landed launches.'],
-  tradeoff='Completion is expected in January 2029 (Kew Woods 1) and April 2029 (Kew Woods 2), so this is a long wait. You will need a car for daily errands, and the surrounding area is still developing.',
+  tradeoff='Kew Woods 1 is expected to complete in January 2029, and Kew Woods 2 later, so this is a long wait. You will need a car for daily errands, and the surrounding area is still developing.',
   faq=[
    ('What is the tenure of Kew Woods?', 'Freehold, for both Kew Woods 1 and Kew Woods 2.'),
    ('What is the starting price?', 'The published starting price is RM1,222,000 for a Maple (Type A5) terrace home in Kew Woods 1. Prices, promotions and availability change, so ask me for the current price of the exact unit. The developer\'s price list also shows a 15% discount for Bumiputera buyers.'),
-   ('When will Kew Woods be completed?', 'Kew Woods 1 (Maple, Cedar A1 and A3) is expected to complete in January 2029. Kew Woods 2 (Cedar A2, Acacia, Banyan, Redwood) is expected in April 2029.'),
+   ('When will Kew Woods be completed?', 'Kew Woods 1 (Maple, Cedar A1 and A3) is expected to complete in January 2029, according to the developer\'s approved advertisement. Ask me for the latest Kew Woods 2 timeline.'),
    ('Where is The Kews?', FAQ_COMMON_LOC),
    ('Can foreigners or Singaporeans buy at Kew Woods?', FAQ_FOREIGN),
-   ('What is the difference between Kew Woods and Kew Green?', 'Both are freehold precincts of The Kews by the same developer. Kew Green completes earlier (2027–2028), has a lower entry price and offers semi-D homes. Kew Woods completes in 2029 and focuses on larger terrace and cluster homes plus the two-unit Redwood link bungalow. <a href="/projects/the-kews-kew-green">Compare Kew Green</a>.'),
+   ('What is the difference between Kew Woods and Kew Green?', 'Both are freehold precincts of The Kews by the same developer. Kew Green completes earlier (2027–2028), has a lower entry price and offers semi-D homes. Kew Woods 1 completes in January 2029, and Kew Woods 2 adds cluster homes and the two-unit Redwood linked bungalow. <a href="/projects/the-kews-kew-green">Compare Kew Green</a>.'),
   ],
   wa_main="Hi Sam, I'm interested in The Kews Kew Woods. My budget is RM____ and my goal is own stay / investment. Please send me the latest available units and prices.",
   cta_title='Which Kew Woods home fits you?',
@@ -272,6 +277,7 @@ def build(d):
   <main>
     <section class="rg-section" id="homes"><div class="rg-wrap">
       <p class="rg-eyebrow">Choose your home</p><h2 class="rg-section-title">{d["types_title"]}</h2><p class="rg-intro">{d["types_intro"]}</p>{phases}
+      <figure class="rg-siteplan"><a href="../photos/the-kews/{d['site_plan']}.jpg" target="_blank" rel="noopener" aria-label="Open the {n} site plan in full size"><img src="../photos/the-kews/{d['site_plan']}.jpg" alt="The Kews {n} site plan showing Phase 1 and Phase 2" loading="lazy" decoding="async"></a><figcaption>{d['site_cap']} Tap to enlarge.</figcaption></figure>
     </div></section>
     <section class="rg-lifestyle"><img {img("township-clubhouse-pool", "The Kews township clubhouse and swimming pool, developer artist impression")}><div class="rg-wrap"><div class="rg-lifestyle-content"><p class="rg-eyebrow">The Kews township</p><h2 class="rg-section-title">A freehold garden township with pools, parks and lawns.</h2><p class="rg-intro">{n} is one of two residential precincts at The Kews. Both share the township clubhouse, pool, playgrounds and open green spaces.</p></div></div></section>
     <section class="rg-section"><div class="rg-wrap rg-split">
