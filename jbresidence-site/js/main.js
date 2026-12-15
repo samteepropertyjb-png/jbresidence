@@ -1096,11 +1096,11 @@ const EXTENDED_PROJECTS = [
       { type: 'Cedar A2 (3-storey terrace)', size: '22\' x 80\' land · 3,659–3,702 sq ft built-up' },
       { type: 'Acacia (cluster)', size: '34\' x 70\' land · 2,895 sq ft built-up' },
       { type: 'Banyan (3-storey cluster)', size: '34\' x 70\' land · 3,868 sq ft built-up' },
-      { type: 'Redwood (link bungalow)', size: '45\' x 70\' land · 4,865–5,001 sq ft built-up' },
+      { type: 'Redwood (link bungalow)', size: '45\' x 70\' land · 4,574 sq ft built-up' },
     ],
     features: [
       'Freehold tenure for both phases',
-      'Eight house types from 2,137 to 5,001 sq ft',
+      'Eight house types from 2,137 to 4,574 sq ft',
       'Shared township clubhouse, pool, playgrounds and parks',
       'Kew Woods 1 expected January 2029 · Kew Woods 2 expected April 2029',
     ],

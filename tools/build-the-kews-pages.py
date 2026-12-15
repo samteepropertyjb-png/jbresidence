@@ -1,11 +1,20 @@
 #!/usr/bin/env python3
 """
-Build /projects/the-kews-kew-green.html and /projects/the-kews-kew-woods.html
-in the same layout as /projects/riveria-garden-wawari.html.
+Build /projects/the-kews-kew-green.html and /projects/the-kews-kew-woods.html.
 
-To add a floor plan: save it as photos/the-kews/<name>-floor-plan.jpg, add
-plan='<name>-floor-plan' to that house type below, then run:
+Layout: hero, project intro (developer, selling points, facts), an interactive
+site plan with numbered pins and house-type buttons (each opens one window with
+the floor plan and specs), facilities, location (official map, distances,
+access, nearby places), Sam's take, FAQ and CTA. Base styles come from
+/projects/riveria-garden-wawari.html.
+
+Sources: developer brochures (Kew Green 1 & 2 loose sheet, Kew Woods main
+brochure and Kew Woods fact sheets) and the developer website thekews.com.my.
+
+To add or change a floor plan: save it as photos/the-kews/<name>-floor-plan.jpg,
+set plan='<name>-floor-plan' on that house type below, then run:
     python3 tools/build-the-kews-pages.py jbresidence-site
+Pins on the site plan are (type key, x %, y %) of the site plan image.
 """
 import re, sys, html
 from urllib.parse import quote
@@ -14,39 +23,205 @@ SITE = sys.argv[1]
 tpl = open(f'{SITE}/projects/riveria-garden-wawari.html', encoding='utf-8').read()
 CSS = re.search(r'<style>\n(.*?)\n  </style>', tpl, re.S).group(1)
 CSS += """
-    .rg-phase { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; margin: 64px 0 0; padding-bottom: 14px; border-bottom: 2px solid var(--rg-navy); }
-    .rg-phase h3 { margin: 0; color: var(--rg-navy); font-family: 'Libre Baskerville', serif; font-size: 1.45rem; }
-    .rg-phase span { color: var(--rg-muted); font-size: .9rem; }
-    .rg-phase + .rg-products { margin-top: 28px; }
     .rg-faq { max-width: 860px; margin: 40px auto 0; display: grid; gap: 12px; }
     .rg-faq details { border: 1px solid #d8e5ec; border-radius: 12px; background: #fff; padding: 18px 22px; }
     .rg-faq summary { cursor: pointer; color: var(--rg-navy); font-weight: 700; line-height: 1.5; }
     .rg-faq p { margin: 12px 0 0; color: var(--rg-muted); line-height: 1.7; }
-    .rg-faq a, .rg-sam-copy a:not(.rg-btn), .rg-related a, .rg-product-note a { color: var(--rg-blue); }
+    .rg-faq a, .rg-sam-copy a:not(.rg-btn), .rg-related a, .kt-about a:not(.rg-btn), .kt-d-note a { color: var(--rg-blue); }
     .rg-related { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 34px; }
     .rg-related a { display: block; padding: 20px 22px; border: 1px solid #d8e5ec; border-radius: 12px; background: #fff; color: var(--rg-navy); font-weight: 700; text-decoration: none; line-height: 1.45; }
-    .rg-plan-media { grid-column: 2; position: relative; display: flex; flex-direction: column; justify-content: center; gap: 16px; min-height: 440px; padding: 60px 28px 22px; background: #fff; border-left: 1px solid #d8e5ec; }
-    .rg-plan-link { display: block; width: 100%; cursor: zoom-in; }
-    .rg-plan-link img { width: 100%; height: auto; display: block; }
-    .rg-plan-tag { position: absolute; top: 16px; left: 16px; padding: 6px 11px; border-radius: 999px; background: var(--rg-navy); color: #fff; font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
-    .rg-plan-foot { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
-    .rg-plan-thumb { width: 130px; flex: none; border-radius: 8px; box-shadow: 0 6px 18px rgba(16,40,63,.18); }
-    .rg-plan-hint { color: var(--rg-muted); font-size: .78rem; }
-    .rg-img-wrap { grid-column: 2; position: relative; }
-    .rg-img-wrap .rg-product-image { grid-column: auto; height: 100%; }
-    .rg-img-wrap .rg-plan-tag { background: rgba(16,40,63,.85); }
-    @media (max-width: 900px) { .rg-plan-media, .rg-img-wrap { grid-column: 1; grid-row: 1; border-left: 0; border-bottom: 1px solid #d8e5ec; } .rg-plan-media { min-height: 0; padding: 56px 14px 16px; } }
-    @media (max-width: 640px) { .rg-plan-thumb { width: 92px; } }
-    .rg-siteplan { margin: 40px 0 0; padding: 22px; border: 1px solid #d8e5ec; border-radius: 16px; background: #fff; box-shadow: 0 18px 48px rgba(16,40,63,.08); }
-    .rg-siteplan a { display: block; cursor: zoom-in; }
-    .rg-siteplan img { width: 100%; height: auto; display: block; }
-    .rg-siteplan figcaption { margin-top: 12px; color: var(--rg-muted); font-size: .84rem; }
-    @media (max-width: 640px) { .rg-siteplan { padding: 10px; } }
-    .rg-related a span { display: block; margin-top: 6px; color: var(--rg-muted); font-size: .84rem; font-weight: 400; }"""
+    .rg-related a span { display: block; margin-top: 6px; color: var(--rg-muted); font-size: .84rem; font-weight: 400; }
+    .rg-hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .rg-btn-ghost { background: rgba(255,255,255,.14); color: #fff; border: 1px solid rgba(255,255,255,.55); box-shadow: none; }
+    /* Project intro */
+    .kt-about-grid { display: grid; grid-template-columns: 1.25fr .75fr; gap: 56px; align-items: start; }
+    .kt-about-copy p:not(.rg-eyebrow) { margin: 18px 0 0; color: var(--rg-muted); font-size: 1rem; line-height: 1.8; }
+    .kt-facts { padding: 26px 26px 18px; border-radius: 16px; background: var(--rg-navy); color: #fff; }
+    .kt-facts h3 { margin: 0 0 8px; font-family: 'Libre Baskerville', serif; font-size: 1.15rem; }
+    .kt-facts dl { margin: 0; }
+    .kt-facts div { padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,.14); }
+    .kt-facts div:last-child { border-bottom: 0; }
+    .kt-facts dt { color: var(--rg-sky); font-size: .68rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .kt-facts dd { margin: 4px 0 0; font-size: .95rem; line-height: 1.5; }
+    .kt-points { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 48px; }
+    .kt-point { padding: 24px; border: 1px solid #d8e5ec; border-radius: 14px; background: #fff; }
+    .kt-point b { display: block; color: var(--rg-blue); font-size: 1.6rem; font-family: 'Libre Baskerville', serif; line-height: 1.1; }
+    .kt-point h3 { margin: 10px 0 0; color: var(--rg-navy); font-size: 1.02rem; }
+    .kt-point p { margin: 8px 0 0; color: var(--rg-muted); font-size: .9rem; line-height: 1.65; }
+    .kt-dev { display: grid; grid-template-columns: 1fr auto; gap: 24px 40px; align-items: center; margin-top: 18px; padding: 26px 28px; border-radius: 14px; background: #eef5f8; }
+    .kt-dev h3 { margin: 0; color: var(--rg-navy); font-size: 1.05rem; }
+    .kt-dev p { margin: 8px 0 0; color: var(--rg-muted); font-size: .92rem; line-height: 1.7; }
+    .kt-point h3, .kt-dev h3, .rg-location h3, .kt-nearby h3 { font-family: 'DM Sans', system-ui, sans-serif; font-weight: 700; letter-spacing: 0; }
+    .rg-location h3 { font-size: 1.05rem; }
+    /* Interactive site plan */
+    .kt-explore { background: #fff; }
+    .kt-map-scroll { margin-top: 34px; overflow-x: auto; border: 1px solid #d8e5ec; border-radius: 18px; background: #f6f3ec; box-shadow: 0 18px 48px rgba(16,40,63,.08); -webkit-overflow-scrolling: touch; }
+    .kt-map { position: relative; min-width: 100%; }
+    .kt-map > img { display: block; width: 100%; height: auto; }
+    .kt-pin { position: absolute; transform: translate(-50%, -50%); width: 38px; height: 38px; padding: 0; border: 3px solid #fff; border-radius: 50%; background: var(--rg-navy); color: #fff; font: 700 .95rem/1 'DM Sans', system-ui, sans-serif; cursor: pointer; box-shadow: 0 6px 16px rgba(16,40,63,.35); transition: transform .15s ease, background .15s ease; }
+    .kt-pin::after { content: ''; position: absolute; inset: -9px; border-radius: 50%; border: 2px solid rgba(16,40,63,.35); animation: kt-pulse 2.4s ease-out infinite; }
+    .kt-pin:hover, .kt-pin:focus-visible, .kt-pin.is-hot { background: #25a95b; transform: translate(-50%, -50%) scale(1.18); outline: none; }
+    .kt-pin span { position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%); padding: 5px 10px; border-radius: 8px; background: var(--rg-navy); color: #fff; font-size: .74rem; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .15s ease; }
+    .kt-pin:hover span, .kt-pin:focus-visible span, .kt-pin.is-hot span { opacity: 1; }
+    @keyframes kt-pulse { 0% { transform: scale(.7); opacity: 1; } 100% { transform: scale(1.35); opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .kt-pin::after { animation: none; } }
+    .kt-map-cap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; margin: 12px 4px 0; color: var(--rg-muted); font-size: .84rem; }
+    .kt-map-cap a { color: var(--rg-blue); }
+    .kt-swipe { display: none; }
+    .kt-phase-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; margin: 44px 0 16px; padding-bottom: 12px; border-bottom: 2px solid var(--rg-navy); }
+    .kt-phase-head h3 { margin: 0; color: var(--rg-navy); font-family: 'Libre Baskerville', serif; font-size: 1.35rem; }
+    .kt-phase-head span { color: var(--rg-muted); font-size: .9rem; }
+    .kt-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .kt-card { display: flex; flex-direction: column; padding: 0; overflow: hidden; border: 1px solid #d8e5ec; border-radius: 14px; background: #fff; color: inherit; font: inherit; text-align: left; cursor: pointer; transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+    .kt-card:hover, .kt-card:focus-visible, .kt-card.is-hot { transform: translateY(-3px); border-color: var(--rg-blue); box-shadow: 0 16px 34px rgba(16,40,63,.14); outline: none; }
+    .kt-card-img { position: relative; display: block; aspect-ratio: 16 / 10; background: #e8eef1; }
+    .kt-card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .kt-num { position: absolute; top: 10px; left: 10px; display: grid; place-items: center; width: 32px; height: 32px; border: 2px solid #fff; border-radius: 50%; background: var(--rg-navy); color: #fff; font-size: .85rem; font-weight: 700; }
+    .kt-card-body { display: flex; flex-direction: column; gap: 4px; flex: 1; padding: 16px 18px 18px; }
+    .kt-card-body strong { color: var(--rg-navy); font-family: 'Libre Baskerville', serif; font-size: 1.12rem; }
+    .kt-card-body small { color: var(--rg-muted); font-size: .8rem; }
+    .kt-card-meta { margin-top: 6px; color: var(--rg-ink); font-size: .86rem; font-weight: 600; }
+    .kt-card-cta { margin-top: auto; padding-top: 12px; color: var(--rg-blue); font-size: .82rem; font-weight: 700; }
+    .kt-details { display: none; }
+    /* Layout window */
+    .kt-modal { position: fixed; inset: 0; margin: auto; width: min(1240px, 96vw); max-width: none; height: min(880px, 94vh); max-height: none; padding: 0; border: 0; border-radius: 18px; background: #fff; color: var(--rg-ink); box-shadow: 0 30px 80px rgba(0,0,0,.35); overflow: hidden; }
+    .kt-modal[open] { display: flex; flex-direction: column; }
+    .kt-modal::backdrop { background: rgba(10,22,34,.72); }
+    html.kt-lock { overflow: hidden; }
+    .kt-modal-bar { display: flex; align-items: center; gap: 12px; padding: 12px 14px 12px 18px; border-bottom: 1px solid #e3ebef; }
+    .kt-tabs { display: flex; gap: 8px; flex: 1; overflow-x: auto; scrollbar-width: thin; padding: 2px; }
+    .kt-tab { flex: none; padding: 8px 14px; border: 1px solid #d8e5ec; border-radius: 999px; background: #fff; color: var(--rg-navy); font: 600 .8rem/1.2 'DM Sans', system-ui, sans-serif; cursor: pointer; white-space: nowrap; }
+    .kt-tab b { margin-right: 6px; color: var(--rg-blue); }
+    .kt-tab[aria-selected="true"] { background: var(--rg-navy); border-color: var(--rg-navy); color: #fff; }
+    .kt-tab[aria-selected="true"] b { color: var(--rg-sky); }
+    .kt-close { flex: none; width: 42px; height: 42px; border: 0; border-radius: 50%; background: #eef3f6; color: var(--rg-navy); font-size: 1.5rem; line-height: 1; cursor: pointer; }
+    .kt-modal-body { flex: 1; min-height: 0; overflow: auto; }
+    .kt-detail { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(300px, 1fr); min-height: 100%; }
+    .kt-d-plan { display: flex; flex-direction: column; justify-content: center; gap: 10px; padding: 22px; background: #fbf8f3; }
+    .kt-d-plan a { display: block; cursor: zoom-in; }
+    .kt-d-plan img { display: block; width: 100%; height: auto; max-height: calc(min(880px, 94vh) - 190px); object-fit: contain; }
+    .kt-d-hint { margin: 0; color: var(--rg-muted); font-size: .78rem; text-align: center; }
+    .kt-d-info { padding: 26px 28px 28px; border-left: 1px solid #e3ebef; }
+    .kt-d-phase { color: var(--rg-blue); font-size: .7rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+    .kt-d-info h3 { margin: 8px 0 0; color: var(--rg-navy); font-family: 'Libre Baskerville', serif; font-size: 1.9rem; }
+    .kt-d-label { margin: 6px 0 0; color: var(--rg-muted); font-size: .9rem; }
+    .kt-d-specs { margin: 18px 0 0; }
+    .kt-d-specs div { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid #e8eef1; font-size: .9rem; }
+    .kt-d-specs dt { color: var(--rg-muted); }
+    .kt-d-specs dd { margin: 0; color: var(--rg-ink); font-weight: 700; text-align: right; }
+    .kt-d-note { margin: 16px 0 0; color: var(--rg-muted); font-size: .92rem; line-height: 1.7; }
+    .kt-d-ext { display: block; width: 100%; margin-top: 16px; border-radius: 10px; aspect-ratio: 16 / 9; object-fit: cover; }
+    .kt-d-info .rg-btn { width: 100%; margin-top: 18px; }
+    .kt-modal-nav { display: flex; justify-content: space-between; gap: 12px; padding: 10px 14px; border-top: 1px solid #e3ebef; }
+    .kt-modal-nav button { padding: 10px 16px; border: 1px solid #d8e5ec; border-radius: 999px; background: #fff; color: var(--rg-navy); font: 700 .82rem/1 'DM Sans', system-ui, sans-serif; cursor: pointer; }
+    /* Location */
+    .kt-loc-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 40px; align-items: start; margin-top: 38px; }
+    .kt-loc-map { margin: 0; padding: 10px; border-radius: 16px; background: #fff; }
+    .kt-loc-map a { display: block; cursor: zoom-in; }
+    .kt-loc-map img { display: block; width: 100%; height: auto; border-radius: 10px; }
+    .kt-loc-map figcaption { margin: 10px 4px 2px; color: var(--rg-muted); font-size: .8rem; }
+    .rg-location h3 { margin: 0 0 4px; font-size: 1.05rem; color: #fff; }
+    .rg-location .rg-list { margin-top: 14px; }
+    .rg-location .rg-list li { line-height: 1.6; }
+    .kt-dist { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin: 28px 0 0; padding: 0; list-style: none; }
+    .kt-dist li { padding: 14px 16px; border-radius: 12px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); }
+    .kt-dist strong { display: block; color: var(--rg-sky); font-family: 'Libre Baskerville', serif; font-size: 1.35rem; }
+    .kt-dist span { display: block; margin-top: 4px; color: rgba(255,255,255,.85); font-size: .84rem; line-height: 1.4; }
+    .kt-nearby { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 34px; }
+    .kt-nearby div { padding: 20px; border-radius: 14px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); }
+    .kt-nearby ul { margin: 10px 0 0; padding-left: 18px; color: rgba(255,255,255,.82); font-size: .88rem; line-height: 1.75; }
+    .kt-loc-note { margin: 22px 0 0; color: rgba(255,255,255,.7); font-size: .84rem; line-height: 1.6; }
+    @media (max-width: 1000px) {
+      .kt-about-grid, .kt-loc-grid { grid-template-columns: 1fr; gap: 32px; }
+      .kt-points { grid-template-columns: repeat(2, 1fr); }
+      .kt-cards { grid-template-columns: repeat(2, 1fr); }
+      .kt-nearby { grid-template-columns: repeat(2, 1fr); }
+      .kt-detail { grid-template-columns: 1fr; }
+      .kt-d-info { border-left: 0; border-top: 1px solid #e3ebef; }
+      .kt-d-plan img { max-height: none; }
+    }
+    @media (max-width: 640px) {
+      .kt-points, .kt-nearby { grid-template-columns: 1fr; }
+      .kt-cards { gap: 10px; }
+      .kt-card-body { padding: 12px 12px 14px; }
+      .kt-card-body strong { font-size: 1rem; }
+      .kt-card-cta { padding-top: 8px; }
+      .kt-dev { grid-template-columns: 1fr; padding: 22px; }
+      .kt-map { width: 780px; }
+      .kt-swipe { display: inline; }
+      .kt-pin { width: 32px; height: 32px; font-size: .85rem; }
+      .kt-modal { width: 100vw; height: 100dvh; max-height: 100dvh; border-radius: 0; }
+      .kt-d-plan { padding: 12px; }
+      .kt-d-info { padding: 20px 18px 24px; }
+      .kt-d-info h3 { font-size: 1.55rem; }
+      .rg-hero-actions .rg-btn { width: 100%; }
+    }"""
+
+JS = r"""
+<script>
+(function () {
+  var dlg = document.querySelector('.kt-modal');
+  if (!dlg) return;
+  var body = dlg.querySelector('.kt-modal-body');
+  var tabs = dlg.querySelector('.kt-tabs');
+  var order = Array.prototype.map.call(document.querySelectorAll('.kt-detail'), function (d) { return d.getAttribute('data-type'); });
+  var current = null, opener = null;
+  function hot(type, on) {
+    document.querySelectorAll('[data-type="' + type + '"].kt-pin, [data-type="' + type + '"].kt-card').forEach(function (el) { el.classList.toggle('is-hot', on); });
+  }
+  function show(type) {
+    var src = document.getElementById('type-' + type);
+    if (!src) return;
+    current = type;
+    var copy = src.cloneNode(true);
+    copy.removeAttribute('id');
+    body.innerHTML = '';
+    body.appendChild(copy);
+    body.scrollTop = 0;
+    tabs.querySelectorAll('.kt-tab').forEach(function (t) {
+      var sel = t.getAttribute('data-type') === type;
+      t.setAttribute('aria-selected', sel ? 'true' : 'false');
+      if (sel && t.scrollIntoView) t.scrollIntoView({ block: 'nearest', inline: 'center' });
+    });
+    dlg.setAttribute('aria-label', src.getAttribute('data-title') + ' floor plan and details');
+    if (history.replaceState) history.replaceState(null, '', '#type-' + type);
+  }
+  function open(type, from) {
+    opener = from || null;
+    show(type);
+    if (!dlg.open) { if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); }
+    document.documentElement.classList.add('kt-lock');
+  }
+  function step(n) { var i = order.indexOf(current); show(order[(i + n + order.length) % order.length]); }
+  document.querySelectorAll('.kt-pin, .kt-card').forEach(function (el) {
+    var t = el.getAttribute('data-type');
+    el.addEventListener('click', function () { open(t, el); });
+    el.addEventListener('mouseenter', function () { hot(t, true); });
+    el.addEventListener('mouseleave', function () { hot(t, false); });
+    el.addEventListener('focus', function () { hot(t, true); });
+    el.addEventListener('blur', function () { hot(t, false); });
+  });
+  tabs.addEventListener('click', function (e) { var t = e.target.closest('.kt-tab'); if (t) show(t.getAttribute('data-type')); });
+  dlg.querySelector('.kt-prev').addEventListener('click', function () { step(-1); });
+  dlg.querySelector('.kt-next').addEventListener('click', function () { step(1); });
+  dlg.querySelector('.kt-close').addEventListener('click', function () { dlg.close ? dlg.close() : dlg.removeAttribute('open'); onClose(); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') step(1); else if (e.key === 'ArrowLeft') step(-1); });
+  function onClose() {
+    document.documentElement.classList.remove('kt-lock');
+    if (history.replaceState) history.replaceState(null, '', location.pathname + location.search);
+    if (opener && opener.focus) opener.focus();
+  }
+  dlg.addEventListener('close', onClose);
+  var m = location.hash.match(/^#type-([a-z0-9-]+)$/);
+  if (m && order.indexOf(m[1]) > -1) open(m[1]);
+})();
+</script>"""
 
 WA = 'https://wa.me/601156348518?text='
 def wa(msg): return WA + quote(msg, safe='')
 def esc(s): return html.escape(s, quote=True)
+def strip(s): return re.sub('<[^>]+>', '', s)
 
 def img(name, alt, hero=False):
     # 790px source images: one 720w WebP copy is made by tools/make-responsive-images.py
@@ -56,170 +231,242 @@ def img(name, alt, hero=False):
         return f'<img class="rg-hero-media" fetchpriority="high" src="{src}" srcset="{srcset}" sizes="100vw" alt="{esc(alt)}">'
     return f'src="{src}" srcset="{srcset}" sizes="(max-width: 860px) 100vw, 860px" alt="{esc(alt)}" loading="lazy" decoding="async"'
 
-def product(p, precinct):
-    specs = ''.join(f'<div class="rg-product-spec"><small>{k}</small><strong>{v}</strong></div>' for k, v in p['specs'] if 'price' not in k.lower())
+def spec(p, key):
+    return next((v for k, v in p['specs'] if k == key), '')
+
+def card(p):
+    bb = spec(p, 'Bedrooms / bathrooms').split(' / ')
+    meta = f"{bb[0]} bed · {bb[1]} bath · {spec(p, 'Built-up').split(' (')[0]}"
+    return (f'<button class="kt-card" type="button" data-type="{p["key"]}" aria-label="Open the {esc(p["name"])} floor plan">'
+            f'<span class="kt-card-img"><img src="/img-r/photos/the-kews/{p["img"]}-720.webp" alt="" loading="lazy" decoding="async"><span class="kt-num">{p["num"]}</span></span>'
+            f'<span class="kt-card-body"><strong>{p["name"]}</strong><small>{p["label"]}</small>'
+            f'<span class="kt-card-meta">{meta}</span><span class="kt-card-cta">View layout →</span></span></button>')
+
+def detail(p, precinct, total):
+    specs = ''.join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in p['specs'] if 'price' not in k.lower())
     msg = f"Hi Sam, please send me the latest price, floor plan and available units for {precinct} {p['name']} at The Kews."
-    alt = p["name"] + " at The Kews " + precinct
-    if p.get('plan'):
-        plan = f'../photos/the-kews/{p["plan"]}.jpg'
-        media = (f'<div class="rg-plan-media"><span class="rg-plan-tag">Floor plan</span>'
-                 f'<a class="rg-plan-link" href="{plan}" target="_blank" rel="noopener" aria-label="Open the {esc(p["name"])} floor plan in full size">'
-                 f'<img src="{plan}" alt="{esc(alt)} ground and first floor plan" loading="lazy" decoding="async"></a>'
-                 f'<div class="rg-plan-foot"><span class="rg-plan-hint">Tap the plan to enlarge. Exterior shown on the right.</span>'
-                 f'<img class="rg-plan-thumb" src="/img-r/photos/the-kews/{p["img"]}-720.webp" alt="{esc(alt)} exterior, developer artist impression" loading="lazy" decoding="async"></div></div>')
-    else:
-        media = (f'<div class="rg-img-wrap"><img class="rg-product-image" {img(p["img"], alt + " - developer artist impression")}>'
-                 f'<span class="rg-plan-tag">Floor plan on request</span></div>')
-    return (f'<article class="rg-product">{media}<div class="rg-product-body">\n'
-            f'          <span class="rg-product-label">{p["label"]}</span><h3>{p["name"]}</h3>\n'
-            f'          <div class="rg-product-specs">{specs}</div>\n'
-            f'          <p class="rg-product-note">{p["note"]}</p>\n'
-            f'          <a class="rg-btn rg-btn-dark" href="{wa(msg)}" target="_blank" rel="noopener">Ask about {p["name"]}</a>\n'
-            f'        </div></article>')
+    alt = f'{p["name"]} at The Kews {precinct}'
+    plan = f'../photos/the-kews/{p["plan"]}.jpg'
+    return (f'<article class="kt-detail" id="type-{p["key"]}" data-type="{p["key"]}" data-title="{esc(p["name"])}">'
+            f'<div class="kt-d-plan"><a href="{plan}" target="_blank" rel="noopener" aria-label="Open the {esc(p["name"])} floor plan in full size">'
+            f'<img src="{plan}" alt="{esc(alt)} floor plan, developer brochure" loading="lazy" decoding="async"></a>'
+            f'<p class="kt-d-hint">Tap the plan to open it full size.</p></div>'
+            f'<div class="kt-d-info"><span class="kt-d-phase">{p["phase"]} · Type {p["num"]} of {total}</span><h3>{p["name"]}</h3><p class="kt-d-label">{p["label"]}</p>'
+            f'<dl class="kt-d-specs">{specs}</dl><p class="kt-d-note">{p["note"]}</p>'
+            f'<img class="kt-d-ext" src="/img-r/photos/the-kews/{p["img"]}-720.webp" alt="{esc(alt)} exterior, developer artist impression" loading="lazy" decoding="async">'
+            f'<a class="rg-btn" href="{wa(msg)}" target="_blank" rel="noopener">Ask Sam about {p["name"]}</a></div></article>')
+
+DEV = ('The developer is <strong>WM Senibong</strong>, and the developing company is Kews Senibong Sdn Bhd. Its brochure says it is a multiple award-winning developer of master-planned communities in southern Malaysia, including Senibong Cove, Crest@Austin and Centennial ParcVista. It manages a landbank of more than 2,000 acres with a projected gross development value of over RM30 billion. '
+       'The Kews Sales Gallery is at KM 36, Mukim Tanjung Kupang, 81550 Gelang Patah. The developer lists its hours as 8:30am–5:30pm on weekdays and 10am–4pm on weekends.')
+
+LOC_INTRO = ('The Kews is on the western side of Johor Bahru, in Iskandar Puteri, right next to Senibong Golf Club. '
+             'The developer\'s brochure map shows about 5 km of road to the Second Link customs checkpoint through the Coastal Highway Southern Link.')
+ACCESS = [
+    '<strong>Second Link to Singapore:</strong> about 5 km to the Sultan Abu Bakar CIQ through the Coastal Highway Southern Link, based on the brochure map. Singapore is listed at 21 km.',
+    '<strong>Highways:</strong> the Second Link Expressway runs north to the North–South Expressway and Senai International Airport (34 km).',
+    '<strong>Coastal Highway:</strong> connects Iskandar Puteri with Puteri Harbour, Kota Iskandar and Johor Bahru city along the Straits of Johor.',
+    '<strong>RTS Link:</strong> the RTS station is at Bukit Chagar in JB city centre, on the other side of JB. For trips to western Singapore, the Second Link is the nearer crossing from The Kews.',
+]
+DISTANCES = [('100 m', 'Senibong Golf Club'), ('5 km', 'Nusajaya Tech Park'), ('9 km', 'EduCity'), ('10 km', 'Gleneagles Hospital Medini and Legoland Malaysia'),
+             ('11 km', 'X Park Sunway Iskandar'), ('15 km', 'Puteri Harbour'), ('16 km', 'Port of Tanjung Pelepas'), ('21 km', 'Singapore'), ('34 km', 'Senai International Airport')]
+NEARBY = [
+    ('Schools &amp; universities', ['EduCity', 'University of Southampton Malaysia', 'Marlborough College Malaysia', 'Raffles American School', 'Sunway International School', 'Invictus International School']),
+    ('Healthcare', ['Gleneagles Hospital Medini', 'Columbia Asia Hospital']),
+    ('Shopping &amp; leisure', ['Mall of Medini (Jaya Grocer)', 'Sunway Big Box Retail Park', 'Eco Galleria (Jaya Grocer)', 'Legoland Malaysia', 'X Park Sunway Iskandar', 'Puteri Harbour', 'Leisure Farm']),
+    ('Work &amp; transport', ['Second Link CIQ', 'Nusajaya Tech Park', 'Nusa Cemerlang Industrial Park', 'Setia Business Park', 'Kota Iskandar', 'Port of Tanjung Pelepas']),
+]
 
 FAQ_COMMON_LOC = ('The Kews is at Tanjung Kupang, Gelang Patah, in the Iskandar Puteri city council area (MBIP), on the western side of Johor near the Second Link to Tuas. '
-                  'The developer names Senibong Golf Club, the Sultan Abu Bakar CIQ Complex (Second Link), EduCity, Gleneagles Hospital Medini, Mall of Medini, Eco Galleria, Legoland Malaysia and Leisure Farm as nearby landmarks. '
-                  'The developer\'s Kew Woods brochure gives straight distances from Kew Woods: Senibong Golf Club 100 m, Nusajaya Tech Park 5 km, EduCity 9 km, Gleneagles Hospital Medini and Legoland Malaysia 10 km, Puteri Harbour 15 km and Singapore 21 km. Drive times depend on traffic and the checkpoint queue, so test the drive at the times you will travel.')
+                  'The developer\'s Kew Woods brochure lists these distances: Senibong Golf Club 100 m, Nusajaya Tech Park 5 km, EduCity 9 km, Gleneagles Hospital Medini and Legoland Malaysia 10 km, Puteri Harbour 15 km, Singapore 21 km and Senai International Airport 34 km. Its map also shows about 5 km to the Second Link checkpoint through the Coastal Highway Southern Link. Drive times depend on traffic and the checkpoint queue, so test the drive at the times you will travel.')
+FAQ_DEV = ('WM Senibong, through its developing company Kews Senibong Sdn Bhd. Its brochure says it has built master-planned communities such as Senibong Cove, Crest@Austin and Centennial ParcVista, and it manages more than 2,000 acres of land in southern Malaysia.')
 FAQ_FOREIGN = ('Foreigners can buy landed homes in Johor, but each purchase needs Johor State Authority consent and must meet the state\'s minimum price rules for that property type. '
                'Rules are reviewed from time to time, so I check the exact unit before you book. See my <a href="/articles/singaporean-buying-property-jb-guide">Singaporean buyer guide to JB property</a> for the full cost and approval steps.')
 
+def points(fac_title, fac_text):
+    return [
+        ('Freehold', 'Freehold title', 'Every home in both phases is freehold, according to the developer\'s approved advertisements.'),
+        ('100 m', 'Next to Senibong Golf Club', 'The golf club is listed at 100 m away, so the township has a green, open setting.'),
+        ('5 km', 'Near the Second Link', 'The brochure map shows about 5 km to the Second Link checkpoint through the Coastal Highway Southern Link.'),
+        ('Gated', 'Guarded entry', 'The developer says secure entry points manage local traffic, visitor registration and neighbourhood surveillance.'),
+        ('3 gen', 'Built for multi-generation families', 'Most house types have a bedroom on the ground floor for parents or a helper, and the 3-storey plans give a whole floor to a junior master or master suite.'),
+        ('Club', fac_title, fac_text),
+    ]
+
 PROJECTS = {
  'kew-green': dict(
-  slug='the-kews-kew-green', name='Kew Green', site_plan='kew-green-site-plan', site_cap='Kew Green site plan: Phase 1 link homes (Pine, Fir, Elm) and Phase 2 link, cluster and semi-D homes (Palm, Cassia, Birch, Oak).', other='Kew Woods', other_slug='the-kews-kew-woods',
+  slug='the-kews-kew-green', name='Kew Green', other='Kew Woods', other_slug='the-kews-kew-woods',
   title='The Kews Kew Green - Freehold Link, Cluster &amp; Semi-D | Sam Tee',
-  desc='The Kews Kew Green, Gelang Patah: freehold link, cluster and semi-D homes from RM1,063,000. Compare 9 house types, sizes and completion dates.',
+  desc='The Kews Kew Green, Gelang Patah: freehold link, cluster and semi-D homes by WM Senibong. See the site plan, every floor plan, location and price range.',
   og_title='The Kews Kew Green - Freehold Landed Homes near Second Link',
-  og_desc='Compare the 9 Kew Green house types: Pine, Fir, Elm, Palm, Cassia, Oak and Birch. Get current prices and floor plans from Sam Tee.',
+  og_desc='Explore the Kew Green site plan and floor plans: Pine, Fir, Elm, Palm, Cassia, Oak and Birch. Price range RM1.06M to RM3.81M.',
   hero='kew-green-oak', hero_alt='Kew Green Oak semi-detached home at The Kews, developer artist impression',
   h1='Freehold landed homes, from first home to multi-generation.',
-  hero_copy='Kew Green is the first precinct of The Kews by WM Senibong at Tanjung Kupang, Gelang Patah. Nine house types across two phases, from a 20\' × 70\' link home to a semi-D with a basement.',
-  pills=['Freehold', 'Link · Cluster · Semi-D', '9 house types · 2 phases'],
+  hero_copy='Kew Green is a precinct of The Kews, a freehold township by WM Senibong at Tanjung Kupang, Gelang Patah, next to Senibong Golf Club. Seven house types in two phases, from a 20\' × 70\' link home to a semi-D with a basement.',
+  pills=['Freehold', 'Link · Cluster · Semi-D', '7 house types · 2 phases'],
   stats=[('RM1.06M – 3.81M', 'Price range, Phase 1 & 2'), ('Freehold', 'Land tenure'), ('2,003–4,975 sq ft', 'Built-up range'), ('2027 · 2028', 'Expected completion')],
-  types_title='Nine house types. Two phases.',
-  types_intro='Start with the space your family needs. Kew Green 1 is link homes only. Kew Green 2 adds a wider link home, cluster homes and semi-detached homes. Land size describes the lot; built-up describes the house. Tap a floor plan to enlarge it.',
+  about_title='A freehold precinct inside The Kews township.',
+  about=['Kew Green is one of two landed precincts at The Kews, a freehold township by WM Senibong at Tanjung Kupang, Gelang Patah, in Iskandar Puteri. The other precinct is <a href="/projects/the-kews-kew-woods">Kew Woods</a>. Kew Green has link, cluster and semi-detached homes, and it completes first: Phase 1 is expected in October 2027 and Phase 2 in September 2028.',
+         'The developer describes The Kews as a resort-style address surrounded by greenery, designed for multi-generation families. You can see this in the plans. Most Kew Green homes have a bedroom on the ground floor for parents or a helper, and the 3-storey Elm and Oak give a whole floor to older children or grandparents.',
+         'The township sits right beside Senibong Golf Club and close to the Second Link, so it is worth a look if your family often travels to the Tuas side of Singapore.'],
+  facts=[('Developer', 'WM Senibong (Kews Senibong Sdn Bhd)'), ('Location', 'Tanjung Kupang, Gelang Patah, Iskandar Puteri'), ('Tenure', 'Freehold'), ('Homes', '331 units in 2 phases (171 + 160)'), ('House types', 'Link, cluster and semi-detached'), ('Price range', 'RM1,063,000 – RM3,814,000'), ('Expected completion', 'October 2027 (Phase 1) · September 2028 (Phase 2)')],
+  fac_point=('Township facilities', 'The developer plans swimming pools, an outdoor gym, a clubhouse, playgrounds, open lawns and a community pavilion.'),
+  site_plan='kew-green-site-plan', site_alt='Kew Green site plan with Phase 1 and Phase 2 house types',
+  site_cap='Kew Green site plan from the developer. Colours follow the legend at the top right.',
+  pins=[('pine', 30, 24), ('fir', 55, 38.5), ('elm', 42, 52), ('palm', 83.5, 54), ('cassia', 30, 68), ('cassia', 91, 77), ('oak', 25, 81), ('oak', 10.5, 70), ('birch', 79, 71.5), ('birch', 40.4, 66)],
+  types_title='Tap a number on the site plan to see the layout.',
+  types_intro='Every house type opens in one window with its floor plan, size and room count. Use the tabs or the arrows to move between types, with no scrolling. The numbers on the site plan match the house types below.',
   phases=[
    ('Kew Green 1', 'Pine, Fir & Elm · 171 link homes · RM1,063,000 – RM2,099,000 · expected completion October 2027', [
-    dict(name='Pine', img='kew-green-pine', plan='kew-green-pine-floor-plan', label="20' × 70' · Double-storey link",
-         specs=[('Published price', 'From RM1,063,000'), ('Land size', "20' × 70'"), ('Built-up', '2,003 sq ft'), ('Bedrooms / bathrooms', '4 / 4'), ('Units', '55')],
-         note='The entry point to Kew Green. A ground-floor bedroom with its own bathroom sits beside the kitchen, useful for a parent or helper. Three bedrooms and a family area upstairs.'),
-    dict(name='Fir', img='kew-green-fir', plan='kew-green-fir-floor-plan', label="22' × 80' · Double-storey link",
-         specs=[('Price', 'Ask Sam'), ('Land size', "22' × 80'"), ('Built-up', '2,581 sq ft'), ('Bedrooms / bathrooms', '4 / 4'), ('Units', '77')],
-         note="A wider and deeper lot than Pine. Bedroom 4 and its bathroom are on the ground floor near the foyer, with the kitchen and patio at the back. Three bedrooms and a family area upstairs."),
-    dict(name='Elm', img='kew-green-elm', plan='kew-green-elm-floor-plan', label="22' × 90' · Three-storey link",
-         specs=[('Price', 'Ask Sam'), ('Land size', "22' × 90'"), ('Built-up', '3,433 sq ft'), ('Bedrooms / bathrooms', '4 / 6'), ('Units', '39')],
+    dict(key='pine', name='Pine', img='kew-green-pine', plan='kew-green-pine-floor-plan', label="20' × 70' · Double-storey link",
+         specs=[('Land size', "20' × 70'"), ('Built-up', '2,003 sq ft'), ('Bedrooms / bathrooms', '4 / 4'), ('Units', '55')],
+         note='The entry point to Kew Green. A ground-floor bedroom with its own bathroom sits beside the kitchen, useful for a parent or helper. Three bedrooms and a family area are upstairs.'),
+    dict(key='fir', name='Fir', img='kew-green-fir', plan='kew-green-fir-floor-plan', label="22' × 80' · Double-storey link",
+         specs=[('Land size', "22' × 80'"), ('Built-up', '2,581 sq ft'), ('Bedrooms / bathrooms', '4 / 4'), ('Units', '77')],
+         note='A wider and deeper lot than Pine. Bedroom 4 and its bathroom are on the ground floor near the foyer, with the kitchen and patio at the back. Three bedrooms and a family area are upstairs.'),
+    dict(key='elm', name='Elm', img='kew-green-elm', plan='kew-green-elm-floor-plan', label="22' × 90' · Three-storey link",
+         specs=[('Land size', "22' × 90'"), ('Built-up', '3,433 sq ft'), ('Bedrooms / bathrooms', '4 / 6'), ('Units', '39')],
          note='Three floors. Bedroom 4 is on the ground floor at the front. The master bedroom and two more bedrooms are on the first floor. The second floor is an entertainment area with its own bathroom and balcony.'),
    ]),
    ('Kew Green 2', 'Palm, Cassia, Oak & Birch · 160 units · RM1,397,000 – RM3,814,000 · expected completion September 2028', [
-    dict(name='Palm', img='kew-green-palm', plan='kew-green-palm-floor-plan', label="24' × 70' · Double-storey link",
-         specs=[('Published price', 'RM1,397,000 – RM1,891,000'), ('Land size', "24' × 70'"), ('Built-up', '2,497 sq ft'), ('Bedrooms / bathrooms', '4 / 4'), ('Units', '16')],
+    dict(key='palm', name='Palm', img='kew-green-palm', plan='kew-green-palm-floor-plan', label="24' × 70' · Double-storey link",
+         specs=[('Land size', "24' × 70'"), ('Built-up', '2,497 sq ft'), ('Bedrooms / bathrooms', '4 / 4'), ('Units', '16')],
          note="A 24' frontage, wider than the Kew Green 1 link homes, with two store rooms, a patio and an upstairs balcony."),
-    dict(name='Cassia', img='kew-green-cassia', plan='kew-green-cassia-floor-plan', label="34' × 75' · Double-storey cluster",
-         specs=[('Published price', 'RM1,655,000 – RM2,198,000'), ('Land size', "34' × 75'"), ('Built-up', '2,710 sq ft (2,787 sq ft with balcony)'), ('Bedrooms / bathrooms', '4 / 5'), ('Units', '76 (60 + 16 with balcony)')],
+    dict(key='cassia', name='Cassia', img='kew-green-cassia', plan='kew-green-cassia-floor-plan', label="34' × 75' · Double-storey cluster",
+         specs=[('Land size', "34' × 75'"), ('Built-up', '2,710 sq ft (2,787 sq ft with balcony)'), ('Bedrooms / bathrooms', '4 / 5'), ('Units', '76 (60 + 16 with balcony)')],
          note='A cluster home with a wet and dry kitchen, two store rooms and a ground-floor bedroom with its own bathroom. The balcony version adds a balcony off the first floor.'),
-    dict(name='Oak', img='kew-green-oak', plan='kew-green-oak-floor-plan', label="39'–45' × 90' · Three-storey semi-D",
-         specs=[('Published price (Oak & Birch)', 'RM2,648,000 – RM3,814,000'), ('Land size', "39' / 40' / 45' × 90'"), ('Built-up', '4,679 sq ft (4,975 sq ft with basement)'), ('Bedrooms / bathrooms', '6 / 7 + powder room'), ('Units', '56 (50 + 6 with basement)')],
+    dict(key='oak', name='Oak', img='kew-green-oak', plan='kew-green-oak-floor-plan', label="39'–45' × 90' · Three-storey semi-D",
+         specs=[('Land size', "39' / 40' / 45' × 90'"), ('Built-up', '4,679 sq ft (4,975 sq ft with basement)'), ('Bedrooms / bathrooms', '6 / 7 + powder room'), ('Units', '56 (50 + 6 with basement)')],
          note='The largest Kew Green home. Bedroom 5 is on the ground floor, four bedrooms are on the first floor, and a junior master suite with an entertainment area is on the second floor. In the 6 basement units, that suite sits on a lower ground floor that opens to a garden patio. <a href="../photos/the-kews/kew-green-oak-basement-floor-plan.jpg" target="_blank" rel="noopener">See the basement plan</a>.'),
-    dict(name='Birch', img='kew-green-birch', plan='kew-green-birch-floor-plan', label="39' × 90'/120' · Double-storey semi-D",
-         specs=[('Published price (Oak & Birch)', 'RM2,648,000 – RM3,814,000'), ('Land size', "39' × 90' or 39' × 120'"), ('Built-up', '3,660 – 4,091 sq ft'), ('Bedrooms / bathrooms', '5 / 6 + powder room'), ('Units', '12')],
+    dict(key='birch', name='Birch', img='kew-green-birch', plan='kew-green-birch-floor-plan', label="39' × 90'/120' · Double-storey semi-D",
+         specs=[('Land size', "39' × 90' or 39' × 120'"), ('Built-up', '3,660 – 4,091 sq ft'), ('Bedrooms / bathrooms', '5 / 6 + powder room'), ('Units', '12')],
          note='A two-storey semi-D on a 90 ft or 120 ft deep lot. Bedroom 5 is on the ground floor; the master bedroom and three more bedrooms are upstairs. The plan shows both versions.'),
    ]),
   ],
   fac_img='kew-green-guardhouse', fac_alt='Kew Green guarded entrance, developer artist impression',
   fac_title='Guarded entry and township facilities.',
-  facilities=['Kew Green guarded entrance', 'Township clubhouse and swimming pool', 'Outdoor gym', 'Playgrounds and community pavilion', 'Open lawns and parks'],
+  facilities=['Guarded entrance with secure entry points', 'Clubhouse and swimming pools', 'Outdoor gym', 'Playgrounds and a community pavilion', 'Open lawns, parks and green spaces'],
   take_h='For families who want a new freehold landed home on the Second Link side of JB.',
   take=['Kew Green gives you a clear ladder of choices in one precinct: a link home from about RM1.06 million, wider cluster homes, and large semi-Ds for families who want space for parents or older children.',
         'It is worth a look if you or your family often drive through the Second Link to Tuas, or if you want a quieter residential setting away from the busier Medini and Eco Botanic commercial areas.'],
   tradeoff='This is a new launch with completion expected in October 2027 (Kew Green 1) and September 2028 (Kew Green 2). You will need a car for shopping, dining and school runs, and the surrounding area is still developing.',
   faq=[
    ('What is the tenure of Kew Green?', 'Freehold, for both Kew Green 1 and Kew Green 2.'),
-   ('What is the starting price?', 'The published starting price is RM1,063,000 for a Pine link home in Kew Green 1. Prices, promotions and availability change, so ask me for the current price of the exact unit. The developer\'s price list also shows a 15% discount for Bumiputera buyers.'),
+   ('What is the price range?', 'The developer\'s approved advertisements show RM1,063,000 to RM2,099,000 for Kew Green 1 and RM1,397,000 to RM3,814,000 for Kew Green 2. Prices, promotions and availability change, so ask me for the current price of the exact unit. The developer also lists a 15% discount for Bumiputera buyers.'),
    ('When will Kew Green be completed?', 'Kew Green 1 (Pine, Fir, Elm) is expected to complete in October 2027. Kew Green 2 (Palm, Cassia, Oak, Birch) is expected in September 2028.'),
+   ('Who is the developer of The Kews?', FAQ_DEV),
    ('Where is The Kews?', FAQ_COMMON_LOC),
    ('Can foreigners or Singaporeans buy at Kew Green?', FAQ_FOREIGN),
-   ('What is the difference between Kew Green and Kew Woods?', 'Both are freehold precincts of The Kews by the same developer. Kew Green completes earlier (2027–2028) and has the lowest entry price plus semi-D homes. Kew Woods 1 completes in January 2029, and Kew Woods 2 adds cluster homes and a two-unit linked bungalow. <a href="/projects/the-kews-kew-woods">Compare Kew Woods</a>.'),
+   ('What is the difference between Kew Green and Kew Woods?', 'Both are freehold precincts of The Kews by the same developer. Kew Green completes earlier (2027–2028) and has the lowest entry price plus semi-D homes. Kew Woods completes in 2029 and has terrace homes, cluster homes and a two-unit link bungalow. <a href="/projects/the-kews-kew-woods">Compare Kew Woods</a>.'),
   ],
   wa_main="Hi Sam, I'm interested in The Kews Kew Green. My budget is RM____ and my goal is own stay / investment. Please send me the latest available units and prices.",
   cta_title='Which Kew Green home fits you?',
-  price_range='From RM1,063,000', card_desc='Freehold link, cluster and semi-D homes by WM Senibong at Gelang Patah, near the Second Link.',
+  card_desc='Freehold link, cluster and semi-D homes by WM Senibong at Gelang Patah, near the Second Link.',
+  permits='Kew Green 1 and Kew Green 2 details follow the developer\'s approved brochures (advertisement and sales permits 30871-1/12-2027/1107(N)-(S) and 30871-2/10-2028/0822(N)-(S)).',
  ),
  'kew-woods': dict(
-  slug='the-kews-kew-woods', name='Kew Woods', site_plan='kew-woods-site-plan', site_cap='Kew Woods site plan: Phase 1 Maple and Cedar link homes, and Phase 2 Cedar link homes, Acacia and Banyan cluster homes and the Redwood linked bungalow.', other='Kew Green', other_slug='the-kews-kew-green',
+  slug='the-kews-kew-woods', name='Kew Woods', other='Kew Green', other_slug='the-kews-kew-green',
   title='The Kews Kew Woods - Freehold Terrace, Cluster &amp; Link Bungalow | Sam Tee',
-  desc='The Kews Kew Woods, Gelang Patah: freehold terrace, cluster and link-bungalow homes from RM1,222,000. Compare 8 house types, sizes and completion dates.',
+  desc='The Kews Kew Woods, Gelang Patah: freehold terrace, cluster and link-bungalow homes by WM Senibong. See the site plan, every floor plan, location and price range.',
   og_title='The Kews Kew Woods - Freehold Landed Homes near Second Link',
-  og_desc='Compare the 8 Kew Woods house types: Maple, Cedar, Acacia, Banyan and Redwood. Get current prices and floor plans from Sam Tee.',
+  og_desc='Explore the Kew Woods site plan and floor plans: Maple, Cedar, Acacia, Banyan and Redwood. Price range RM1.22M to RM3.39M.',
   hero='kew-woods-banyan', hero_alt='Kew Woods Banyan three-storey cluster home at The Kews, developer artist impression',
   h1='Bigger freehold homes, with room for every generation.',
-  hero_copy='Kew Woods is the second precinct of The Kews by WM Senibong at Tanjung Kupang, Gelang Patah. Eight house types across two phases, from a 20\' × 70\' terrace to a three-storey link bungalow with a private lift.',
+  hero_copy='Kew Woods is a precinct of The Kews, a freehold township by WM Senibong at Tanjung Kupang, Gelang Patah, next to Senibong Golf Club. Eight house types in two phases, from a 20\' × 70\' terrace to a three-storey link bungalow.',
   pills=['Freehold', 'Terrace · Cluster · Link Bungalow', '8 house types · 2 phases'],
-  stats=[('From RM1.222M', 'Phase 1 starting price'), ('Freehold', 'Land tenure'), ('2,137–5,001 sq ft', 'Built-up range'), ('Jan 2029', 'Phase 1 completion')],
-  types_title='Eight house types. Two phases.',
-  types_intro='Kew Woods 1 is terrace homes. Kew Woods 2 adds a larger Cedar terrace, cluster homes and the two-unit Redwood link bungalow. Land size describes the lot; built-up describes the house. Tap a floor plan to enlarge it.',
+  stats=[('RM1.22M – 3.39M', 'Price range, Phase 1 & 2'), ('Freehold', 'Land tenure'), ('2,137–4,574 sq ft', 'Built-up range'), ('Jan · Apr 2029', 'Expected completion')],
+  about_title='Your retreat in the woods, inside The Kews township.',
+  about=['Kew Woods is one of two landed precincts at The Kews, a freehold township by WM Senibong at Tanjung Kupang, Gelang Patah, in Iskandar Puteri. The other precinct is <a href="/projects/the-kews-kew-green">Kew Green</a>. Kew Woods offers 2- and 3-storey terrace homes, 2- and 3-storey cluster homes and 3-storey link bungalows.',
+         'A central park runs through the middle of the precinct, with walking paths, pavilions and a children\'s playground in about two acres of woodland. Beside it is the clubhouse, with a swimming pool and a fully equipped gym that looks over the pool. Some homes face a pond, and a guarded main entrance controls who comes in.',
+         'The homes are planned for multi-generation families. Most types have a bedroom on the ground floor, and the 3-storey Cedar, Banyan and Redwood plans give a whole floor to a junior master or master suite.'],
+  facts=[('Developer', 'WM Senibong (Kews Senibong Sdn Bhd)'), ('Location', 'Tanjung Kupang, Gelang Patah, Iskandar Puteri'), ('Tenure', 'Freehold'), ('Homes', '260 units in 2 phases (163 + 97)'), ('House types', 'Terrace, cluster and link bungalow'), ('Price range', 'RM1,222,000 – RM3,390,000'), ('Expected completion', 'January 2029 (Phase 1) · April 2029 (Phase 2)')],
+  fac_point=('Central park and clubhouse', 'About two acres of woodland with paths, pavilions and a playground, next to a clubhouse with a pool and gym.'),
+  site_plan='kew-woods-site-plan-map', site_alt='Kew Woods site plan with Phase 1 and Phase 2 house types',
+  site_cap='Kew Woods site plan from the developer\'s brochure. Phase 2 is on the left, Phase 1 on the right, with the clubhouse in the middle.',
+  pins=[('maple-a5', 88.5, 45), ('maple-a4', 77, 40), ('cedar-a3', 65, 72), ('cedar-a1', 57.5, 40), ('cedar-a1', 44.5, 45), ('cedar-a2', 5, 68), ('acacia', 26.5, 68), ('banyan', 22.5, 49), ('redwood', 24.5, 38.5)],
+  types_title='Tap a number on the site plan to see the layout.',
+  types_intro='Every house type opens in one window with its floor plan, size and room count. Use the tabs or the arrows to move between types, with no scrolling. The numbers on the site plan match the house types below.',
   phases=[
    ('Kew Woods 1', 'Maple & Cedar terrace homes · 163 units · RM1,222,000 – RM2,538,000 · expected completion January 2029', [
-    dict(name='Maple (Type A5)', img='kew-woods-maple-a5', plan='kew-woods-maple-a5-floor-plan', label="20' × 70' · Double-storey terrace",
-         specs=[('Published price', 'RM1,222,000 – RM1,725,000'), ('Land size', "20' × 70'"), ('Built-up', '2,137 sq ft'), ('Bedrooms / bathrooms', '4 / 4'), ('Units', '62')],
-         note='The entry point to Kew Woods. A ground-floor bedroom with its own bathroom beside the kitchen, and three bedrooms plus a family area upstairs.'),
-    dict(name='Maple (Type A4)', img='kew-woods-maple-a4', plan='kew-woods-maple-a4-floor-plan', label="22' × 70' · Double-storey terrace",
-         specs=[('Published price', 'RM1,344,000 – RM1,688,000'), ('Land size', "22' × 70'"), ('Built-up', '2,350 sq ft'), ('Bedrooms / bathrooms', '4 / 4'), ('Units', '28')],
-         note="The wider version of Maple, with the same four-bedroom plan, more built-up space and a rear garden terrace."),
-    dict(name='Cedar (Type A3)', img='kew-woods-cedar-a3', plan='kew-woods-cedar-a3-floor-plan', label="22' × 70' · Three-storey terrace",
-         specs=[('Published price', 'RM1,599,000 – RM2,012,000'), ('Land size', "22' × 70'"), ('Built-up', '3,156 – 3,183 sq ft'), ('Bedrooms / bathrooms', '5 / 5'), ('Units', '53')],
+    dict(key='maple-a5', name='Maple (Type A5)', img='kew-woods-maple-a5', plan='kew-woods-maple-a5-floor-plan', label="20' × 70' · Double-storey terrace",
+         specs=[('Land size', "20' × 70'"), ('Built-up', '2,137 sq ft'), ('Bedrooms / bathrooms', '4 / 4'), ('Units', '62')],
+         note='The entry point to Kew Woods. A ground-floor bedroom with its own bathroom sits beside the kitchen, and three bedrooms plus a family area are upstairs.'),
+    dict(key='maple-a4', name='Maple (Type A4)', img='kew-woods-maple-a4', plan='kew-woods-maple-a4-floor-plan', label="22' × 70' · Double-storey terrace",
+         specs=[('Land size', "22' × 70'"), ('Built-up', '2,350 sq ft'), ('Bedrooms / bathrooms', '4 / 4'), ('Units', '28')],
+         note='The wider version of Maple, with the same four-bedroom plan, more built-up space and a rear garden terrace.'),
+    dict(key='cedar-a3', name='Cedar (Type A3)', img='kew-woods-cedar-a3', plan='kew-woods-cedar-a3-floor-plan', label="22' × 70' · Three-storey terrace",
+         specs=[('Land size', "22' × 70'"), ('Built-up', '3,156 – 3,183 sq ft'), ('Bedrooms / bathrooms', '5 / 5'), ('Units', '53')],
          note='Three floors on a 22\' lot. A ground-floor bedroom beside the kitchen, three bedrooms and a family area on the first floor, and a second-floor junior master suite with a rumpus area.'),
-    dict(name='Cedar (Type A1)', img='kew-woods-cedar-a1', plan='kew-woods-cedar-a1-floor-plan', label="22' × 100' · Three-storey terrace",
-         specs=[('Published price', 'RM2,130,000 – RM2,538,000'), ('Land size', "22' × 100'"), ('Built-up', '4,256 – 4,311 sq ft'), ('Bedrooms / bathrooms', '5 / 5'), ('Units', '20')],
-         note='The largest Cedar, on a deep 100 ft lot. A courtyard and wet and dry kitchen downstairs, and a private second-floor junior master suite with its own rumpus room and pantry.'),
+    dict(key='cedar-a1', name='Cedar (Type A1)', img='kew-woods-cedar-a1', plan='kew-woods-cedar-a1-floor-plan', label="22' × 100' · Three-storey terrace",
+         specs=[('Land size', "22' × 100'"), ('Built-up', '4,256 – 4,311 sq ft'), ('Bedrooms / bathrooms', '5 / 5'), ('Units', '37 (20 in Phase 1 + 17 in Phase 2)')],
+         note='The largest Cedar, on a deep 100 ft lot. A courtyard and a wet and dry kitchen downstairs, and a private second-floor junior master suite with its own rumpus area and pantry. Cedar A1 is built in both phases.'),
    ]),
-   ('Kew Woods 2', 'Cedar, Acacia, Banyan & Redwood · terrace, cluster and linked bungalow homes', [
-    dict(name='Cedar (Type A2)', img='kew-woods-cedar-a2', label="22' × 80' · Three-storey terrace",
-         specs=[('Published price', 'RM1,922,000 – RM2,295,000'), ('Land size', "22' × 80'"), ('Built-up', '3,659 – 3,702 sq ft'), ('Bedrooms / bathrooms', '5 / 5'), ('Units', '14')],
-         note='The same three-level plan as Cedar A1 on a shorter 80 ft lot, with a second-floor junior master suite. The Phase 2 site plan also has some 22\' × 100\' Cedar homes.'),
-    dict(name='Acacia', img='kew-woods-acacia', label="34' × 70' · Double-storey cluster",
-         specs=[('Published price', 'RM1,925,000 – RM2,306,000'), ('Land size', "34' × 70'"), ('Built-up', '2,895 sq ft'), ('Bedrooms / bathrooms', '5 / 5'), ('Units', '32')],
-         note='A cluster home with five bedrooms on two floors, a wet and dry kitchen, a store room and an upstairs balcony.'),
-    dict(name='Banyan', img='kew-woods-banyan', label="34' × 70' · Three-storey cluster",
-         specs=[('Published price', 'RM2,238,000 – RM2,528,000'), ('Land size', "34' × 70'"), ('Built-up', '3,868 sq ft'), ('Bedrooms / bathrooms', '5 / 6'), ('Units', '32')],
-         note='Three floors on a cluster lot. A ground-floor bedroom, three bedrooms on the first floor and a private second-floor junior master suite with a pantry and rumpus room.'),
-    dict(name='Redwood', img='kew-woods-redwood', label="45' × 70' · Three-storey link bungalow",
-         specs=[('Published price', 'RM3,186,000 – RM3,390,000'), ('Land size', "45' × 70'"), ('Built-up', '4,865 – 5,001 sq ft'), ('Bedrooms / bathrooms', '6+1 / 7'), ('Units', '2 only')],
-         note='The largest home at The Kews, with a private lift to every level and a basement junior master suite that opens to a garden patio. Only two units are being built.'),
+   ('Kew Woods 2', 'Cedar, Acacia, Banyan & Redwood · 97 units · RM1,922,000 – RM3,390,000 · expected completion April 2029', [
+    dict(key='cedar-a2', name='Cedar (Type A2)', img='kew-woods-cedar-a2', plan='kew-woods-cedar-a2-floor-plan', label="22' × 80' · Three-storey terrace",
+         specs=[('Land size', "22' × 80'"), ('Built-up', '3,659 – 3,702 sq ft'), ('Bedrooms / bathrooms', '5 / 5'), ('Units', '14')],
+         note='A three-storey Cedar on an 80 ft lot. A ground-floor bedroom, courtyard and wet and dry kitchen, three bedrooms and a family area on the first floor, and a second-floor junior master suite with a rumpus area, pantry and balcony.'),
+    dict(key='acacia', name='Acacia', img='kew-woods-acacia', plan='kew-woods-acacia-floor-plan', label="34' × 70' · Double-storey cluster",
+         specs=[('Land size', "34' × 70'"), ('Built-up', '2,895 sq ft'), ('Bedrooms / bathrooms', '4 / 5'), ('Units', '32')],
+         note='A wide cluster home with a garden on the side. Downstairs there is a bedroom with its own bathroom, a wet and dry kitchen, two store rooms and a terrace. The master bedroom and two more bedrooms are upstairs, with two balconies.'),
+    dict(key='banyan', name='Banyan', img='kew-woods-banyan', plan='kew-woods-banyan-floor-plan', label="34' × 70' · Three-storey cluster",
+         specs=[('Land size', "34' × 70'"), ('Built-up', '3,868 sq ft'), ('Bedrooms / bathrooms', '5 / 6'), ('Units', '32')],
+         note='Three floors on a cluster lot. A ground-floor bedroom, the master bedroom and two more bedrooms on the first floor, and a private second-floor junior master suite with a pantry, rumpus area and balcony.'),
+    dict(key='redwood', name='Redwood', img='kew-woods-redwood', plan='kew-woods-redwood-floor-plan', label="45' × 70' · Three-storey link bungalow",
+         specs=[('Land size', "45' × 70'"), ('Built-up', '4,574 sq ft'), ('Bedrooms / bathrooms', '5 / 7'), ('Units', '2 only')],
+         note='The largest home at Kew Woods, with gardens on both sides. Downstairs: a bedroom with its own bathroom, a powder room and a wet and dry kitchen. Two bedrooms, a junior master suite and a family area are on the first floor, and the whole second floor is the master suite with a rumpus area, pantry and balcony. Only two units are being built.'),
    ]),
   ],
   fac_img='township-aerial', fac_alt='The Kews township park and pool, developer artist impression',
-  fac_title='Shared township facilities.',
-  facilities=['Guarded entry', 'Township clubhouse and swimming pool', 'Outdoor gym', 'Playgrounds and community pavilion', 'Open lawns and parks'],
+  fac_title='A central park, clubhouse and guarded entrance.',
+  facilities=['Central park with walking paths, pavilions and a children\'s playground', 'Clubhouse with a swimming pool', 'Fully equipped gym that overlooks the pool', 'Pond-side homes and green spaces', 'Guarded main entrance'],
   take_h='For bigger families who want more floors, more bedrooms and a freehold title.',
-  take=['Kew Woods leans towards larger homes. Most types have five bedrooms, and the three-storey Cedar and Banyan plans give older children or parents a private top floor.',
+  take=['Kew Woods leans towards larger homes. Most types have five bedrooms, and the three-storey Cedar, Banyan and Redwood plans give older children or parents a private top floor.',
         'If you drive through the Second Link to Tuas and want a large new landed home in a quieter part of Iskandar Puteri, it is worth comparing with Kew Green and other freehold landed launches.'],
-  tradeoff='Kew Woods 1 is expected to complete in January 2029, and Kew Woods 2 later, so this is a long wait. You will need a car for daily errands, and the surrounding area is still developing.',
+  tradeoff='Kew Woods 1 is expected to complete in January 2029 and Kew Woods 2 in April 2029, so this is a long wait. You will need a car for daily errands, and the surrounding area is still developing.',
   faq=[
    ('What is the tenure of Kew Woods?', 'Freehold, for both Kew Woods 1 and Kew Woods 2.'),
-   ('What is the starting price?', 'The published starting price is RM1,222,000 for a Maple (Type A5) terrace home in Kew Woods 1. Prices, promotions and availability change, so ask me for the current price of the exact unit. The developer\'s price list also shows a 15% discount for Bumiputera buyers.'),
-   ('When will Kew Woods be completed?', 'Kew Woods 1 (Maple, Cedar A1 and A3) is expected to complete in January 2029, according to the developer\'s approved advertisement. Ask me for the latest Kew Woods 2 timeline.'),
+   ('What is the price range?', 'The developer\'s approved advertisements show RM1,222,000 to RM2,538,000 for Kew Woods 1 and RM1,922,000 to RM3,390,000 for Kew Woods 2. Prices, promotions and availability change, so ask me for the current price of the exact unit. The developer also lists a 15% discount for Bumiputera buyers.'),
+   ('When will Kew Woods be completed?', 'Kew Woods 1 (Maple, Cedar A1 and A3) is expected to complete in January 2029. Kew Woods 2 (Cedar A1 and A2, Acacia, Banyan and Redwood) is expected in April 2029, according to the developer\'s approved advertisements.'),
+   ('Who is the developer of The Kews?', FAQ_DEV),
    ('Where is The Kews?', FAQ_COMMON_LOC),
    ('Can foreigners or Singaporeans buy at Kew Woods?', FAQ_FOREIGN),
-   ('What is the difference between Kew Woods and Kew Green?', 'Both are freehold precincts of The Kews by the same developer. Kew Green completes earlier (2027–2028), has a lower entry price and offers semi-D homes. Kew Woods 1 completes in January 2029, and Kew Woods 2 adds cluster homes and the two-unit Redwood linked bungalow. <a href="/projects/the-kews-kew-green">Compare Kew Green</a>.'),
+   ('What is the difference between Kew Woods and Kew Green?', 'Both are freehold precincts of The Kews by the same developer. Kew Green completes earlier (2027–2028), has a lower entry price and offers semi-D homes. Kew Woods completes in 2029 and adds cluster homes and the two-unit Redwood link bungalow. <a href="/projects/the-kews-kew-green">Compare Kew Green</a>.'),
   ],
   wa_main="Hi Sam, I'm interested in The Kews Kew Woods. My budget is RM____ and my goal is own stay / investment. Please send me the latest available units and prices.",
   cta_title='Which Kew Woods home fits you?',
-  price_range='From RM1,222,000', card_desc='Freehold terrace, cluster and link-bungalow homes by WM Senibong at Gelang Patah, near the Second Link.',
+  card_desc='Freehold terrace, cluster and link-bungalow homes by WM Senibong at Gelang Patah, near the Second Link.',
+  permits='Kew Woods 1 and Kew Woods 2 details follow the developer\'s approved brochures and fact sheets (advertisement and sales permits 30871-3/02-2029/0144(N)-(S) and 30871-4/06-2029/0395(N)-(S)).',
  ),
 }
 
 def build(d):
     url = f'https://thejbresidence.com/projects/{d["slug"]}'
     n = d['name']
-    phases = ''
-    for ph, sub, items in d['phases']:
-        phases += f'\n      <div class="rg-phase"><h3>{ph}</h3><span>{sub}</span></div>\n      <div class="rg-products">\n        ' + '\n        '.join(product(p, n) for p in items) + '\n      </div>'
+    items, num = [], 0
+    for ph, sub, ps in d['phases']:
+        for p in ps:
+            num += 1
+            p['num'], p['phase'] = num, ph
+            items.append(p)
+    total = len(items)
+    nums = {p['key']: p['num'] for p in items}
+    names = {p['key']: p['name'] for p in items}
+    groups = ''.join(f'\n      <div class="kt-phase-head"><h3>{ph}</h3><span>{sub}</span></div>\n      <div class="kt-cards">' + ''.join(card(p) for p in ps) + '</div>' for ph, sub, ps in d['phases'])
+    pins = ''.join(f'<button class="kt-pin" type="button" data-type="{k}" style="left:{x}%;top:{y}%" aria-label="{esc(names[k])}: open the floor plan">{nums[k]}<span>{esc(names[k])}</span></button>' for k, x, y in d['pins'])
+    details = ''.join(detail(p, n, total) for p in items)
+    tabs = ''.join(f'<button class="kt-tab" type="button" data-type="{p["key"]}" aria-selected="false"><b>{p["num"]}</b>{p["name"]}</button>' for p in items)
     stats = ''.join(f'<div class="rg-stat"><strong>{a}</strong><span>{b}</span></div>' for a, b in d['stats'])
     pills = ''.join(f'<span class="rg-pill">{p}</span>' for p in d['pills'])
+    about = ''.join(f'<p>{t}</p>' for t in d['about'])
+    facts = ''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a, b in d['facts'])
+    pts = ''.join(f'<div class="kt-point"><b>{a}</b><h3>{b}</h3><p>{c}</p></div>' for a, b, c in points(*d['fac_point']))
     facs = ''.join(f'<li>{f}</li>' for f in d['facilities'])
     take = ''.join(f'<p>{t}</p>' for t in d['take'])
     faq = '\n        '.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in d['faq'])
-    landmarks = ['Senibong Golf Club: 100 m', 'Nusajaya Tech Park: 5 km', 'EduCity: 9 km', 'Gleneagles Hospital Medini and Legoland Malaysia: 10 km', 'X Park Sunway Iskandar: 11 km', 'Puteri Harbour: 15 km', 'Port of Tanjung Pelepas: 16 km', 'Singapore: 21 km', 'Senai International Airport: 34 km']
-    lm = ''.join(f'<li>{x}</li>' for x in landmarks)
+    access = ''.join(f'<li>{x}</li>' for x in ACCESS)
+    dist = ''.join(f'<li><strong>{a}</strong><span>{b}</span></li>' for a, b in DISTANCES)
+    near = ''.join(f'<div><h3>{h}</h3><ul>' + ''.join(f'<li>{x}</li>' for x in xs) + '</ul></div>' for h, xs in NEARBY)
+    faq_ld = ','.join('{"@type":"Question","name":' + json_str(q) + ',"acceptedAnswer":{"@type":"Answer","text":' + json_str(strip(a)) + '}}' for q, a in d['faq'])
+    visit = wa(f"Hi Sam, I'd like to visit The Kews sales gallery to see {n}. When are you free to bring me?")
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -240,7 +487,7 @@ def build(d):
     "@context": "https://schema.org",
     "@type": "Residence",
     "name": "The Kews {n}",
-    "description": "{re.sub('<[^>]+>', '', d['card_desc'])}",
+    "description": "{strip(d['card_desc'])}",
     "url": "{url}",
     "image": "https://thejbresidence.com/photos/the-kews/{d["hero"]}.jpg",
     "address": {{ "@type": "PostalAddress", "addressLocality": "Gelang Patah, Iskandar Puteri", "addressRegion": "Johor", "addressCountry": "MY" }},
@@ -249,6 +496,9 @@ def build(d):
   </script>
   <script type="application/ld+json">
   {{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{{"@type":"ListItem","position":1,"name":"Home","item":"https://thejbresidence.com/"}},{{"@type":"ListItem","position":2,"name":"Projects","item":"https://thejbresidence.com/projects"}},{{"@type":"ListItem","position":3,"name":"The Kews {n}","item":"{url}"}}]}}
+  </script>
+  <script type="application/ld+json">
+  {{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{faq_ld}]}}
   </script>
   <style>
 {CSS}
@@ -268,28 +518,44 @@ def build(d):
       <h1 class="rg-title">{d["h1"]}</h1>
       <p class="rg-hero-copy">{d["hero_copy"]}</p>
       <div class="rg-hero-pills">{pills}</div>
-      <a class="rg-btn" href="{wa(d["wa_main"])}" target="_blank" rel="noopener">Ask for latest prices &amp; available units</a>
+      <div class="rg-hero-actions"><a class="rg-btn" href="#homes">See site plan &amp; floor plans</a><a class="rg-btn rg-btn-ghost" href="{wa(d["wa_main"])}" target="_blank" rel="noopener">Ask Sam for the price list</a></div>
     </div></div>
   </header>
   <section class="rg-stats" aria-label="The Kews {n} project highlights"><div class="rg-wrap rg-stats-grid">
     {stats}
   </div></section>
   <main>
-    <section class="rg-section" id="homes"><div class="rg-wrap">
-      <p class="rg-eyebrow">Choose your home</p><h2 class="rg-section-title">{d["types_title"]}</h2><p class="rg-intro">{d["types_intro"]}</p>{phases}
-      <figure class="rg-siteplan"><a href="../photos/the-kews/{d['site_plan']}.jpg" target="_blank" rel="noopener" aria-label="Open the {n} site plan in full size"><img src="../photos/the-kews/{d['site_plan']}.jpg" alt="The Kews {n} site plan showing Phase 1 and Phase 2" loading="lazy" decoding="async"></a><figcaption>{d['site_cap']} Tap to enlarge.</figcaption></figure>
+    <section class="rg-section kt-about" id="about"><div class="rg-wrap">
+      <div class="kt-about-grid">
+        <div class="kt-about-copy"><p class="rg-eyebrow">About the project</p><h2 class="rg-section-title">{d["about_title"]}</h2>{about}</div>
+        <aside class="kt-facts" aria-label="The Kews {n} project facts"><h3>Project facts</h3><dl>{facts}</dl></aside>
+      </div>
+      <div class="kt-points">{pts}</div>
+      <div class="kt-dev"><div><h3>The developer and sales gallery</h3><p>{DEV}</p></div><a class="rg-btn rg-btn-dark" href="{visit}" target="_blank" rel="noopener">Book a gallery visit with Sam</a></div>
     </div></section>
-    <section class="rg-lifestyle"><img {img("township-clubhouse-pool", "The Kews township clubhouse and swimming pool, developer artist impression")}><div class="rg-wrap"><div class="rg-lifestyle-content"><p class="rg-eyebrow">The Kews township</p><h2 class="rg-section-title">A freehold garden township with pools, parks and lawns.</h2><p class="rg-intro">{n} is one of two residential precincts at The Kews. Both share the township clubhouse, pool, playgrounds and open green spaces.</p></div></div></section>
+    <section class="rg-section kt-explore" id="homes"><div class="rg-wrap">
+      <p class="rg-eyebrow">Site plan &amp; floor plans</p><h2 class="rg-section-title">{d["types_title"]}</h2><p class="rg-intro">{d["types_intro"]}</p>
+      <div class="kt-map-scroll"><div class="kt-map"><img src="../photos/the-kews/{d["site_plan"]}.jpg" alt="{d["site_alt"]}" loading="lazy" decoding="async">{pins}</div></div>
+      <p class="kt-map-cap"><span>{d["site_cap"]} <span class="kt-swipe">Swipe sideways to see the whole plan.</span></span><a href="../photos/the-kews/{d["site_plan"]}.jpg" target="_blank" rel="noopener">Open the site plan in full size</a></p>{groups}
+      <div class="kt-details">{details}</div>
+    </div></section>
+    <section class="rg-lifestyle"><img {img("township-clubhouse-pool", "The Kews township clubhouse and swimming pool, developer artist impression")}><div class="rg-wrap"><div class="rg-lifestyle-content"><p class="rg-eyebrow">The Kews township</p><h2 class="rg-section-title">A freehold garden township with pools, parks and lawns.</h2><p class="rg-intro">{n} is one of two landed precincts at The Kews. The developer plans swimming pools, an outdoor gym, a clubhouse, playgrounds, open lawns and a community pavilion.</p></div></div></section>
     <section class="rg-section"><div class="rg-wrap rg-split">
       <div class="rg-split-media"><img {img(d["fac_img"], d["fac_alt"])}></div>
       <div><p class="rg-eyebrow">Facilities</p><h2 class="rg-section-title">{d["fac_title"]}</h2><ul class="rg-list">{facs}</ul><p class="rg-intro">Final facility designs, locations and access rules follow the developer's approved plans.</p></div>
     </div></section>
+    <section class="rg-section rg-location" id="location"><div class="rg-wrap">
+      <p class="rg-eyebrow">Location &amp; accessibility</p><h2 class="rg-section-title">Tanjung Kupang, about 5 km from the Second Link checkpoint.</h2><p class="rg-intro">{LOC_INTRO}</p>
+      <div class="kt-loc-grid">
+        <figure class="kt-loc-map"><a href="../photos/the-kews/the-kews-location-map.jpg" target="_blank" rel="noopener" aria-label="Open the location map in full size"><img src="../photos/the-kews/the-kews-location-map.jpg" alt="Location map of The Kews Kew Woods with the Second Link, Coastal Highway, Medini, EduCity and Johor Bahru" loading="lazy" decoding="async"></a><figcaption>Location map from the developer's Kew Woods brochure. Tap to enlarge.</figcaption></figure>
+        <div><h3>Getting around</h3><ul class="rg-list">{access}</ul></div>
+      </div>
+      <ul class="kt-dist" aria-label="Distances from Kew Woods, developer brochure">{dist}</ul>
+      <p class="kt-loc-note">Distances are from Kew Woods, as listed in the developer's brochure. Kew Green is in the same township, so expect similar figures. Drive times depend on traffic and checkpoint queues, so test the drive at the times you will travel.</p>
+      <div class="kt-nearby">{near}</div>
+    </div></section>
     <section class="rg-section rg-closer"><div class="rg-wrap">
       <aside class="rg-sam-take" aria-label="Sam's take on The Kews {n}"><div class="rg-sam-mark"><span>Sam's take</span><strong>Who is {n} for?</strong></div><div class="rg-sam-copy"><h3>{d["take_h"]}</h3>{take}<p class="rg-tradeoff"><strong>The trade-off:</strong> {d["tradeoff"]}</p><p>Still deciding on the area? Read my guide: <a href="/articles/the-kews-iskandar-puteri-landed-near-second-link">The Kews vs Eco Botanic vs Sunway Iskandar</a>.</p><a class="rg-btn rg-btn-dark" href="{wa(f"Hi Sam, can you help me choose the right house type at The Kews {n}? My budget is RM____ and my household size is ____.")}" target="_blank" rel="noopener">Ask Sam which house type fits me</a></div></aside>
-    </div></section>
-    <section class="rg-section rg-location"><div class="rg-wrap rg-split">
-      <div><p class="rg-eyebrow">Location</p><h2 class="rg-section-title">Tanjung Kupang, on the Second Link side of Johor.</h2><p class="rg-intro">Distances from Kew Woods, as listed in the developer's brochure. Drive times depend on traffic and checkpoint queues, so test the drive at the times you will travel.</p><ul class="rg-list">{lm}</ul></div>
-      <div class="rg-split-media"><img {img("township-playground-pavilion", "The Kews township playground and pavilion, developer artist impression")}></div>
     </div></section>
     <section class="rg-section"><div class="rg-wrap">
       <div class="rg-closer-head"><p class="rg-eyebrow">FAQ</p><h2 class="rg-section-title">Questions buyers ask about {n}</h2></div>
@@ -302,14 +568,22 @@ def build(d):
         <a href="/articles/iskandar-puteri-landed-property-by-budget-2026">Iskandar Puteri landed property by budget<span>Set your price range first</span></a>
       </div>
     </div></section>
-    <section class="rg-cta"><div class="rg-wrap rg-cta-inner"><p class="rg-eyebrow">Latest project information</p><h2 class="rg-section-title">{d["cta_title"]}</h2><p>Tell me your budget and your goal (own stay or investment). I will send you 2–3 house types that fit, the current price and a rough all-in cost breakdown.</p><a class="rg-btn" href="{wa(d["wa_main"])}" target="_blank" rel="noopener">Ask for latest prices &amp; available units</a><p class="rg-fineprint">Prices, sizes, unit counts and completion dates are based on published project information and are indicative only. Availability, promotions and final pricing must be confirmed against the developer's latest price list and sale and purchase agreement. Developer: WM Senibong (developing company Kews Senibong Sdn Bhd). Kew Green 1, Kew Green 2 and Kew Woods 1 details follow the developer's approved brochures (advertisement and sales permits 30871-1/12-2027/1107(N)-(S), 30871-2/10-2028/0822(N)-(S) and 30871-3/02-2029/0144(N)-(S)). Images and floor plans are developer material for illustration only.</p></div></section>
+    <section class="rg-cta"><div class="rg-wrap rg-cta-inner"><p class="rg-eyebrow">Latest project information</p><h2 class="rg-section-title">{d["cta_title"]}</h2><p>Tell me your budget and your goal (own stay or investment). I will send you 2–3 house types that fit, the current price and a rough all-in cost breakdown.</p><a class="rg-btn" href="{wa(d["wa_main"])}" target="_blank" rel="noopener">Ask for latest prices &amp; available units</a><p class="rg-fineprint">Prices, sizes, unit counts and completion dates are based on published project information and are indicative only. Availability, promotions and final pricing must be confirmed against the developer's latest price list and sale and purchase agreement. Developer: WM Senibong (developing company Kews Senibong Sdn Bhd). {d["permits"]} Images, site plans, floor plans and the location map are developer material for illustration only.</p></div></section>
   </main>
+  <dialog class="kt-modal" aria-label="Floor plan and details">
+    <div class="kt-modal-bar"><div class="kt-tabs" role="tablist" aria-label="House types">{tabs}</div><button class="kt-close" type="button" aria-label="Close">×</button></div>
+    <div class="kt-modal-body"></div>
+    <div class="kt-modal-nav"><button class="kt-prev" type="button">← Previous type</button><button class="kt-next" type="button">Next type →</button></div>
+  </dialog>
   <footer class="footer"><div class="wrap"><div class="footer-top"><div><div class="footer-brand">THE JB RESIDENCE <span>| Property Guide</span></div><p class="footer-tagline">Helping families choose a Johor home that fits the way they actually live.</p></div><div class="footer-cols"><div class="footer-col"><div class="footer-col-head">Areas</div><a href="/jb-town">JB Town</a><a href="/iskandar-puteri">Iskandar Puteri</a><a href="/forest-city">Forest City</a></div><div class="footer-col"><div class="footer-col-head">Explore</div><a href="/projects">Projects</a><a href="/articles">Buyer Guides</a><a href="/about-sam-tee">About Sam</a></div><div class="footer-col"><div class="footer-col-head">Contact</div><a href="{wa(f"Hi Sam, I'm interested in The Kews {n}. Can we have a chat?")}" target="_blank" rel="noopener">WhatsApp Sam</a><a href="https://www.youtube.com/@SamTeeJBProperty" target="_blank" rel="noopener">YouTube</a><a href="https://www.facebook.com/samteejb/" target="_blank" rel="noopener">Facebook</a></div></div></div><div class="footer-bottom"><span>&copy; The JB Residence. Sam Tee, Property Advisor · REN 80322.</span></div></div></footer>
   <a class="rg-float" href="{wa(f"Hi Sam, I'm interested in The Kews {n}.")}" target="_blank" rel="noopener" aria-label="Ask Sam about The Kews {n} on WhatsApp">WA</a>
-  <script src="../js/main.js?v=4.24"></script>
+  <script src="../js/main.js?v=4.24"></script>{JS}
 </body>
 </html>
 '''
+
+import json
+def json_str(s): return json.dumps(html.unescape(s), ensure_ascii=False)
 
 for key, d in PROJECTS.items():
     open(f'{SITE}/projects/{d["slug"]}.html', 'w', encoding='utf-8').write(build(d))
