@@ -22,7 +22,7 @@ CSS += """
     .rg-faq details { border: 1px solid #d8e5ec; border-radius: 12px; background: #fff; padding: 18px 22px; }
     .rg-faq summary { cursor: pointer; color: var(--rg-navy); font-weight: 700; line-height: 1.5; }
     .rg-faq p { margin: 12px 0 0; color: var(--rg-muted); line-height: 1.7; }
-    .rg-faq a, .rg-sam-copy a:not(.rg-btn), .rg-related a { color: var(--rg-blue); }
+    .rg-faq a, .rg-sam-copy a:not(.rg-btn), .rg-related a, .rg-product-note a { color: var(--rg-blue); }
     .rg-related { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 34px; }
     .rg-related a { display: block; padding: 20px 22px; border: 1px solid #d8e5ec; border-radius: 12px; background: #fff; color: var(--rg-navy); font-weight: 700; text-decoration: none; line-height: 1.45; }
     .rg-plan-media { grid-column: 2; position: relative; display: flex; flex-direction: column; justify-content: center; gap: 16px; min-height: 440px; padding: 60px 28px 22px; background: #fff; border-left: 1px solid #d8e5ec; }
@@ -74,7 +74,7 @@ def product(p, precinct):
 
 FAQ_COMMON_LOC = ('The Kews is at Tanjung Kupang, Gelang Patah, in the Iskandar Puteri city council area (MBIP), on the western side of Johor near the Second Link to Tuas. '
                   'The developer names Senibong Golf Club, the Sultan Abu Bakar CIQ Complex (Second Link), EduCity, Gleneagles Hospital Medini, Mall of Medini, Eco Galleria, Legoland Malaysia and Leisure Farm as nearby landmarks. '
-                  'No official distances or drive times are published, so test the drive from the site yourself at the times you will travel.')
+                  'The developer\'s Kew Woods brochure gives straight distances from Kew Woods: Senibong Golf Club 100 m, Nusajaya Tech Park 5 km, EduCity 9 km, Gleneagles Hospital Medini and Legoland Malaysia 10 km, Puteri Harbour 15 km and Singapore 21 km. Drive times depend on traffic and the checkpoint queue, so test the drive at the times you will travel.')
 FAQ_FOREIGN = ('Foreigners can buy landed homes in Johor, but each purchase needs Johor State Authority consent and must meet the state\'s minimum price rules for that property type. '
                'Rules are reviewed from time to time, so I check the exact unit before you book. See my <a href="/articles/singaporean-buying-property-jb-guide">Singaporean buyer guide to JB property</a> for the full cost and approval steps.')
 
@@ -104,19 +104,19 @@ PROJECTS = {
          specs=[('Price', 'Ask Sam'), ('Land size', "22' × 90'"), ('Built-up', '3,433 sq ft'), ('Bedrooms / bathrooms', '4 / 6'), ('Units', '39')],
          note='Three floors. Bedroom 4 is on the ground floor at the front. The master bedroom and two more bedrooms are on the first floor. The second floor is an entertainment area with its own bathroom and balcony.'),
    ]),
-   ('Kew Green 2', 'Palm, Cassia, Oak & Birch · expected completion September 2028', [
-    dict(name='Palm', img='kew-green-palm', label="24' × 70' · Double-storey link",
-         specs=[('Published price', 'RM1,397,000 – RM1,891,000'), ('Land size', "24' × 70'"), ('Built-up', 'Ask Sam'), ('Bedrooms', '4'), ('Units', '16')],
+   ('Kew Green 2', 'Palm, Cassia, Oak & Birch · 160 units · RM1,397,000 – RM3,814,000 · expected completion September 2028', [
+    dict(name='Palm', img='kew-green-palm', plan='kew-green-palm-floor-plan', label="24' × 70' · Double-storey link",
+         specs=[('Published price', 'RM1,397,000 – RM1,891,000'), ('Land size', "24' × 70'"), ('Built-up', '2,497 sq ft'), ('Bedrooms / bathrooms', '4 / 4'), ('Units', '16')],
          note="A 24' frontage, wider than the Kew Green 1 link homes, with two store rooms, a patio and an upstairs balcony."),
-    dict(name='Cassia', img='kew-green-cassia', label="34' × 75' · Double-storey cluster",
-         specs=[('Published price', 'RM1,655,000 – RM2,198,000'), ('Land size', "34' × 75'"), ('Built-up', '2,710 sq ft (2,787 sq ft with balcony)'), ('Bedrooms / bathrooms', 'Ask Sam'), ('Units', '76')],
-         note='A cluster home with a wet and dry kitchen and a ground-floor bedroom. A balcony version adds space off the first-floor family area.'),
-    dict(name='Oak', img='kew-green-oak-basement', label="39'–45' × 90' · Three-storey semi-D",
-         specs=[('Published price (Oak & Birch)', 'RM2,648,000 – RM3,814,000'), ('Land size', "39' / 40' / 45' × 90'"), ('Built-up', '4,679 sq ft (4,975 sq ft with basement)'), ('Bedrooms / bathrooms', 'Ask Sam')],
-         note='The largest Kew Green home, with a powder room and a wide frontage. Six units come with a basement level that adds a junior master suite and an entertainment area opening to a garden patio.'),
-    dict(name='Birch', img='kew-green-birch', label="39' × 90'/120' · Double-storey semi-D",
-         specs=[('Published price (Oak & Birch)', 'RM2,648,000 – RM3,814,000'), ('Land size', "39' × 90' or 39' × 120'"), ('Built-up', '3,660 – 4,091 sq ft'), ('Bedrooms / bathrooms', 'Ask Sam')],
-         note='A two-storey semi-D in two lot depths, 90 ft and 120 ft. The deeper lot gives a much larger backyard.'),
+    dict(name='Cassia', img='kew-green-cassia', plan='kew-green-cassia-floor-plan', label="34' × 75' · Double-storey cluster",
+         specs=[('Published price', 'RM1,655,000 – RM2,198,000'), ('Land size', "34' × 75'"), ('Built-up', '2,710 sq ft (2,787 sq ft with balcony)'), ('Bedrooms / bathrooms', '4 / 5'), ('Units', '76 (60 + 16 with balcony)')],
+         note='A cluster home with a wet and dry kitchen, two store rooms and a ground-floor bedroom with its own bathroom. The balcony version adds a balcony off the first floor.'),
+    dict(name='Oak', img='kew-green-oak', plan='kew-green-oak-floor-plan', label="39'–45' × 90' · Three-storey semi-D",
+         specs=[('Published price (Oak & Birch)', 'RM2,648,000 – RM3,814,000'), ('Land size', "39' / 40' / 45' × 90'"), ('Built-up', '4,679 sq ft (4,975 sq ft with basement)'), ('Bedrooms / bathrooms', '6 / 7 + powder room'), ('Units', '56 (50 + 6 with basement)')],
+         note='The largest Kew Green home. Bedroom 5 is on the ground floor, four bedrooms are on the first floor, and a junior master suite with an entertainment area is on the second floor. In the 6 basement units, that suite sits on a lower ground floor that opens to a garden patio. <a href="../photos/the-kews/kew-green-oak-basement-floor-plan.jpg" target="_blank" rel="noopener">See the basement plan</a>.'),
+    dict(name='Birch', img='kew-green-birch', plan='kew-green-birch-floor-plan', label="39' × 90'/120' · Double-storey semi-D",
+         specs=[('Published price (Oak & Birch)', 'RM2,648,000 – RM3,814,000'), ('Land size', "39' × 90' or 39' × 120'"), ('Built-up', '3,660 – 4,091 sq ft'), ('Bedrooms / bathrooms', '5 / 6 + powder room'), ('Units', '12')],
+         note='A two-storey semi-D on a 90 ft or 120 ft deep lot. Bedroom 5 is on the ground floor; the master bedroom and three more bedrooms are upstairs. The plan shows both versions.'),
    ]),
   ],
   fac_img='kew-green-guardhouse', fac_alt='Kew Green guarded entrance, developer artist impression',
@@ -213,7 +213,7 @@ def build(d):
     facs = ''.join(f'<li>{f}</li>' for f in d['facilities'])
     take = ''.join(f'<p>{t}</p>' for t in d['take'])
     faq = '\n        '.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in d['faq'])
-    landmarks = ['Second Link (Sultan Abu Bakar CIQ Complex) to Tuas', 'Senibong Golf Club and Leisure Farm', 'EduCity and Gleneagles Hospital Medini', 'Mall of Medini, Eco Galleria and Legoland Malaysia']
+    landmarks = ['Senibong Golf Club: 100 m', 'Nusajaya Tech Park: 5 km', 'EduCity: 9 km', 'Gleneagles Hospital Medini and Legoland Malaysia: 10 km', 'X Park Sunway Iskandar: 11 km', 'Puteri Harbour: 15 km', 'Port of Tanjung Pelepas: 16 km', 'Singapore: 21 km', 'Senai International Airport: 34 km']
     lm = ''.join(f'<li>{x}</li>' for x in landmarks)
     return f'''<!DOCTYPE html>
 <html lang="en">
@@ -282,7 +282,7 @@ def build(d):
       <aside class="rg-sam-take" aria-label="Sam's take on The Kews {n}"><div class="rg-sam-mark"><span>Sam's take</span><strong>Who is {n} for?</strong></div><div class="rg-sam-copy"><h3>{d["take_h"]}</h3>{take}<p class="rg-tradeoff"><strong>The trade-off:</strong> {d["tradeoff"]}</p><p>Still deciding on the area? Read my guide: <a href="/articles/the-kews-iskandar-puteri-landed-near-second-link">The Kews vs Eco Botanic vs Sunway Iskandar</a>.</p><a class="rg-btn rg-btn-dark" href="{wa(f"Hi Sam, can you help me choose the right house type at The Kews {n}? My budget is RM____ and my household size is ____.")}" target="_blank" rel="noopener">Ask Sam which house type fits me</a></div></aside>
     </div></section>
     <section class="rg-section rg-location"><div class="rg-wrap rg-split">
-      <div><p class="rg-eyebrow">Location</p><h2 class="rg-section-title">Tanjung Kupang, on the Second Link side of Johor.</h2><p class="rg-intro">The developer names these as nearby landmarks. No official distances or drive times are published, so test the drive at the times you will travel.</p><ul class="rg-list">{lm}</ul></div>
+      <div><p class="rg-eyebrow">Location</p><h2 class="rg-section-title">Tanjung Kupang, on the Second Link side of Johor.</h2><p class="rg-intro">Distances from Kew Woods, as listed in the developer's brochure. Drive times depend on traffic and checkpoint queues, so test the drive at the times you will travel.</p><ul class="rg-list">{lm}</ul></div>
       <div class="rg-split-media"><img {img("township-playground-pavilion", "The Kews township playground and pavilion, developer artist impression")}></div>
     </div></section>
     <section class="rg-section"><div class="rg-wrap">
@@ -296,7 +296,7 @@ def build(d):
         <a href="/articles/iskandar-puteri-landed-property-by-budget-2026">Iskandar Puteri landed property by budget<span>Set your price range first</span></a>
       </div>
     </div></section>
-    <section class="rg-cta"><div class="rg-wrap rg-cta-inner"><p class="rg-eyebrow">Latest project information</p><h2 class="rg-section-title">{d["cta_title"]}</h2><p>Tell me your budget and your goal (own stay or investment). I will send you 2–3 house types that fit, the current price and a rough all-in cost breakdown.</p><a class="rg-btn" href="{wa(d["wa_main"])}" target="_blank" rel="noopener">Ask for latest prices &amp; available units</a><p class="rg-fineprint">Prices, sizes, unit counts and completion dates are based on published project information and are indicative only. Availability, promotions and final pricing must be confirmed against the developer's latest price list and sale and purchase agreement. Developer: WM Senibong (developing company Kews Senibong Sdn Bhd). Kew Green 1 and Kew Woods 1 details follow the developer's approved brochures (advertisement and sales permits 30871-1/12-2027/1107(N)-(S) and 30871-3/02-2029/0144(N)-(S)). Images and floor plans are developer material for illustration only.</p></div></section>
+    <section class="rg-cta"><div class="rg-wrap rg-cta-inner"><p class="rg-eyebrow">Latest project information</p><h2 class="rg-section-title">{d["cta_title"]}</h2><p>Tell me your budget and your goal (own stay or investment). I will send you 2–3 house types that fit, the current price and a rough all-in cost breakdown.</p><a class="rg-btn" href="{wa(d["wa_main"])}" target="_blank" rel="noopener">Ask for latest prices &amp; available units</a><p class="rg-fineprint">Prices, sizes, unit counts and completion dates are based on published project information and are indicative only. Availability, promotions and final pricing must be confirmed against the developer's latest price list and sale and purchase agreement. Developer: WM Senibong (developing company Kews Senibong Sdn Bhd). Kew Green 1, Kew Green 2 and Kew Woods 1 details follow the developer's approved brochures (advertisement and sales permits 30871-1/12-2027/1107(N)-(S), 30871-2/10-2028/0822(N)-(S) and 30871-3/02-2029/0144(N)-(S)). Images and floor plans are developer material for illustration only.</p></div></section>
   </main>
   <footer class="footer"><div class="wrap"><div class="footer-top"><div><div class="footer-brand">THE JB RESIDENCE <span>| Property Guide</span></div><p class="footer-tagline">Helping families choose a Johor home that fits the way they actually live.</p></div><div class="footer-cols"><div class="footer-col"><div class="footer-col-head">Areas</div><a href="/jb-town">JB Town</a><a href="/iskandar-puteri">Iskandar Puteri</a><a href="/forest-city">Forest City</a></div><div class="footer-col"><div class="footer-col-head">Explore</div><a href="/projects">Projects</a><a href="/articles">Buyer Guides</a><a href="/about-sam-tee">About Sam</a></div><div class="footer-col"><div class="footer-col-head">Contact</div><a href="{wa(f"Hi Sam, I'm interested in The Kews {n}. Can we have a chat?")}" target="_blank" rel="noopener">WhatsApp Sam</a><a href="https://www.youtube.com/@SamTeeJBProperty" target="_blank" rel="noopener">YouTube</a><a href="https://www.facebook.com/samteejb/" target="_blank" rel="noopener">Facebook</a></div></div></div><div class="footer-bottom"><span>&copy; The JB Residence. Sam Tee, Property Advisor · REN 80322.</span></div></div></footer>
   <a class="rg-float" href="{wa(f"Hi Sam, I'm interested in The Kews {n}.")}" target="_blank" rel="noopener" aria-label="Ask Sam about The Kews {n} on WhatsApp">WA</a>

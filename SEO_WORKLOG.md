@@ -613,3 +613,11 @@ Sam approved publication on 7 October 2026. The article was added to the article
 - Kew Green 2 conflict: the internal sheet gives Palm 2,880 sq ft (Jie Ling: 2,497) and different bedroom/bathroom counts for Cassia, Oak and Birch. These fields now say "Ask Sam" until Sam confirms them with the developer's Phase 2 brochure.
 - Internal-only information (commission, booking cheques, discounts, bank contacts, waitlist link) was not published.
 - Moved the exterior thumbnail below each plan so it no longer covers 3-floor plans on mobile.
+
+## 2026-12-15 — The Kews pages re-checked against the official developer brochures (Sam provided)
+
+- Sources: *Kew Green 1&2 E-Loose Sheet (FA)*, with permits 30871-1/12-2027/1107(N)-(S) for Kew Green 1 and 30871-2/10-2028/0822(N)-(S) for Kew Green 2, and *The Kew Woods Main Brochure (FA)*, with permit 30871-3/02-2029/0144(N)-(S) for Kew Woods 1 only.
+- Matches the Jie Ling page: all Kew Green lot sizes, built-up areas and unit counts (Palm 2,497 sq ft is official; the PropNex internal sheet's 2,880 was wrong), the Kew Green 2 price ranges (Palm RM1,397,000–1,891,000; Cassia RM1,655,000–2,198,000; semi-D B1–B6 RM2,648,000–3,814,000), September 2028 completion, freehold tenure and the 15% Bumi discount.
+- Differs from the Jie Ling page, now corrected using the official plans: Cassia 4 bed / 5 bath (not 4/4); Oak 6 bed / 7 bath + powder room (not 6/6); Birch 5 bed / 6 bath + powder room (not "4–5 bed"); Elm 4 bed / 6 bath; Cedar A3 5 bed / 5 bath and 3,156–3,183 sq ft (not 4/4). Oak with basement replaces the second floor with a lower ground floor; it does not add a level. Jie Ling says no distances are published, but the Kew Woods brochure lists them (Senibong Golf Club 100 m, Nusajaya Tech Park 5 km, EduCity 9 km, Gleneagles/Legoland 10 km, X Park Sunway 11 km, Puteri Harbour 15 km, PTP 16 km, Singapore 21 km, Senai Airport 34 km), and these are now on both pages.
+- Added the official, unwatermarked Kew Green 2 floor plans: Palm, Cassia, Birch, Oak, plus an Oak basement plan link. 12 of 17 house types now show a plan.
+- Still unverified: Kew Woods 2 (Cedar A2, Acacia, Banyan, Redwood) is not covered by any permit in the brochures Sam provided. Its prices, built-up areas and unit counts come only from the Jie Ling page. The brochure site plan also shows 22' × 100' Cedar homes in Phase 2.

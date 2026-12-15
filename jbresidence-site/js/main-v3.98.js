@@ -1003,7 +1003,7 @@ const EXTENDED_PROJECTS = [
       { type: 'Pine (link)', size: '20\' x 70\' land · 2,003 sq ft built-up' },
       { type: 'Fir (link)', size: '22\' x 80\' land · 2,581 sq ft built-up' },
       { type: 'Elm (3-storey link)', size: '22\' x 90\' land · 3,433 sq ft built-up' },
-      { type: 'Palm (link)', size: '24\' x 70\' land' },
+      { type: 'Palm (link)', size: '24\' x 70\' land · 2,497 sq ft built-up' },
       { type: 'Cassia (cluster)', size: '34\' x 75\' land · 2,710–2,787 sq ft built-up' },
       { type: 'Oak (3-storey semi-D)', size: '39–45\' x 90\' land · 4,679–4,975 sq ft built-up' },
       { type: 'Birch (semi-D)', size: '39\' x 90\'/120\' land · 3,660–4,091 sq ft built-up' },
