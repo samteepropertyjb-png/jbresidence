@@ -1060,9 +1060,9 @@ const EXTENDED_PROJECTS = [
     slug: 'sunway-sakura-residence', area: 'Iskandar Puteri', project_name: 'Sunway Sakura Residence 2',
     tagline: 'Low-density, Japanese-inspired bungalow, semi-D and cluster homes inside Sunway City Iskandar Puteri',
     price_range: 'Cluster from RM2.5M · Semi-D from RM2.7M · Bungalow from RM3.1M',
-    tenure: 'Freehold* · Landed strata',
+    tenure: 'Freehold · Landed strata',
     commute_note: '150 m to SJK (C) Cheah Fah · 650 m to Sunway Big Box · 1 km to Sunway International School · 5 km to the Second Link via CHSL',
-    description: 'Sunway Sakura Residence 2 is Phase 2 of the Sakura Residence gated enclave in Sunway City Iskandar Puteri (Parkview precinct). It has only 61 double-storey homes on about 7.98 acres: 7 bungalows, 18 semi-detached and 36 cluster homes. It sits next to the completed Sakura Residence Phase 1, so buyers can view finished homes and a running clubhouse before they decide. Target completion is Q4 2028 (to be confirmed).',
+    description: 'Sunway Sakura Residence 2 is Phase 2 of the Sakura Residence gated enclave in Sunway City Iskandar Puteri (Parkview precinct). It has only 61 double-storey homes on about 7.98 acres: 7 bungalows, 18 semi-detached and 36 cluster homes. It sits next to the completed Sakura Residence Phase 1, so buyers can view finished homes and a running clubhouse before they decide. Target completion is Q4 2028.',
     unit_types: [
       { type: '2-storey Bungalow (4 bed / 5+1 bath)', size: "53' x 81' land · 3,891 sq ft built-up · 7 units" },
       { type: '2-storey Semi-D (4 bed / 4 bath)', size: "39' x 75' land · 3,290 sq ft built-up · 18 units" },
