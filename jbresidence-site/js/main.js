@@ -1461,28 +1461,29 @@ async function renderFeaturedProjects(slugs, targetSelector) {
 // ---- Standard project card facts (one line each, edit here) ----
 // region: 'johor-bahru' | 'iskandar-puteri' (Forest City counts as Iskandar Puteri)
 // type:   'landed' | 'condo'
+// hook:   1-3 word selling point shown on the gold photo badge [EN, ZH]
 // from:   short starting price shown on the card; null = price on request
 const CARD_META = {
-  'verte-medini':             { region: 'iskandar-puteri', type: 'condo',  loc: 'Medini',             kind: ['Apartment', '公寓'],                       tenure: ['Medini Lease', 'Medini 租赁地契'], from: 'RM 379K' },
-  'ascent-park':              { region: 'iskandar-puteri', type: 'landed', loc: 'Bandar Wawari',      kind: ['Terrace', '排屋'],                         tenure: ['Freehold', '永久地契'], from: 'RM 1.155M' },
-  'riveria-garden-wawari':    { region: 'iskandar-puteri', type: 'landed', loc: 'Wawari',             kind: ['Terrace · Cluster', '排屋 · 集群式'],       tenure: ['Freehold', '永久地契'], from: 'RM 1M' },
-  'sunway-sakura-residence':  { region: 'iskandar-puteri', type: 'landed', loc: 'Sunway City',        kind: ['Bungalow · Semi-D · Cluster', '独立式 · 半独立式 · 集群式'], tenure: ['Freehold', '永久地契'], from: 'RM 2.5M' },
-  'sanubari':                 { region: 'johor-bahru',     type: 'landed', loc: "Bandar Dato' Onn",   kind: ['Terrace', '排屋'],                         tenure: ['Freehold', '永久地契'], from: 'RM 1.073M' },
-  'the-kews-kew-green':       { region: 'iskandar-puteri', type: 'landed', loc: 'Gelang Patah',       kind: ['Link · Cluster · Semi-D', '排屋 · 集群式 · 半独立式'], tenure: ['Freehold', '永久地契'], from: 'RM 1.063M' },
-  'the-kews-kew-woods':       { region: 'iskandar-puteri', type: 'landed', loc: 'Gelang Patah',       kind: ['Terrace · Cluster · Link Bungalow', '排屋 · 集群式 · 联排别墅'], tenure: ['Freehold', '永久地契'], from: 'RM 1.222M' },
-  'estuari-greens-parkhomes': { region: 'iskandar-puteri', type: 'landed', loc: 'Puteri Harbour',     kind: ['Terrace · Semi-D', '排屋 · 半独立式'],       tenure: ['Freehold', '永久地契'], from: 'RM 1M' },
-  'forest-city-golf-villa':   { region: 'iskandar-puteri', type: 'landed', loc: 'Forest City',        kind: ['Golf Villa', '高尔夫别墅'],                 tenure: ['Freehold', '永久地契'], from: 'RM 1.5M' },
-  'forest-city-high-rise':    { region: 'iskandar-puteri', type: 'condo',  loc: 'Forest City',        kind: ['Apartment', '公寓'],                       tenure: ['Freehold', '永久地契'], from: 'RM 577K' },
-  'ctc-skyone':               { region: 'johor-bahru',     type: 'condo',  loc: 'Bukit Chagar',       kind: ['Serviced Apartment', '服务式公寓'],         tenure: ['Freehold', '永久地契'], from: null },
-  'rf-princess-cove':         { region: 'johor-bahru',     type: 'condo',  loc: 'Tanjung Puteri',     kind: ['Serviced Apartment', '服务式公寓'],         tenure: ['Freehold', '永久地契'], from: null },
-  'summer-suites':            { region: 'johor-bahru',     type: 'condo',  loc: 'Bukit Meldrum',      kind: ['Serviced Apartment', '服务式公寓'],         tenure: ['Freehold', '永久地契'], from: 'RM 620K' },
-  'bodaiju-residences':       { region: 'iskandar-puteri', type: 'condo',  loc: 'Medini',             kind: ['Serviced Apartment', '服务式公寓'],         tenure: ['Leasehold', '租赁地契'], from: 'RM 299K' },
-  'skypark-kepler':           { region: 'johor-bahru',     type: 'condo',  loc: 'Lido Waterfront',    kind: ['Serviced Residence', '服务式公寓'],         tenure: ['Freehold', '永久地契'], from: 'RM 522K' },
-  'the-safira':               { region: 'johor-bahru',     type: 'condo',  loc: 'JB City',            kind: ['Serviced Apartment', '服务式公寓'],         tenure: ['Freehold', '永久地契'], from: 'RM 897K' },
-  'country-garden-danga-bay': { region: 'johor-bahru',     type: 'condo',  loc: 'Danga Bay',          kind: ['Condominium', '公寓'],                     tenure: ['Freehold', '永久地契'], from: 'RM 630K' },
-  'mbw-city':                 { region: 'johor-bahru',     type: 'condo',  loc: 'JB City',            kind: ['Serviced Apartment', '服务式公寓'],         tenure: ['Freehold', '永久地契'], from: null },
-  'mbw-bay':                  { region: 'johor-bahru',     type: 'condo',  loc: 'Danga Bay',          kind: ['Serviced Apartment', '服务式公寓'],         tenure: ['Freehold', '永久地契'], from: null },
-  'aethera-residences':       { region: 'johor-bahru',     type: 'condo',  loc: 'JB City',            kind: ['Serviced Residence', '服务式公寓'],         tenure: ['Freehold', '永久地契'], from: null },
+  'verte-medini':             { hook: ['Medini Entry', '美迪尼入门盘'], region: 'iskandar-puteri', type: 'condo',  loc: 'Medini',             kind: ['Apartment', '公寓'],                       tenure: ['Medini Lease', 'Medini 租赁地契'], from: 'RM 379K' },
+  'ascent-park':              { hook: ['25ft Wide Terrace', '25尺宽排屋'], region: 'iskandar-puteri', type: 'landed', loc: 'Bandar Wawari',      kind: ['Terrace', '排屋'],                         tenure: ['Freehold', '永久地契'], from: 'RM 1.155M' },
+  'riveria-garden-wawari':    { hook: ['Riverside Township', '河畔城镇'], region: 'iskandar-puteri', type: 'landed', loc: 'Wawari',             kind: ['Terrace · Cluster', '排屋 · 集群式'],       tenure: ['Freehold', '永久地契'], from: 'RM 1M' },
+  'sunway-sakura-residence':  { hook: ['Low Density', '低密度'], region: 'iskandar-puteri', type: 'landed', loc: 'Sunway City',        kind: ['Bungalow · Semi-D · Cluster', '独立式 · 半独立式 · 集群式'], tenure: ['Freehold', '永久地契'], from: 'RM 2.5M' },
+  'sanubari':                 { hook: ['Solar Smart Home', '太阳能智能屋'], region: 'johor-bahru',     type: 'landed', loc: "Bandar Dato' Onn",   kind: ['Terrace', '排屋'],                         tenure: ['Freehold', '永久地契'], from: 'RM 1.073M' },
+  'the-kews-kew-green':       { hook: ['Near Second Link', '近第二通道'], region: 'iskandar-puteri', type: 'landed', loc: 'Gelang Patah',       kind: ['Link · Cluster · Semi-D', '排屋 · 集群式 · 半独立式'], tenure: ['Freehold', '永久地契'], from: 'RM 1.063M' },
+  'the-kews-kew-woods':       { hook: ['Link Bungalow', '联排别墅'], region: 'iskandar-puteri', type: 'landed', loc: 'Gelang Patah',       kind: ['Terrace · Cluster · Link Bungalow', '排屋 · 集群式 · 联排别墅'], tenure: ['Freehold', '永久地契'], from: 'RM 1.222M' },
+  'estuari-greens-parkhomes': { hook: ['40×80 Semi-D', '40×80 半独立'], region: 'iskandar-puteri', type: 'landed', loc: 'Puteri Harbour',     kind: ['Terrace · Semi-D', '排屋 · 半独立式'],       tenure: ['Freehold', '永久地契'], from: 'RM 1M' },
+  'forest-city-golf-villa':   { hook: ['Golf Resort', '高尔夫度假村'], region: 'iskandar-puteri', type: 'landed', loc: 'Forest City',        kind: ['Golf Villa', '高尔夫别墅'],                 tenure: ['Freehold', '永久地契'], from: 'RM 1.5M' },
+  'forest-city-high-rise':    { hook: ['MM2H Friendly', '适合 MM2H'], region: 'iskandar-puteri', type: 'condo',  loc: 'Forest City',        kind: ['Apartment', '公寓'],                       tenure: ['Freehold', '永久地契'], from: 'RM 577K' },
+  'ctc-skyone':               { hook: ['300m to RTS', '距 RTS 300米'], region: 'johor-bahru',     type: 'condo',  loc: 'Bukit Chagar',       kind: ['Serviced Apartment', '服务式公寓'],         tenure: ['Freehold', '永久地契'], from: null },
+  'rf-princess-cove':         { hook: ['Near CIQ', '靠近关卡'], region: 'johor-bahru',     type: 'condo',  loc: 'Tanjung Puteri',     kind: ['Serviced Apartment', '服务式公寓'],         tenure: ['Freehold', '永久地契'], from: null },
+  'summer-suites':            { hook: ['Covered Walk to RTS', '有盖步道到 RTS'], region: 'johor-bahru',     type: 'condo',  loc: 'Bukit Meldrum',      kind: ['Serviced Apartment', '服务式公寓'],         tenure: ['Freehold', '永久地契'], from: 'RM 620K' },
+  'bodaiju-residences':       { hook: ['Japanese Developer', '日本发展商'], region: 'iskandar-puteri', type: 'condo',  loc: 'Medini',             kind: ['Serviced Apartment', '服务式公寓'],         tenure: ['Leasehold', '租赁地契'], from: 'RM 299K' },
+  'skypark-kepler':           { hook: ['Banyan Branded', '悦榕品牌'], region: 'johor-bahru',     type: 'condo',  loc: 'Lido Waterfront',    kind: ['Serviced Residence', '服务式公寓'],         tenure: ['Freehold', '永久地契'], from: 'RM 522K' },
+  'the-safira':               { hook: ['Only 5 Per Floor', '一层仅 5 户'], region: 'johor-bahru',     type: 'condo',  loc: 'JB City',            kind: ['Serviced Apartment', '服务式公寓'],         tenure: ['Freehold', '永久地契'], from: 'RM 897K' },
+  'country-garden-danga-bay': { hook: ['Waterfront', '海滨'], region: 'johor-bahru',     type: 'condo',  loc: 'Danga Bay',          kind: ['Condominium', '公寓'],                     tenure: ['Freehold', '永久地契'], from: 'RM 630K' },
+  'mbw-city':                 { hook: ['Foreigners Eligible', '外国人可买'], region: 'johor-bahru',     type: 'condo',  loc: 'JB City',            kind: ['Serviced Apartment', '服务式公寓'],         tenure: ['Freehold', '永久地契'], from: null },
+  'mbw-bay':                  { hook: ['Bayside', '海湾旁'], region: 'johor-bahru',     type: 'condo',  loc: 'Danga Bay',          kind: ['Serviced Apartment', '服务式公寓'],         tenure: ['Freehold', '永久地契'], from: null },
+  'aethera-residences':       { hook: ['400m to RTS', '距 RTS 400米'], region: 'johor-bahru',     type: 'condo',  loc: 'JB City',            kind: ['Serviced Residence', '服务式公寓'],         tenure: ['Freehold', '永久地契'], from: null },
 };
 const REGION_LABEL = { 'johor-bahru': ['Johor Bahru', '新山'], 'iskandar-puteri': ['Iskandar Puteri', '依斯干达公主城'] };
 const STATUS_ZH = { 'Now Selling': '正在出售', 'Under Construction': '建造中', 'Ready to Move In': '现房' };
@@ -1499,7 +1500,9 @@ function projectCardHtmlExtended(p) {
   const statusText = zh ? (STATUS_ZH[status] || status) : status;
   const img = p.image_url ? imgVariant(p.image_url, 720) : '';
   const eyebrow = [L(REGION_LABEL[region]), m.loc].filter(Boolean).join(' · ');
-  const chips = [L(m.kind), L(m.tenure)].filter(Boolean).map(c => `<span>${c}</span>`).join('');
+  const showStatus = status !== 'Now Selling' && status !== 'Enquire';
+  const chips = [L(m.kind), L(m.tenure), showStatus ? statusText : ''].filter(Boolean).map(c => `<span>${c}</span>`).join('');
+  const badge = m.hook ? L(m.hook) : statusText;
   const price = m.from
     ? (zh ? `<strong>${m.from}</strong> 起` : `From <strong>${m.from}</strong>`)
     : (zh ? '<strong>价格请询问</strong>' : '<strong>Price on request</strong>');
@@ -1507,7 +1510,7 @@ function projectCardHtmlExtended(p) {
     <a href="${href}" class="project-card reveal" data-area="${p.area || ''}" data-region="${region}" data-type="${type}">
       <div class="pc-media">
         ${img ? `<img src="${img}" alt="${p.project_name}" loading="lazy" decoding="async">` : ''}
-        <span class="project-status">${statusText}</span>
+        <span class="project-status">${badge}</span>
       </div>
       <div class="project-body">
         <div class="pc-eyebrow">${eyebrow}</div>
