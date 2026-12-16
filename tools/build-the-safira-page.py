@@ -122,7 +122,7 @@ def card(i, x):
     return (f'<button class="kt-card" type="button" data-type="{x["k"]}" aria-label="Open the {x["t"]} floor plan">'
             f'<span class="kt-card-img"><img src="{P}type-{x["k"]}-floor-plan.png" alt="" loading="lazy" decoding="async"><span class="kt-num">{i+1}</span></span>'
             f'<span class="kt-card-body"><strong>{x["t"]}</strong><span class="sf-tag">{x["tag"]}</span><small>{x["label"]}</small>'
-            f'<span class="kt-card-meta">{x["sqft"]} sq ft · from {x["price"]}</span><span class="kt-card-cta">View layout →</span></span></button>')
+            f'<span class="kt-card-meta">{x["sqft"]} sq ft ({x["sqm"]} sqm)</span><span class="kt-card-cta">View layout →</span></span></button>')
 
 def detail(i, x):
     msg = f'Hi Sam, please send me the latest price and available units for The Safira {x["t"]} ({x["sqft"]} sq ft).'
@@ -132,7 +132,7 @@ def detail(i, x):
             f'<p class="kt-d-hint">Tap the plan to open it full size. Floor plans are for illustration and follow the developer\'s approved plans.</p></div>'
             f'<div class="kt-d-info"><span class="kt-d-phase">{x["g"]} · Type {i+1} of {N}</span><h3>{x["t"]}</h3><p class="kt-d-label">{x["tag"]}</p>'
             f'<dl class="kt-d-specs"><div><dt>Built-up</dt><dd>{x["sqft"]} sq ft ({x["sqm"]} sqm)</dd></div><div><dt>Bedrooms</dt><dd>{x["bed"]}</dd></div>'
-            f'<div><dt>Bathrooms</dt><dd>{x["bath"]}</dd></div><div><dt>Car park</dt><dd>1 bay</dd></div><div><dt>Starting price</dt><dd>from about {x["price"]}</dd></div></dl>'
+            f'<div><dt>Bathrooms</dt><dd>{x["bath"]}</dd></div><div><dt>Car park</dt><dd>1 bay</dd></div></dl>'
             f'<p class="kt-d-note">{x["note"]}</p>{walink(msg, "Ask Sam about " + x["t"])}</div></article>')
 
 fam = [(i, x) for i, x in enumerate(TYPES) if x['g'] == 'Family-size homes']
@@ -147,8 +147,8 @@ FAQ = [
  ('What is The Safira?', 'The Safira (Residensi Permata Biru) is a freehold serviced apartment development on Jalan Mahmoodiah in Johor Bahru city, next to Hospital Sultanah Aminah. It has 378 homes in two 50-storey towers, with 9 levels of car park, and completion is expected in September 2029.', None),
  ('Where exactly is The Safira?', 'Jalan Mahmoodiah, 80100 Johor Bahru, right beside Hospital Sultanah Aminah (about 300 m) and within about 1.5 km of the JB CIQ. JB Sentral, City Square, KOMTAR JBCC and the Bukit Chagar RTS Link station are all in the same city centre area. I can send you the location pin so you can test your own route.', None),
  ('Who is the developer?', 'The developer is Grand Active Sdn Bhd. The main builder is China Construction Yangtze River Sdn Bhd and the design architect is HUAY Architects of Singapore. The management team started as a construction and civil engineering contractor in Singapore in the 1980s, and its most recent delivery was a serviced apartment project on Joo Chiat Road, Singapore, completed in 2023.', None),
- ('What is the price range?', 'The developer\'s price range is RM897,298 to RM4,776,089. The compact 2-bedroom homes start from about RM897K, the 1,183 sq ft Type B from about RM1.33M, the 3-bedroom Type E from about RM1.84M and the dual-key Type A from about RM1.89M. The exact price depends on the floor, the facing and the current package, so ask me for the unit you like.', None),
- ('Can foreigners buy at The Safira?', 'Yes, for units priced above RM1 million, which is the threshold for foreign buyers here. Type B, Type E and Type A are all above that level. I can check whether a specific unit qualifies and send you the full cost breakdown.', '<a href="/articles/foreign-buyer-costs-johor-property-2026">foreign buyer cost guide</a>'),
+ ('What is the price range?', 'The developer\'s price range is RM897,298 to RM4,776,089, from the compact 2-bedroom homes up to the special-floor penthouses. The exact price depends on the layout, floor, facing and current package, so ask me for the unit you like.', None),
+ ('Can foreigners buy at The Safira?', 'Yes, for units priced above RM1 million, which is the threshold for foreign buyers here. The family-size homes (Type B, Type E and Type A) are all above that level. I can check whether a specific unit qualifies and send you the full cost breakdown.', '<a href="/articles/foreign-buyer-costs-johor-property-2026">foreign buyer cost guide</a>'),
  ('How many homes are there on each floor?', 'A typical residential floor has only 5 homes per tower. With 378 homes in total, The Safira is a low-density development for JB city: fewer neighbours, shorter lift waits and shared spaces that stay in good condition for longer.', None),
  ('What is the maintenance fee?', 'RM0.35 per sq ft per month, not including the sinking fund. For a 789 sq ft Type C, that is about RM276 a month before sinking fund.', None),
  ('What is a dual-key home?', 'A dual-key home has two separate living spaces behind one shared foyer. At The Safira, Type A (1,660 sq ft) is dual-key. Families use the second side for parents, adult children or guests, as a home office, or, where the permitted use allows, as a rental while living in the main side.', None),
@@ -203,7 +203,7 @@ PAGE = f'''<!DOCTYPE html>
   <!-- End Google Tag Manager -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>The Safira JB - Freehold Serviced Apartment next to Hospital Sultanah Aminah | Sam Tee</title>
-  <meta name="description" content="The Safira, Jalan Mahmoodiah, JB city: freehold serviced apartments with only 5 homes per floor, next to Hospital Sultanah Aminah and near CIQ. 2-bedroom to dual-key layouts, from RM897K.">
+  <meta name="description" content="The Safira, Jalan Mahmoodiah, JB city: freehold serviced apartments with only 5 homes per floor, next to Hospital Sultanah Aminah and near CIQ. 2-bedroom to dual-key layouts, RM897K – RM4.78M.">
   <link rel="canonical" href="https://thejbresidence.com/projects/the-safira">
   <meta property="og:title" content="The Safira - Freehold City Living next to Hospital Sultanah Aminah, JB">
   <meta property="og:description" content="Freehold, 378 homes in two towers, 5 homes per floor. Spacious 2-bedroom, 3-bedroom and dual-key layouts from 789 to 1,660 sq ft. Completion September 2029.">
@@ -252,10 +252,10 @@ PAGE = f'''<!DOCTYPE html>
       <div class="kt-dev"><div><h3>The developer and builder</h3><p>The developer is <strong>Grand Active Sdn Bhd</strong>, incorporated in Malaysia in 1996. Its management team began as a construction and civil engineering contractor for Singapore government agencies in the 1980s and has delivered projects in Singapore, Malaysia and China, including a serviced apartment project on Joo Chiat Road, Singapore, completed in 2023. The Safira is designed by HUAY Architects (Singapore) and built by China Construction Yangtze River Sdn Bhd.</p></div>{walink("Hi Sam, I'd like to visit the sales gallery for The Safira and see the VR walk-through. When are you free?", "Book a gallery visit with Sam", "rg-btn rg-btn-dark")}</div>
     </div></section>
     <section class="rg-section kt-explore" id="homes"><div class="rg-wrap">
-      <p class="rg-eyebrow">Layouts &amp; floor plans</p><h2 class="rg-section-title">Choose by how much space you need.</h2><p class="rg-intro">I have grouped The Safira into two simple choices: family-size homes from 1,183 sq ft, and compact 2-bedroom homes under 900 sq ft. Tap any layout to open its floor plan, size and starting price in one window.</p>
-      <div class="kt-phase-head"><h3>Family-size homes</h3><span>1,183 – 1,660 sq ft · from about RM1.33M · open to foreign buyers</span></div>
+      <p class="rg-eyebrow">Layouts &amp; floor plans</p><h2 class="rg-section-title">Choose by how much space you need.</h2><p class="rg-intro">I have grouped The Safira into two simple choices: family-size homes from 1,183 sq ft, and compact 2-bedroom homes under 900 sq ft. Tap any layout to open its floor plan, size and room count in one window. Prices range from RM897K to RM4.78M; ask me for the price of the exact unit you like.</p>
+      <div class="kt-phase-head"><h3>Family-size homes</h3><span>1,183 – 1,660 sq ft · above RM1 million, open to foreign buyers</span></div>
       <div class="kt-cards">{CARDS_FAM}</div>
-      <div class="kt-phase-head"><h3>Compact 2-bedroom</h3><span>789 – 861 sq ft · from about RM897K</span></div>
+      <div class="kt-phase-head"><h3>Compact 2-bedroom</h3><span>789 – 861 sq ft</span></div>
       <div class="kt-cards">{CARDS_CMP}</div>
       <div class="sf-special"><div><h3>Special-floor penthouses and duplexes</h3><p>On a few special floors there is a small number of one-off homes: duplex penthouses, larger dual-key layouts and 4-bedroom penthouses of up to 3,349 sq ft. There are only one or two of each, so ask me which ones are still open.</p></div>{walink("Hi Sam, please tell me which penthouse or duplex units at The Safira are still available, with sizes and prices.", "Ask about penthouses", "rg-btn rg-btn-dark")}</div>
       <div class="kt-details">{DETAILS}</div>
@@ -302,7 +302,7 @@ PAGE = f'''<!DOCTYPE html>
         <a href="/articles/can-singaporeans-retire-in-johor-bahru">Can Singaporeans retire in Johor Bahru?<span>Costs, healthcare and visas</span></a>
       </div>
     </div></section>
-    <section class="rg-cta"><div class="rg-wrap rg-cta-inner"><p class="rg-eyebrow">Latest project information</p><h2 class="rg-section-title">Which Safira home fits you?</h2><p>Tell me your budget and your goal (own stay, for your parents, or investment). I will send you the available units that fit, the current price and package, and a simple breakdown of the upfront cost and monthly instalment.</p>{walink(MAIN_MSG, "Ask for latest prices &amp; available units")}<p class="rg-fineprint">Prices, sizes and completion dates are based on the developer's published project information and are indicative only. Starting prices refer to the lowest listed floors and change with floor, facing and package. Availability and final pricing must be confirmed against the developer's latest price list and sale and purchase agreement. Developer: Grand Active Sdn Bhd (developer's licence 31156/09-2030/0212(A), advertising permit 31156-1/09-2029/0732(A)-(S)). Approving authority: Majlis Bandaraya Johor Bahru. Images are artist's impressions; floor plans are redrawn for clarity from the developer's plans and are subject to the approved building plans.</p></div></section>
+    <section class="rg-cta"><div class="rg-wrap rg-cta-inner"><p class="rg-eyebrow">Latest project information</p><h2 class="rg-section-title">Which Safira home fits you?</h2><p>Tell me your budget and your goal (own stay, for your parents, or investment). I will send you the available units that fit, the current price and package, and a simple breakdown of the upfront cost and monthly instalment.</p>{walink(MAIN_MSG, "Ask for latest prices &amp; available units")}<p class="rg-fineprint">Prices, sizes and completion dates are based on the developer's published project information and are indicative only. Availability and final pricing must be confirmed against the developer's latest price list and sale and purchase agreement. Developer: Grand Active Sdn Bhd (developer's licence 31156/09-2030/0212(A), advertising permit 31156-1/09-2029/0732(A)-(S)). Approving authority: Majlis Bandaraya Johor Bahru. Images are artist's impressions; floor plans are redrawn for clarity from the developer's plans and are subject to the approved building plans.</p></div></section>
   </main>
   <dialog class="kt-modal" aria-label="Floor plan and details">
     <div class="kt-modal-bar"><div class="kt-tabs" role="tablist" aria-label="Home types">{TABS}</div><button class="kt-close" type="button" aria-label="Close">×</button></div>
