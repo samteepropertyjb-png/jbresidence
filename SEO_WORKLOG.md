@@ -697,6 +697,6 @@ Sam approved publication on 7 October 2026. The article was added to the article
 
 - Updated `SEO_STRATEGY.md` with Sam's permanent copy and project-page instructions while planning the Country Garden Danga Bay project page (following a review of `dangabaycondo.com/en` and its embedded walkthrough video `HnyN7gDJpkQ`):
   - All site copy is already Sam's own view in first person (`I / me / my`), attributed simply as **Sam Tee** — do not add separate "Sam's View" / "Sam's Take" boxes or headings.
-  - Never discourage or talk buyers out of a project; do not use "trade-off" or downside/劝退 wording. Keep facts accurate and focus positively on each project's strengths and who it suits.
+  - Never discourage or talk buyers out of a project; do not use "trade-off" or downside/劝退 wording. Keep facts accurate and focus positively on each project's strengths and who it suits. When routing readers to alternative projects, frame it neutrally as **"Who may consider other projects"** (by buyer category) rather than as a trade-off.
   - Follow **The Kews** project-page layout (`/projects/the-kews-kew-green`) as the reference structure for new project pages (without any "Sam's take" / "trade-off" block).
 - **Next action:** Wait for Sam's confirmed Country Garden Danga Bay official materials (brochure/floor plans/site plan/photos, target precinct/units, price display preference, and any Sam YouTube video) before building the project page.
