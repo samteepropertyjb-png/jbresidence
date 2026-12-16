@@ -29,7 +29,7 @@
   </url>
   <url>
     <loc>https://thejbresidence.com/projects</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -47,6 +47,7 @@
   </url>
 
   <!-- Project pages: final extensionless canonical URLs -->
+  <url><loc>https://thejbresidence.com/projects/country-garden-danga-bay</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://thejbresidence.com/projects/mbw-city</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://thejbresidence.com/projects/sanubari</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://thejbresidence.com/projects/verte-medini</loc><lastmod>2026-10-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
