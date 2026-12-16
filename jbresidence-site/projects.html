@@ -7,9 +7,9 @@
 <!-- End Google Tag Manager -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Johor Bahru Property Projects | The JB Residence</title>
-<meta name="description" content="A curated shortlist of property projects in Forest City, Iskandar Puteri, and Johor Bahru Town, with practical buyer guidance from Sam Tee.">
+<meta name="description" content="Selected new launches and completed homes in Johor Bahru and Iskandar Puteri, including Forest City. Filter by area and by landed or condo, with guidance from Sam Tee.">
 <link rel="canonical" href="https://thejbresidence.com/projects">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=4.35">
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -45,103 +45,349 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <nav class="breadcrumb-nav" aria-label="Breadcrumb">
       <a href="/">Home</a> <span>/</span> <span>Projects</span>
     </nav>
-    <h1 class="page-hero-title">Property Projects</h1>
-    <p class="page-hero-sub">A curated shortlist &mdash; not an exhaustive directory. These are the communities and projects worth a serious look in 2026.</p>
+    <h1 class="page-hero-title" data-i18n="ph-title">Property Projects</h1>
+    <p class="page-hero-sub" data-i18n="ph-sub">Selected new launches and completed homes in Johor Bahru and Iskandar Puteri. Filter by area and property type.</p>
   </div>
 </header>
 
-<div class="topic-filter-bar">
+<section class="on-offwhite projects-hub">
   <div class="wrap">
-    <div class="topic-filter-scroll">
-      <button class="topic-filter-btn active" data-filter="all">All Areas</button>
-      <button class="topic-filter-btn" data-filter="Iskandar Puteri">Iskandar Puteri</button>
-      <button class="topic-filter-btn" data-filter="Forest City">Forest City</button>
-      <button class="topic-filter-btn" data-filter="JB Town">JB Town</button>
-      <button class="topic-filter-btn" data-filter="Other JB Areas">Other JB Areas</button>
+    <div class="pf-panel" role="search">
+      <div class="pf-group" role="group" aria-labelledby="pf-area-label">
+        <span class="pf-label" id="pf-area-label" data-i18n="pf-area">Area</span>
+        <div class="pf-options">
+          <button type="button" class="pf-btn active" data-group="area" data-value="all" data-i18n="pf-all">All</button>
+          <button type="button" class="pf-btn" data-group="area" data-value="johor-bahru" data-i18n="pf-jb">Johor Bahru</button>
+          <button type="button" class="pf-btn" data-group="area" data-value="iskandar-puteri" data-i18n="pf-ip">Iskandar Puteri</button>
+        </div>
+      </div>
+      <div class="pf-group" role="group" aria-labelledby="pf-type-label">
+        <span class="pf-label" id="pf-type-label" data-i18n="pf-type">Property type</span>
+        <div class="pf-options">
+          <button type="button" class="pf-btn active" data-group="type" data-value="all" data-i18n="pf-all">All</button>
+          <button type="button" class="pf-btn" data-group="type" data-value="landed" data-i18n="pf-landed">Landed</button>
+          <button type="button" class="pf-btn" data-group="type" data-value="condo" data-i18n="pf-condo">Condo</button>
+        </div>
+      </div>
+      <div class="pf-count" id="pf-count" aria-live="polite"></div>
     </div>
-  </div>
-</div>
 
-<section class="on-offwhite">
-  <div class="wrap">
     <div class="project-grid" id="all-projects">
       <!-- Server-rendered project links give search crawlers a reliable path to
            the current catalogue. main.js replaces these cards with live data. -->
-      <a href="/projects/sanubari" class="project-card reveal" style="background-image:url('/img-r/photos/sanubari/phase-4a-exterior-720.webp')" data-area="Other JB Areas">
+<!--STATIC-CARDS-->
+    <a href="/projects/verte-medini" class="project-card reveal" data-area="Iskandar Puteri" data-region="iskandar-puteri" data-type="condo">
+      <div class="pc-media">
+        <img src="/img-r/photos/verte-medini/hero-exterior-day-720.webp" alt="Verte Medini Residence" loading="lazy" decoding="async">
         <span class="project-status">Now Selling</span>
-        <div class="project-body"><div class="project-name">Sanubari @ Bandar Dato' Onn</div><div class="project-price">From RM1.073M</div><div class="project-desc">Freehold 20'×70' smart-home terrace houses with rooftop solar panels, gated security &amp; clubhouse.</div><span class="project-cta">View project</span></div>
-      </a>
-      <a href="/projects/verte-medini" class="project-card reveal" style="background-image:url('/img-r/photos/verte-medini/hero-exterior-day-720.webp')" data-area="Iskandar Puteri">
+      </div>
+      <div class="project-body">
+        <div class="pc-eyebrow">Iskandar Puteri · Medini</div>
+        <div class="project-name">Verte Medini Residence</div>
+        <div class="pc-chips"><span>Apartment</span><span>Medini Lease</span></div>
+        <div class="pc-foot">
+          <div class="project-price">From <strong>RM 379K</strong></div>
+          <span class="project-cta">View <span aria-hidden="true">&rarr;</span></span>
+        </div>
+      </div>
+    </a>
+    <a href="/projects/ascent-park" class="project-card reveal" data-area="Iskandar Puteri" data-region="iskandar-puteri" data-type="landed">
+      <div class="pc-media">
+        <img src="/img-r/photos/ascent-park/ascent-park-show-unit-living-kitchen-720.webp" alt="Ascent Park" loading="lazy" decoding="async">
         <span class="project-status">Now Selling</span>
-        <div class="project-body"><div class="project-name">Verte Medini Residence</div><div class="project-price">From RM 379,000</div><div class="project-desc">New Medini apartments with five layouts from 614 to 935 sq ft.</div><span class="project-cta">View project</span></div>
-      </a>
-      <a href="/projects/ctc-skyone" class="project-card reveal" data-area="JB Town">
+      </div>
+      <div class="project-body">
+        <div class="pc-eyebrow">Iskandar Puteri · Bandar Wawari</div>
+        <div class="project-name">Ascent Park</div>
+        <div class="pc-chips"><span>Terrace</span><span>Freehold</span></div>
+        <div class="pc-foot">
+          <div class="project-price">From <strong>RM 1.155M</strong></div>
+          <span class="project-cta">View <span aria-hidden="true">&rarr;</span></span>
+        </div>
+      </div>
+    </a>
+    <a href="/projects/riveria-garden-wawari" class="project-card reveal" data-area="Iskandar Puteri" data-region="iskandar-puteri" data-type="landed">
+      <div class="pc-media">
+        <img src="/img-r/photos/riveria-garden/terrace-exterior-720.webp" alt="Riveria Garden @ Wawari" loading="lazy" decoding="async">
         <span class="project-status">Now Selling</span>
-        <div class="project-body"><div class="project-name">CTC SkyOne</div><div class="project-price">Enquire for current pricing</div><div class="project-desc">Freehold serviced apartments about 300m from Bukit Chagar RTS.</div><span class="project-cta">View project</span></div>
-      </a>
-      <a href="/projects/skypark-kepler" class="project-card reveal" style="background-image:url('/img-r/photos/skypark-kepler/hero-720.webp')" data-area="JB Town"><span class="project-status">Now Selling</span><div class="project-body"><div class="project-name">Skypark Kepler @ Lido Waterfront</div><div class="project-price">RM 522k – RM 1.22M</div><div class="project-desc">Freehold Banyan Group branded seaview residences ~2 km from Bukit Chagar RTS. Compare Tower A (Partly) and Tower B (Fully Furnished + Smart Home System).</div><span class="project-cta">View project</span></div></a>
-      <a href="/projects/the-safira" class="project-card reveal" style="background-image:url('/img-r/photos/the-safira/infinity-pool-720.webp')" data-area="JB Town"><span class="project-status">Under Construction</span><div class="project-body"><div class="project-name">The Safira</div><div class="project-price">RM 897k – RM 4.78M</div><div class="project-desc">Freehold JB city serviced apartments next to Hospital Sultanah Aminah, 5 homes per floor, spacious 2-bed, 3-bed &amp; dual-key layouts.</div><span class="project-cta">View project</span></div></a>
-      <a href="/projects/country-garden-danga-bay" class="project-card reveal" style="background-image:url('/img-r/photos/country-garden-danga-bay/hero-720.webp')" data-area="JB Town"><span class="project-status">Ready to Move In</span><div class="project-body"><div class="project-name">Country Garden Danga Bay</div><div class="project-price">RM 630k – RM 1.15M</div><div class="project-desc">Completed freehold seaview condo in Danga Bay with 3-bed &amp; 3+1-bed layouts, limited 2-bed units, and Beletime Mall downstairs.</div><span class="project-cta">View project</span></div></a>
-      <a href="/projects/mbw-city" class="project-card reveal" style="background-image:url('/img-r/photos/mbw-city/hero-720.webp')" data-area="JB Town"><span class="project-status">Now Selling</span><div class="project-body"><div class="project-name">MBW City · Veranda Phase 2 &amp; Avenue</div><div class="project-price">Foreign buyers eligible · Enquire for units</div><div class="project-desc">Freehold JB Town serviced apartments by MB World Group. Compare Veranda Phase 2 and Avenue Residences side by side.</div><span class="project-cta">View project</span></div></a>
-      <a href="/projects/mbw-bay" class="project-card reveal" style="background-image:url('/img-r/photos/mbw-bay/hero-720.webp')" data-area="JB Town"><span class="project-status">Under Construction</span><div class="project-body"><div class="project-name">MBW Bay · Florian Residences Tower 1–3</div><div class="project-price">Enquire for current units &amp; prices</div><div class="project-desc">Freehold serviced apartments in Danga Bay. Explore the Tower 1–3 phase.</div><span class="project-cta">View project</span></div></a>
-      <a href="/projects/aethera-residences" class="project-card reveal" style="background-image:url('/img-r/photos/aethera-residences/aethera-jb-town-rts-location-720.webp')" data-area="JB Town">
+      </div>
+      <div class="project-body">
+        <div class="pc-eyebrow">Iskandar Puteri · Wawari</div>
+        <div class="project-name">Riveria Garden @ Wawari</div>
+        <div class="pc-chips"><span>Terrace · Cluster</span><span>Freehold</span></div>
+        <div class="pc-foot">
+          <div class="project-price">From <strong>RM 1M</strong></div>
+          <span class="project-cta">View <span aria-hidden="true">&rarr;</span></span>
+        </div>
+      </div>
+    </a>
+    <a href="/projects/sunway-sakura-residence" class="project-card reveal" data-area="Iskandar Puteri" data-region="iskandar-puteri" data-type="landed">
+      <div class="pc-media">
+        <img src="/img-r/photos/sunway-sakura/entrance-gate-720.webp" alt="Sunway Sakura Residence 2" loading="lazy" decoding="async">
         <span class="project-status">Now Selling</span>
-        <div class="project-body"><div class="project-name">Aethera Residences</div><div class="project-price">Enquire for latest units &amp; prices</div><div class="project-desc">Freehold serviced residences with an estimated 400m covered walk to Bukit Chagar RTS.</div><span class="project-cta">View project</span></div>
-      </a>
-      <a href="/projects/ascent-park" class="project-card reveal" data-area="Iskandar Puteri">
+      </div>
+      <div class="project-body">
+        <div class="pc-eyebrow">Iskandar Puteri · Sunway City</div>
+        <div class="project-name">Sunway Sakura Residence 2</div>
+        <div class="pc-chips"><span>Bungalow · Semi-D · Cluster</span><span>Freehold</span></div>
+        <div class="pc-foot">
+          <div class="project-price">From <strong>RM 2.5M</strong></div>
+          <span class="project-cta">View <span aria-hidden="true">&rarr;</span></span>
+        </div>
+      </div>
+    </a>
+    <a href="/projects/sanubari" class="project-card reveal" data-area="Other JB Areas" data-region="johor-bahru" data-type="landed">
+      <div class="pc-media">
+        <img src="/img-r/photos/sanubari/phase-4a-exterior-720.webp" alt="Sanubari @ Bandar Dato' Onn" loading="lazy" decoding="async">
         <span class="project-status">Now Selling</span>
-        <div class="project-body"><div class="project-name">Ascent Park</div><div class="project-price">25×60 from RM 1.155M · 25×70 from RM 1.353M</div><div class="project-desc">Two-storey, 25-foot-wide terrace homes in Bandar Wawari.</div><span class="project-cta">View project</span></div>
-      </a>
-      <a href="/projects/estuari-greens-parkhomes" class="project-card reveal" data-area="Iskandar Puteri">
+      </div>
+      <div class="project-body">
+        <div class="pc-eyebrow">Johor Bahru · Bandar Dato' Onn</div>
+        <div class="project-name">Sanubari @ Bandar Dato' Onn</div>
+        <div class="pc-chips"><span>Terrace</span><span>Freehold</span></div>
+        <div class="pc-foot">
+          <div class="project-price">From <strong>RM 1.073M</strong></div>
+          <span class="project-cta">View <span aria-hidden="true">&rarr;</span></span>
+        </div>
+      </div>
+    </a>
+    <a href="/projects/the-kews-kew-green" class="project-card reveal" data-area="Iskandar Puteri" data-region="iskandar-puteri" data-type="landed">
+      <div class="pc-media">
+        <img src="/img-r/photos/the-kews/kew-green-oak-720.webp" alt="The Kews · Kew Green" loading="lazy" decoding="async">
         <span class="project-status">Now Selling</span>
-        <div class="project-body"><div class="project-name">Estuari Greens &amp; ParkHomes 2</div><div class="project-price">Terrace from RM 1M · Semi-D from RM 1.9M</div><div class="project-desc">New freehold landed choices for buyers who already like Puteri Harbour.</div><span class="project-cta">View project</span></div>
-      </a>
-      <a href="/projects/sunway-sakura-residence" class="project-card reveal" style="background-image:url('/img-r/photos/sunway-sakura/entrance-gate-720.webp')" data-area="Iskandar Puteri">
+      </div>
+      <div class="project-body">
+        <div class="pc-eyebrow">Iskandar Puteri · Gelang Patah</div>
+        <div class="project-name">The Kews · Kew Green</div>
+        <div class="pc-chips"><span>Link · Cluster · Semi-D</span><span>Freehold</span></div>
+        <div class="pc-foot">
+          <div class="project-price">From <strong>RM 1.063M</strong></div>
+          <span class="project-cta">View <span aria-hidden="true">&rarr;</span></span>
+        </div>
+      </div>
+    </a>
+    <a href="/projects/the-kews-kew-woods" class="project-card reveal" data-area="Iskandar Puteri" data-region="iskandar-puteri" data-type="landed">
+      <div class="pc-media">
+        <img src="/img-r/photos/the-kews/kew-woods-banyan-720.webp" alt="The Kews · Kew Woods" loading="lazy" decoding="async">
         <span class="project-status">Now Selling</span>
-        <div class="project-body"><div class="project-name">Sunway Sakura Residence 2</div><div class="project-price">Cluster from RM2.5M · Bungalow from RM3.1M</div><div class="project-desc">61 Japanese-inspired bungalow, semi-D and cluster homes in Sunway City Iskandar Puteri.</div><span class="project-cta">View project</span></div>
-      </a>
-      <a href="/projects/the-kews-kew-green" class="project-card reveal" style="background-image:url('/img-r/photos/the-kews/kew-green-oak-720.webp')" data-area="Iskandar Puteri">
+      </div>
+      <div class="project-body">
+        <div class="pc-eyebrow">Iskandar Puteri · Gelang Patah</div>
+        <div class="project-name">The Kews · Kew Woods</div>
+        <div class="pc-chips"><span>Terrace · Cluster · Link Bungalow</span><span>Freehold</span></div>
+        <div class="pc-foot">
+          <div class="project-price">From <strong>RM 1.222M</strong></div>
+          <span class="project-cta">View <span aria-hidden="true">&rarr;</span></span>
+        </div>
+      </div>
+    </a>
+    <a href="/projects/estuari-greens-parkhomes" class="project-card reveal" data-area="Iskandar Puteri" data-region="iskandar-puteri" data-type="landed">
+      <div class="pc-media">
+        <img src="/img-r/photos/estuari/estuari-greens-semid-720.webp" alt="Estuari Greens & ParkHomes 2" loading="lazy" decoding="async">
         <span class="project-status">Now Selling</span>
-        <div class="project-body"><div class="project-name">The Kews · Kew Green</div><div class="project-price">From RM1,063,000</div><div class="project-desc">Freehold link, cluster and semi-D homes at Gelang Patah, near the Second Link.</div><span class="project-cta">View project</span></div>
-      </a>
-      <a href="/projects/the-kews-kew-woods" class="project-card reveal" style="background-image:url('/img-r/photos/the-kews/kew-woods-banyan-720.webp')" data-area="Iskandar Puteri">
+      </div>
+      <div class="project-body">
+        <div class="pc-eyebrow">Iskandar Puteri · Puteri Harbour</div>
+        <div class="project-name">Estuari Greens & ParkHomes 2</div>
+        <div class="pc-chips"><span>Terrace · Semi-D</span><span>Freehold</span></div>
+        <div class="pc-foot">
+          <div class="project-price">From <strong>RM 1M</strong></div>
+          <span class="project-cta">View <span aria-hidden="true">&rarr;</span></span>
+        </div>
+      </div>
+    </a>
+    <a href="/projects/forest-city-golf-villa" class="project-card reveal" data-area="Forest City" data-region="iskandar-puteri" data-type="landed">
+      <div class="pc-media">
+        <img src="/img-r/photos/forest-city/forest-city-site-2-720.webp" alt="Forest City Golf Villa" loading="lazy" decoding="async">
         <span class="project-status">Now Selling</span>
-        <div class="project-body"><div class="project-name">The Kews · Kew Woods</div><div class="project-price">From RM1,222,000</div><div class="project-desc">Freehold terrace, cluster and link-bungalow homes at Gelang Patah, near the Second Link.</div><span class="project-cta">View project</span></div>
-      </a>
-      <a href="/projects/riveria-garden-wawari" class="project-card reveal" data-area="Iskandar Puteri">
+      </div>
+      <div class="project-body">
+        <div class="pc-eyebrow">Iskandar Puteri · Forest City</div>
+        <div class="project-name">Forest City Golf Villa</div>
+        <div class="pc-chips"><span>Golf Villa</span><span>Freehold</span></div>
+        <div class="pc-foot">
+          <div class="project-price">From <strong>RM 1.5M</strong></div>
+          <span class="project-cta">View <span aria-hidden="true">&rarr;</span></span>
+        </div>
+      </div>
+    </a>
+    <a href="/projects/forest-city-high-rise" class="project-card reveal" data-area="Forest City" data-region="iskandar-puteri" data-type="condo">
+      <div class="pc-media">
+        <img src="/img-r/fc-pool-720.webp" alt="Forest City High-Rise" loading="lazy" decoding="async">
         <span class="project-status">Now Selling</span>
-        <div class="project-body"><div class="project-name">Riveria Garden @ Wawari</div><div class="project-price">From RM 900K</div><div class="project-desc">Freehold riverside landed township near EduCity and the Second Link corridor.</div><span class="project-cta">View project</span></div>
-      </a>
-      <a href="/projects/bodaiju-residences" class="project-card reveal" data-area="Iskandar Puteri">
+      </div>
+      <div class="project-body">
+        <div class="pc-eyebrow">Iskandar Puteri · Forest City</div>
+        <div class="project-name">Forest City High-Rise</div>
+        <div class="pc-chips"><span>Apartment</span><span>Freehold</span></div>
+        <div class="pc-foot">
+          <div class="project-price">From <strong>RM 577K</strong></div>
+          <span class="project-cta">View <span aria-hidden="true">&rarr;</span></span>
+        </div>
+      </div>
+    </a>
+    <a href="/projects/ctc-skyone" class="project-card reveal" data-area="JB Town" data-region="johor-bahru" data-type="condo">
+      <div class="pc-media">
+        <img src="/img-r/photos/ctc-skyone/ctc-skyone-hero-720.webp" alt="CTC SkyOne" loading="lazy" decoding="async">
         <span class="project-status">Now Selling</span>
-        <div class="project-body"><div class="project-name">Bodaiju Residences</div><div class="project-price">RM 299K – RM 659K</div><div class="project-desc">Japanese-developed Medini residences with several practical unit configurations.</div><span class="project-cta">View project</span></div>
-      </a>
-      <a href="/projects/rf-princess-cove" class="project-card reveal" data-area="JB Town">
+      </div>
+      <div class="project-body">
+        <div class="pc-eyebrow">Johor Bahru · Bukit Chagar</div>
+        <div class="project-name">CTC SkyOne</div>
+        <div class="pc-chips"><span>Serviced Apartment</span><span>Freehold</span></div>
+        <div class="pc-foot">
+          <div class="project-price"><strong>Price on request</strong></div>
+          <span class="project-cta">View <span aria-hidden="true">&rarr;</span></span>
+        </div>
+      </div>
+    </a>
+    <a href="/projects/rf-princess-cove" class="project-card reveal" data-area="JB Town" data-region="johor-bahru" data-type="condo">
+      <div class="pc-media">
+        <img src="/img-r/photos/jb-town/jb-rnf-night-720.webp" alt="R&F Princess Cove – Phase 3" loading="lazy" decoding="async">
         <span class="project-status">Now Selling</span>
-        <div class="project-body"><div class="project-name">R&amp;F Princess Cove – Phase 3</div><div class="project-price">Enquire for pricing</div><div class="project-desc">Freehold high-rise close to JB CIQ, R&amp;F Mall and the RTS corridor.</div><span class="project-cta">View project</span></div>
-      </a>
-      <a href="/projects/summer-suites" class="project-card reveal" data-area="JB Town">
+      </div>
+      <div class="project-body">
+        <div class="pc-eyebrow">Johor Bahru · Tanjung Puteri</div>
+        <div class="project-name">R&F Princess Cove – Phase 3</div>
+        <div class="pc-chips"><span>Serviced Apartment</span><span>Freehold</span></div>
+        <div class="pc-foot">
+          <div class="project-price"><strong>Price on request</strong></div>
+          <span class="project-cta">View <span aria-hidden="true">&rarr;</span></span>
+        </div>
+      </div>
+    </a>
+    <a href="/projects/summer-suites" class="project-card reveal" data-area="JB Town" data-region="johor-bahru" data-type="condo">
+      <div class="pc-media">
+        <img src="photos/jb-town/summersuites.jpg" alt="Summer Suites" loading="lazy" decoding="async">
         <span class="project-status">Now Selling</span>
-        <div class="project-body"><div class="project-name">Summer Suites</div><div class="project-price">RM 620K–RM 1.068M</div><div class="project-desc">Freehold serviced apartments with three layout strategies near the JB CIQ and RTS corridor.</div><span class="project-cta">View project</span></div>
-      </a>
-      <a href="/projects/forest-city-golf-villa" class="project-card reveal" data-area="Forest City">
+      </div>
+      <div class="project-body">
+        <div class="pc-eyebrow">Johor Bahru · Bukit Meldrum</div>
+        <div class="project-name">Summer Suites</div>
+        <div class="pc-chips"><span>Serviced Apartment</span><span>Freehold</span></div>
+        <div class="pc-foot">
+          <div class="project-price">From <strong>RM 620K</strong></div>
+          <span class="project-cta">View <span aria-hidden="true">&rarr;</span></span>
+        </div>
+      </div>
+    </a>
+    <a href="/projects/bodaiju-residences" class="project-card reveal" data-area="Iskandar Puteri" data-region="iskandar-puteri" data-type="condo">
+      <div class="pc-media">
+        <img src="/img-r/photos/bodaiju/Aerial view 1-720.webp" alt="Bodaiju Residences" loading="lazy" decoding="async">
         <span class="project-status">Now Selling</span>
-        <div class="project-body"><div class="project-name">Forest City Golf Villa</div><div class="project-price">V120 RM 1.5M · V160 RM 1.8M</div><div class="project-desc">Completed freehold strata homes with private gardens and open terraces inside Forest City Golf Resort.</div><span class="project-cta">View project</span></div>
-      </a>
-      <a href="/projects/forest-city-high-rise" class="project-card reveal" data-area="Forest City">
+      </div>
+      <div class="project-body">
+        <div class="pc-eyebrow">Iskandar Puteri · Medini</div>
+        <div class="project-name">Bodaiju Residences</div>
+        <div class="pc-chips"><span>Serviced Apartment</span><span>Leasehold</span></div>
+        <div class="pc-foot">
+          <div class="project-price">From <strong>RM 299K</strong></div>
+          <span class="project-cta">View <span aria-hidden="true">&rarr;</span></span>
+        </div>
+      </div>
+    </a>
+    <a href="/projects/skypark-kepler" class="project-card reveal" data-area="JB Town" data-region="johor-bahru" data-type="condo">
+      <div class="pc-media">
+        <img src="/img-r/photos/skypark-kepler/hero-720.webp" alt="Skypark Kepler @ Lido Waterfront" loading="lazy" decoding="async">
         <span class="project-status">Now Selling</span>
-        <div class="project-body"><div class="project-name">Forest City High-Rise</div><div class="project-price">RM577,252 – RM2,697,700</div><div class="project-desc">Completed freehold apartments from 517 to 1,841 sq ft in a waterfront resort environment.</div><span class="project-cta">View project</span></div>
-      </a>
+      </div>
+      <div class="project-body">
+        <div class="pc-eyebrow">Johor Bahru · Lido Waterfront</div>
+        <div class="project-name">Skypark Kepler @ Lido Waterfront</div>
+        <div class="pc-chips"><span>Serviced Residence</span><span>Freehold</span></div>
+        <div class="pc-foot">
+          <div class="project-price">From <strong>RM 522K</strong></div>
+          <span class="project-cta">View <span aria-hidden="true">&rarr;</span></span>
+        </div>
+      </div>
+    </a>
+    <a href="/projects/the-safira" class="project-card reveal" data-area="JB Town" data-region="johor-bahru" data-type="condo">
+      <div class="pc-media">
+        <img src="/img-r/photos/the-safira/infinity-pool-720.webp" alt="The Safira" loading="lazy" decoding="async">
+        <span class="project-status">Under Construction</span>
+      </div>
+      <div class="project-body">
+        <div class="pc-eyebrow">Johor Bahru · JB City</div>
+        <div class="project-name">The Safira</div>
+        <div class="pc-chips"><span>Serviced Apartment</span><span>Freehold</span></div>
+        <div class="pc-foot">
+          <div class="project-price">From <strong>RM 897K</strong></div>
+          <span class="project-cta">View <span aria-hidden="true">&rarr;</span></span>
+        </div>
+      </div>
+    </a>
+    <a href="/projects/country-garden-danga-bay" class="project-card reveal" data-area="JB Town" data-region="johor-bahru" data-type="condo">
+      <div class="pc-media">
+        <img src="/img-r/photos/country-garden-danga-bay/hero-720.webp" alt="Country Garden Danga Bay" loading="lazy" decoding="async">
+        <span class="project-status">Ready to Move In</span>
+      </div>
+      <div class="project-body">
+        <div class="pc-eyebrow">Johor Bahru · Danga Bay</div>
+        <div class="project-name">Country Garden Danga Bay</div>
+        <div class="pc-chips"><span>Condominium</span><span>Freehold</span></div>
+        <div class="pc-foot">
+          <div class="project-price">From <strong>RM 630K</strong></div>
+          <span class="project-cta">View <span aria-hidden="true">&rarr;</span></span>
+        </div>
+      </div>
+    </a>
+    <a href="/projects/mbw-city" class="project-card reveal" data-area="JB Town" data-region="johor-bahru" data-type="condo">
+      <div class="pc-media">
+        <img src="/img-r/photos/mbw-city/hero-720.webp" alt="MBW City · Veranda Phase 2 & Avenue" loading="lazy" decoding="async">
+        <span class="project-status">Now Selling</span>
+      </div>
+      <div class="project-body">
+        <div class="pc-eyebrow">Johor Bahru · JB City</div>
+        <div class="project-name">MBW City · Veranda Phase 2 & Avenue</div>
+        <div class="pc-chips"><span>Serviced Apartment</span><span>Freehold</span></div>
+        <div class="pc-foot">
+          <div class="project-price"><strong>Price on request</strong></div>
+          <span class="project-cta">View <span aria-hidden="true">&rarr;</span></span>
+        </div>
+      </div>
+    </a>
+    <a href="/projects/mbw-bay" class="project-card reveal" data-area="JB Town" data-region="johor-bahru" data-type="condo">
+      <div class="pc-media">
+        <img src="/img-r/photos/mbw-bay/hero-720.webp" alt="MBW Bay · Florian Residences Tower 1–3" loading="lazy" decoding="async">
+        <span class="project-status">Under Construction</span>
+      </div>
+      <div class="project-body">
+        <div class="pc-eyebrow">Johor Bahru · Danga Bay</div>
+        <div class="project-name">MBW Bay · Florian Residences Tower 1–3</div>
+        <div class="pc-chips"><span>Serviced Apartment</span><span>Freehold</span></div>
+        <div class="pc-foot">
+          <div class="project-price"><strong>Price on request</strong></div>
+          <span class="project-cta">View <span aria-hidden="true">&rarr;</span></span>
+        </div>
+      </div>
+    </a>
+    <a href="/projects/aethera-residences" class="project-card reveal" data-area="JB Town" data-region="johor-bahru" data-type="condo">
+      <div class="pc-media">
+        <img src="/img-r/photos/aethera-residences/aethera-jb-town-rts-location-720.webp" alt="Aethera Residences" loading="lazy" decoding="async">
+        <span class="project-status">Now Selling</span>
+      </div>
+      <div class="project-body">
+        <div class="pc-eyebrow">Johor Bahru · JB City</div>
+        <div class="project-name">Aethera Residences</div>
+        <div class="pc-chips"><span>Serviced Residence</span><span>Freehold</span></div>
+        <div class="pc-foot">
+          <div class="project-price"><strong>Price on request</strong></div>
+          <span class="project-cta">View <span aria-hidden="true">&rarr;</span></span>
+        </div>
+      </div>
+    </a>
+<!--/STATIC-CARDS-->
     </div>
+    <p class="pf-empty" id="pf-empty" hidden><a href="https://wa.me/601156348518?text=Hi%20Sam%2C%20I%27m%20looking%20for%20a%20project%20in%20Johor." target="_blank" rel="noopener" data-i18n="pf-empty">No projects match this filter yet. Tell me what you are looking for on WhatsApp.</a></p>
   </div>
 </section>
 
 <section class="on-navy" style="padding: 64px 0;">
   <div class="wrap" style="text-align:center;">
-    <div class="eyebrow" style="justify-content:center; display:flex;">Can't find what you're looking for?</div>
-    <h2 class="section-title on-dark reveal" style="margin-top:8px;">Tell Sam your brief.</h2>
-    <p class="section-sub on-dark reveal" style="margin: 14px auto 28px; text-align:center;">Not every good project is listed here. Tell me your budget, purpose, and area &mdash; I'll surface options that actually fit.</p>
-    <a class="btn btn-gold reveal" href="https://wa.me/601156348518?text=Hi%20Sam%2C%20I%27m%20looking%20for%20a%20project%20in%20Johor." target="_blank" rel="noopener">Chat with Sam on WhatsApp</a>
+    <div class="eyebrow" style="justify-content:center; display:flex;" data-i18n="pc-cta-eyebrow">Not sure which one fits?</div>
+    <h2 class="section-title on-dark reveal" style="margin-top:8px;" data-i18n="pc-cta-title">Tell me your budget, I will shortlist for you.</h2>
+    <p class="section-sub on-dark reveal" style="margin: 14px auto 28px; text-align:center;" data-i18n="pc-cta-sub">Share your budget, own-stay or investment, and preferred area. I will reply with up to 3 projects that fit, and what to watch out for.</p>
+    <a class="btn btn-gold reveal" href="https://wa.me/601156348518?text=Hi%20Sam%2C%20I%27d%20like%20a%20project%20shortlist.%0ABudget%3A%20RM___%0APurpose%3A%20Own%20stay%20%2F%20Investment%0APreferred%20area%3A%20Johor%20Bahru%20%2F%20Iskandar%20Puteri%20%2F%20Not%20sure" target="_blank" rel="noopener" data-i18n="pc-cta-btn">Get my shortlist on WhatsApp</a>
   </div>
 </section>
 
@@ -174,7 +420,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </div>
     <div class="footer-bottom">
-      <span>&copy; The JB Residence. Sam Tee, Property Advisor. &middot; v2.5</span>
+      <span>&copy; The JB Residence. Sam Tee, Property Advisor. &middot; v4.35</span>
       <span>Johor Bahru, Malaysia</span>
     </div>
   </div>
@@ -184,20 +430,56 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <svg viewBox="0 0 32 32" fill="white"><path d="M16.001 3C9.108 3 3.5 8.609 3.5 15.502c0 2.61.788 5.038 2.131 7.066L4 29l6.61-1.598a12.39 12.39 0 0 0 5.39 1.245h.001c6.892 0 12.499-5.609 12.499-12.502C28.5 9.252 22.892 3 16.001 3zm0 22.7h-.001a10.18 10.18 0 0 1-5.196-1.43l-.373-.222-3.892.942.97-3.83-.243-.394a10.16 10.16 0 0 1-1.567-5.464c0-5.628 4.587-10.205 10.305-10.205 2.752 0 5.34 1.073 7.286 3.021a10.235 10.235 0 0 1 3.014 7.287c0 5.627-4.692 10.295-10.303 10.295zm5.633-7.713c-.309-.155-1.827-.901-2.11-1.005-.282-.103-.488-.155-.694.155-.205.31-.797 1.005-.977 1.211-.18.206-.36.232-.668.078-.309-.155-1.302-.48-2.481-1.532-.917-.817-1.536-1.826-1.716-2.134-.18-.31-.02-.477.16-.633.155-.155.36-.41.539-.617.18-.206.232-.36.36-.6.13-.232.065-.438-.04-.617-.103-.18-.694-1.677-.952-2.296-.258-.617-.523-.51-.719-.52-.18-.012-.388-.012-.594-.012-.205 0-.539.077-.822.387-.283.31-1.077 1.057-1.077 2.58s1.103 2.992 1.257 3.198c.155.206 2.146 3.278 5.2 4.466 3.054 1.188 3.054.793 3.606.742.553-.052 1.827-.747 2.084-1.468.257-.72.257-1.338.18-1.468-.077-.13-.283-.206-.591-.36z"/></svg>
 </a>
 
-<script src="js/main.js?v=4.34"></script>
+<script src="js/main.js?v=4.35"></script>
 <script>
-  renderProjects(null, '#all-projects');
+(function () {
+  var grid = document.getElementById('all-projects');
+  var countEl = document.getElementById('pf-count');
+  var emptyEl = document.getElementById('pf-empty');
+  var params = new URLSearchParams(location.search);
+  var state = {
+    area: ['johor-bahru', 'iskandar-puteri'].indexOf(params.get('area')) > -1 ? params.get('area') : 'all',
+    type: ['landed', 'condo'].indexOf(params.get('type')) > -1 ? params.get('type') : 'all'
+  };
 
-  document.querySelectorAll('.topic-filter-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.topic-filter-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      const filter = btn.dataset.filter;
-      document.querySelectorAll('#all-projects .project-card').forEach(card => {
-        card.style.display = (filter === 'all' || card.dataset.area === filter) ? '' : 'none';
-      });
+  function t(key) {
+    var lang = (typeof _currentLang !== 'undefined' && TRANSLATIONS[_currentLang]) ? _currentLang : 'en';
+    return TRANSLATIONS[lang][key] || TRANSLATIONS.en[key] || '';
+  }
+
+  function apply() {
+    var shown = 0;
+    grid.querySelectorAll('.project-card').forEach(function (card) {
+      var ok = (state.area === 'all' || card.dataset.region === state.area) &&
+               (state.type === 'all' || card.dataset.type === state.type);
+      card.hidden = !ok;
+      if (ok) shown++;
+    });
+    document.querySelectorAll('.pf-btn').forEach(function (b) {
+      var on = state[b.dataset.group] === b.dataset.value;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    countEl.textContent = shown === 1 ? t('pf-count-1') : t('pf-count').replace('{n}', shown);
+    emptyEl.hidden = shown > 0;
+  }
+
+  document.querySelectorAll('.pf-btn').forEach(function (b) {
+    b.addEventListener('click', function () {
+      state[b.dataset.group] = b.dataset.value;
+      var q = new URLSearchParams();
+      if (state.area !== 'all') q.set('area', state.area);
+      if (state.type !== 'all') q.set('type', state.type);
+      history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : ''));
+      apply();
     });
   });
+
+  grid.addEventListener('projects:rendered', apply);
+  document.querySelector('.lang-toggle') && document.querySelector('.lang-toggle').addEventListener('click', function () { setTimeout(apply, 0); });
+  apply();
+  renderProjects(null, '#all-projects');
+})();
 </script>
 </body>
 </html>

@@ -855,7 +855,38 @@ function applyLanguage(lang) {
     { sel: '#home-articles', fn: () => renderAllArticles('#home-articles', 3) },
   ];
   articleGrids.forEach(({ sel, fn }) => { if (document.querySelector(sel)) fn(); });
+
+  // Re-render project cards in the new language
+  document.querySelectorAll('.project-grid').forEach(g => { if (g._rerender) g._rerender(); });
 }
+
+// Projects hub filter labels
+Object.assign(TRANSLATIONS.en, {
+  'ph-title': 'Property Projects',
+  'ph-sub': 'Selected new launches and completed homes in Johor Bahru and Iskandar Puteri. Filter by area and property type.',
+  'pf-area': 'Area', 'pf-type': 'Property type',
+  'pf-all': 'All', 'pf-jb': 'Johor Bahru', 'pf-ip': 'Iskandar Puteri',
+  'pf-landed': 'Landed', 'pf-condo': 'Condo',
+  'pf-count': '{n} projects', 'pf-count-1': '1 project',
+  'pf-empty': 'No projects match this filter yet. Tell me what you are looking for on WhatsApp.',
+  'pc-cta-eyebrow': 'Not sure which one fits?',
+  'pc-cta-title': 'Tell me your budget, I will shortlist for you.',
+  'pc-cta-sub': 'Share your budget, own-stay or investment, and preferred area. I will reply with up to 3 projects that fit, and what to watch out for.',
+  'pc-cta-btn': 'Get my shortlist on WhatsApp',
+});
+Object.assign(TRANSLATIONS.zh, {
+  'ph-title': '房产项目',
+  'ph-sub': '新山与依斯干达公主城的精选新盘和现房。可按地区和房型筛选。',
+  'pf-area': '地区', 'pf-type': '房型',
+  'pf-all': '全部', 'pf-jb': '新山', 'pf-ip': '依斯干达公主城',
+  'pf-landed': '有地', 'pf-condo': '公寓',
+  'pf-count': '共 {n} 个项目', 'pf-count-1': '共 1 个项目',
+  'pf-empty': '暂时没有符合的项目。WhatsApp 告诉我你想找什么。',
+  'pc-cta-eyebrow': '不知道哪个适合你？',
+  'pc-cta-title': '告诉我预算，我帮你挑。',
+  'pc-cta-sub': '告诉我你的预算、自住还是投资、想要的地区。我会回你最多 3 个适合的项目，以及要注意的地方。',
+  'pc-cta-btn': 'WhatsApp 拿我的推荐清单',
+});
 
 function initLangToggle() {
   const btn = document.querySelector('.lang-toggle');
@@ -1410,7 +1441,9 @@ async function renderProjects(area, targetSelector, limit) {
     return;
   }
   target.innerHTML = list.map(p => projectCardHtmlExtended(p)).join('');
+  target._rerender = () => renderProjects(area, targetSelector, limit);
   initReveal();
+  target.dispatchEvent(new CustomEvent('projects:rendered'));
 }
 
 // Render specific projects by slug array (for homepage featured section)
@@ -1421,21 +1454,69 @@ async function renderFeaturedProjects(slugs, targetSelector) {
   const list = slugs.map(s => all.find(p => p.slug === s)).filter(Boolean);
   if (!list.length) return;
   target.innerHTML = list.map(p => projectCardHtmlExtended(p)).join('');
+  target._rerender = () => renderFeaturedProjects(slugs, targetSelector);
   initReveal();
 }
 
+// ---- Standard project card facts (one line each, edit here) ----
+// region: 'johor-bahru' | 'iskandar-puteri' (Forest City counts as Iskandar Puteri)
+// type:   'landed' | 'condo'
+// from:   short starting price shown on the card; null = price on request
+const CARD_META = {
+  'verte-medini':             { region: 'iskandar-puteri', type: 'condo',  loc: 'Medini',             kind: ['Apartment', '公寓'],                       tenure: ['Medini Lease', 'Medini 租赁地契'], from: 'RM 379K' },
+  'ascent-park':              { region: 'iskandar-puteri', type: 'landed', loc: 'Bandar Wawari',      kind: ['Terrace', '排屋'],                         tenure: ['Freehold', '永久地契'], from: 'RM 1.155M' },
+  'riveria-garden-wawari':    { region: 'iskandar-puteri', type: 'landed', loc: 'Wawari',             kind: ['Terrace · Cluster', '排屋 · 集群式'],       tenure: ['Freehold', '永久地契'], from: 'RM 1M' },
+  'sunway-sakura-residence':  { region: 'iskandar-puteri', type: 'landed', loc: 'Sunway City',        kind: ['Bungalow · Semi-D · Cluster', '独立式 · 半独立式 · 集群式'], tenure: ['Freehold', '永久地契'], from: 'RM 2.5M' },
+  'sanubari':                 { region: 'johor-bahru',     type: 'landed', loc: "Bandar Dato' Onn",   kind: ['Terrace', '排屋'],                         tenure: ['Freehold', '永久地契'], from: 'RM 1.073M' },
+  'the-kews-kew-green':       { region: 'iskandar-puteri', type: 'landed', loc: 'Gelang Patah',       kind: ['Link · Cluster · Semi-D', '排屋 · 集群式 · 半独立式'], tenure: ['Freehold', '永久地契'], from: 'RM 1.063M' },
+  'the-kews-kew-woods':       { region: 'iskandar-puteri', type: 'landed', loc: 'Gelang Patah',       kind: ['Terrace · Cluster · Link Bungalow', '排屋 · 集群式 · 联排别墅'], tenure: ['Freehold', '永久地契'], from: 'RM 1.222M' },
+  'estuari-greens-parkhomes': { region: 'iskandar-puteri', type: 'landed', loc: 'Puteri Harbour',     kind: ['Terrace · Semi-D', '排屋 · 半独立式'],       tenure: ['Freehold', '永久地契'], from: 'RM 1M' },
+  'forest-city-golf-villa':   { region: 'iskandar-puteri', type: 'landed', loc: 'Forest City',        kind: ['Golf Villa', '高尔夫别墅'],                 tenure: ['Freehold', '永久地契'], from: 'RM 1.5M' },
+  'forest-city-high-rise':    { region: 'iskandar-puteri', type: 'condo',  loc: 'Forest City',        kind: ['Apartment', '公寓'],                       tenure: ['Freehold', '永久地契'], from: 'RM 577K' },
+  'ctc-skyone':               { region: 'johor-bahru',     type: 'condo',  loc: 'Bukit Chagar',       kind: ['Serviced Apartment', '服务式公寓'],         tenure: ['Freehold', '永久地契'], from: null },
+  'rf-princess-cove':         { region: 'johor-bahru',     type: 'condo',  loc: 'Tanjung Puteri',     kind: ['Serviced Apartment', '服务式公寓'],         tenure: ['Freehold', '永久地契'], from: null },
+  'summer-suites':            { region: 'johor-bahru',     type: 'condo',  loc: 'Bukit Meldrum',      kind: ['Serviced Apartment', '服务式公寓'],         tenure: ['Freehold', '永久地契'], from: 'RM 620K' },
+  'bodaiju-residences':       { region: 'iskandar-puteri', type: 'condo',  loc: 'Medini',             kind: ['Serviced Apartment', '服务式公寓'],         tenure: ['Leasehold', '租赁地契'], from: 'RM 299K' },
+  'skypark-kepler':           { region: 'johor-bahru',     type: 'condo',  loc: 'Lido Waterfront',    kind: ['Serviced Residence', '服务式公寓'],         tenure: ['Freehold', '永久地契'], from: 'RM 522K' },
+  'the-safira':               { region: 'johor-bahru',     type: 'condo',  loc: 'JB City',            kind: ['Serviced Apartment', '服务式公寓'],         tenure: ['Freehold', '永久地契'], from: 'RM 897K' },
+  'country-garden-danga-bay': { region: 'johor-bahru',     type: 'condo',  loc: 'Danga Bay',          kind: ['Condominium', '公寓'],                     tenure: ['Freehold', '永久地契'], from: 'RM 630K' },
+  'mbw-city':                 { region: 'johor-bahru',     type: 'condo',  loc: 'JB City',            kind: ['Serviced Apartment', '服务式公寓'],         tenure: ['Freehold', '永久地契'], from: null },
+  'mbw-bay':                  { region: 'johor-bahru',     type: 'condo',  loc: 'Danga Bay',          kind: ['Serviced Apartment', '服务式公寓'],         tenure: ['Freehold', '永久地契'], from: null },
+  'aethera-residences':       { region: 'johor-bahru',     type: 'condo',  loc: 'JB City',            kind: ['Serviced Residence', '服务式公寓'],         tenure: ['Freehold', '永久地契'], from: null },
+};
+const REGION_LABEL = { 'johor-bahru': ['Johor Bahru', '新山'], 'iskandar-puteri': ['Iskandar Puteri', '依斯干达公主城'] };
+const STATUS_ZH = { 'Now Selling': '正在出售', 'Under Construction': '建造中', 'Ready to Move In': '现房' };
+
 function projectCardHtmlExtended(p) {
-  const bg = p.image_url ? `background-image:url('${imgVariant(p.image_url, 720)}')` : '';
+  const zh = _currentLang === 'zh';
+  const L = pair => (pair ? pair[zh ? 1 : 0] : '');
   const slug = p.slug || slugify(p.project_name);
   const href = p.project_url ? p.project_url : (slug ? `/projects/${encodeURIComponent(slug)}` : '#');
+  const m = CARD_META[slug] || {};
+  const region = m.region || (p.area === 'Iskandar Puteri' || p.area === 'Forest City' ? 'iskandar-puteri' : 'johor-bahru');
+  const type = m.type || '';
+  const status = p.status || 'Enquire';
+  const statusText = zh ? (STATUS_ZH[status] || status) : status;
+  const img = p.image_url ? imgVariant(p.image_url, 720) : '';
+  const eyebrow = [L(REGION_LABEL[region]), m.loc].filter(Boolean).join(' · ');
+  const chips = [L(m.kind), L(m.tenure)].filter(Boolean).map(c => `<span>${c}</span>`).join('');
+  const price = m.from
+    ? (zh ? `<strong>${m.from}</strong> 起` : `From <strong>${m.from}</strong>`)
+    : (zh ? '<strong>价格请询问</strong>' : '<strong>Price on request</strong>');
   return `
-    <a href="${href}" class="project-card reveal" style="${bg}" data-area="${p.area || ''}">
-      <span class="project-status">${p.status || 'Enquire'}</span>
+    <a href="${href}" class="project-card reveal" data-area="${p.area || ''}" data-region="${region}" data-type="${type}">
+      <div class="pc-media">
+        ${img ? `<img src="${img}" alt="${p.project_name}" loading="lazy" decoding="async">` : ''}
+        <span class="project-status">${statusText}</span>
+      </div>
       <div class="project-body">
+        <div class="pc-eyebrow">${eyebrow}</div>
         <div class="project-name">${p.project_name}</div>
-        <div class="project-price">${p.price_range || ''}</div>
-        <div class="project-desc">${p.tagline || ''}</div>
-        <span class="project-cta">View project</span>
+        <div class="pc-chips">${chips}</div>
+        <div class="pc-foot">
+          <div class="project-price">${price}</div>
+          <span class="project-cta">${zh ? '查看' : 'View'} <span aria-hidden="true">&rarr;</span></span>
+        </div>
       </div>
     </a>`;
 }
