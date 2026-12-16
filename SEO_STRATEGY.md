@@ -1,6 +1,6 @@
 # SEO Strategy — The JB Residence
 
-Last updated: 2026-12-15
+Last updated: 2026-12-16
 
 ## Business Goal
 The website exists to generate qualified property enquiries.
@@ -30,7 +30,11 @@ SEO/GEO Article -> Organic/AI traffic -> CTA -> Project Page -> WhatsApp -> Enqu
 - **Comparison articles** are the main traffic engine (local agents rarely publish them). New comparisons should feature at least one area or project Sam can actually sell, and be validated with Search Console data first.
 - **International schools article:** trust content. It attracts school-information seekers, not housing enquiries; keep it accurate but do not prioritise it for conversion.
 - **Trust:** Sam is under one year in property. Do not state or imply years of experience. Build trust through REN 80322, own research, honest "who it suits" guidance, and real (anonymised) client cases supplied by Sam only. Sam prefers not to name the agency on the site.
-- **"Fit, not cons" (Sam, 2026-12-15):** every project has its strengths, and one family's downside can be another family's plus. Write comparisons as "suits you if / look at the others if", not "pros and cons". Keep the facts honest (trade-offs stay in the text), but frame them as fit. The author box is headed "Sam Tee" with the intro: "Buying a home is one of life's big decisions. No project will score 100% on everything, but there is always one that fits you better than the rest. I'm here to help you find it. Understand First. Property Later." Do not claim Sam personally visited or researched every project.
+- **First-person voice, no "Sam's View", and never discourage buyers (Sam, 2026-12-16; supersedes 2026-12-15 trade-off wording):**
+  - Everything written on the site is already Sam's own view in natural first person (`I / me / my`), attributed simply as **Sam Tee**. Do **not** add separate "Sam's View" or "Sam's Take" headings/boxes, and do not write about Sam in the third person in body copy.
+  - **Never discourage or talk buyers out of a project (不要劝退).** Do **not** use "trade-off", "cons", downside callouts, or wording that pushes buyers away from a project. Keep facts accurate (still no invented claims), and focus positively on the project's real strengths and who it suits.
+  - **Project page template:** Follow **The Kews** project-page layout (`/projects/the-kews-kew-green`: hero, stats bar, brochure-style project intro with facts box and 6 selling points, interactive site plan + single-window floor-plan modal, photo spreads, location/distances, FAQ with JSON-LD, WhatsApp CTA) — without any "Sam's take" or "trade-off" block.
+  - The author box stays headed "Sam Tee" with the intro: "Buying a home is one of life's big decisions. No project will score 100% on everything, but there is always one that fits you better than the rest. I'm here to help you find it. Understand First. Property Later." Do not claim Sam personally visited or researched every project.
 
 ## Primary Commercial Audience
 Singapore-based and Singapore-linked buyers are a primary commercial audience. When it matches the reader's real question, cover cross-border travel, family relocation, international schools, Second Link, CIQ, RTS, landed versus condo living, foreign-buyer eligibility, budget and ownership horizon. Do not force Singapore or transport terms into unrelated content.
