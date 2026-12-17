@@ -635,11 +635,11 @@
             <div class="mc-buyer-toggle" role="group" aria-label="Select buyer profile">
               <button type="button" class="mc-buyer-btn active" id="btn-local" data-buyer="local" aria-pressed="true">
                 <strong>Malaysian Buyer</strong>
-                <span>Default 90% loan margin</span>
+                <span>Default 90% loan &middot; 30 yrs</span>
               </button>
               <button type="button" class="mc-buyer-btn" id="btn-foreign" data-buyer="foreign" aria-pressed="false">
                 <strong>Foreign / Singaporean</strong>
-                <span>Default 75% loan &middot; RM 1M+</span>
+                <span>Default 75% loan &middot; 20 yrs &middot; RM 1M+</span>
               </button>
             </div>
             <p class="mc-buyer-hint" id="mc-buyer-hint">Malaysian buyers typically apply for up to 90% loan margin on their 1st or 2nd residential property (usually capped at 70% for a 3rd residential loan). Adjust the slider below to match your profile.</p>
@@ -916,6 +916,7 @@
           defaultMargin: 90,
           maxMargin: 90,
           defaultRate: 4.00,
+          defaultTenure: 30,
           chips: [70, 80, 85, 90],
           hint: 'Malaysian buyers typically apply for up to 90% loan margin on their 1st or 2nd residential property (usually capped at 70% for a 3rd residential loan). Adjust the slider below to match your profile.'
         },
@@ -924,6 +925,7 @@
           defaultMargin: 75,
           maxMargin: 80,
           defaultRate: 4.20,
+          defaultTenure: 20,
           minDefaultPrice: 1000000,
           chips: [60, 70, 75, 80],
           hint: 'Indicative foreign-buyer loan margin is typically around 70%\u201375% (up to 80% for selected profiles), and standard Johor foreign purchases generally start from RM 1,000,000. Adjust the sliders below to match your plan.'
@@ -1138,6 +1140,7 @@
         state.buyer = type;
         state.margin = PROFILES[type].defaultMargin;
         state.rate = PROFILES[type].defaultRate;
+        state.tenure = PROFILES[type].defaultTenure;
         if (type === 'foreign' && state.price < PROFILES.foreign.minDefaultPrice) {
           state.price = PROFILES.foreign.minDefaultPrice;
         }
@@ -1226,6 +1229,7 @@
           state.buyer = bParam;
           state.margin = PROFILES[bParam].defaultMargin;
           state.rate = PROFILES[bParam].defaultRate;
+          state.tenure = PROFILES[bParam].defaultTenure;
           if (bParam === 'foreign') state.price = PROFILES.foreign.minDefaultPrice;
           state.showSgd = (bParam === 'foreign');
         }
