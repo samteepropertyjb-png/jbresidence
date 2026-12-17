@@ -80,7 +80,670 @@
 </script>
 <link rel="preload" as="image" href="/img-r/photos/horizon-hills/989_HHGCC_-1536x1024-1200.webp" media="(max-width: 900px)" fetchpriority="high">
 <link rel="preload" as="image" href="/photos/horizon-hills/989_HHGCC_-1536x1024.jpeg" media="(min-width: 901px)" fetchpriority="high">
-<style>@media (max-width: 900px){header.hero.home-hero{background-image:url('/img-r/photos/horizon-hills/989_HHGCC_-1536x1024-1200.webp')!important}}</style>
+<style>
+@media (max-width: 900px){header.hero.home-hero{background-image:url('/img-r/photos/horizon-hills/989_HHGCC_-1536x1024-1200.webp')!important}}
+
+/* ===== HOMEPAGE LUXURY EDITORIAL UPGRADE ===== */
+.home-page {
+  --off-white: #FAF8F4;
+  --home-border: #E6DFD2;
+  --home-gold: #C9933A;
+  --home-gold-soft: #E7BC6A;
+  --home-navy: #0A1B2E;
+  --home-navy-2: #122944;
+}
+
+/* Trust & Quick Utility Strip */
+.home-trust-bar {
+  background: linear-gradient(135deg, #071426 0%, #0E2440 100%);
+  border-top: 1px solid rgba(201, 147, 58, 0.28);
+  border-bottom: 1px solid rgba(201, 147, 58, 0.25);
+  padding: 20px 0;
+}
+.htb-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.htb-metrics {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+.htb-metric {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.htb-metric strong {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: #E7BC6A;
+  line-height: 1;
+}
+.htb-metric span {
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.78);
+  letter-spacing: 0.02em;
+}
+.htb-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.htb-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: #C9933A;
+  color: #0A1B2E;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.16s ease, background 0.16s ease;
+}
+.htb-btn-primary:hover { background: #DCA84F; transform: translateY(-1px); }
+.htb-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(231, 188, 106, 0.4);
+  color: #fff;
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.16s ease, border-color 0.16s ease;
+}
+.htb-btn-ghost:hover { background: rgba(201, 147, 58, 0.18); border-color: #E7BC6A; }
+
+/* Interactive Property & Guide Finder */
+.hf-section {
+  background: #FAF8F4;
+  padding: 76px 0 80px;
+}
+.hf-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+.hf-head .eyebrow { color: #9E6F20; }
+.hf-console {
+  background: linear-gradient(155deg, #0A1B2E 0%, #102A47 100%);
+  border: 1px solid rgba(201, 147, 58, 0.34);
+  border-radius: 18px;
+  padding: 28px 30px;
+  box-shadow: 0 20px 44px rgba(10, 27, 46, 0.14);
+  color: #fff;
+}
+.hf-row {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  align-items: center;
+  gap: 14px 20px;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+}
+.hf-row:first-child { padding-top: 0; }
+.hf-row:last-child { border-bottom: 0; padding-bottom: 0; }
+.hf-step-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: #E7BC6A;
+}
+.hf-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+.hf-pill {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.9);
+  border-radius: 999px;
+  padding: 9px 16px;
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  min-height: 40px;
+}
+.hf-pill:hover {
+  border-color: #E7BC6A;
+  background: rgba(201, 147, 58, 0.18);
+  color: #fff;
+}
+.hf-pill.active {
+  background: #C9933A;
+  border-color: #C9933A;
+  color: #0A1B2E;
+  font-weight: 700;
+  box-shadow: 0 4px 14px rgba(201, 147, 58, 0.35);
+}
+
+/* Recommended District Spotlight Bar */
+.hf-district-bar {
+  margin-top: 22px;
+  background: #fff;
+  border: 1px solid #E6DFD2;
+  border-left: 4px solid #C9933A;
+  border-radius: 14px;
+  padding: 18px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  box-shadow: 0 6px 20px rgba(10, 27, 46, 0.05);
+}
+.hf-db-text strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.32rem;
+  color: #0A1B2E;
+  line-height: 1.2;
+  margin-bottom: 4px;
+}
+.hf-db-text p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #525B68;
+  max-width: 680px;
+}
+.hf-db-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.hf-mini-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 15px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1.5px solid #0A1B2E;
+  background: #0A1B2E;
+  color: #fff;
+  font-family: inherit;
+  transition: all 0.16s ease;
+}
+.hf-mini-btn:hover { background: #173456; border-color: #173456; }
+.hf-mini-btn.secondary {
+  background: #FAF8F4;
+  color: #0A1B2E;
+  border-color: #D7CEBE;
+}
+.hf-mini-btn.secondary:hover { border-color: #C9933A; color: #8C5E14; }
+
+/* Results Bar & Grid */
+.hf-results-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin: 28px 0 18px;
+}
+.hf-results-count {
+  font-size: 0.95rem;
+  color: #374151;
+}
+.hf-results-count strong { color: #0A1B2E; }
+.hf-por-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.83rem;
+  color: #7A5415;
+  background: #FAF1DF;
+  border: 1px solid rgba(201, 147, 58, 0.45);
+  padding: 6px 13px;
+  border-radius: 999px;
+}
+.hf-por-note button {
+  appearance: none;
+  border: 0;
+  background: none;
+  color: #0A1B2E;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: inherit;
+  padding: 0;
+}
+.hf-more-wrap {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.hf-empty {
+  background: #fff;
+  border: 1px dashed #D7CEBE;
+  border-radius: 14px;
+  padding: 30px 24px;
+  text-align: center;
+  color: #4B5563;
+}
+.hf-empty p { margin: 0 0 14px; font-size: 0.95rem; }
+
+/* Tailored Guides Inside Finder */
+.hf-guides-box {
+  margin-top: 32px;
+  background: #fff;
+  border: 1px solid #E6DFD2;
+  border-radius: 16px;
+  padding: 24px 26px;
+  box-shadow: 0 8px 24px rgba(10, 27, 46, 0.04);
+}
+.hf-guides-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.hf-guides-head h3 {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  color: #0A1B2E;
+  margin: 0;
+}
+.hf-guides-head a {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #9E6F20;
+  text-decoration: none;
+}
+.hf-guides-head a:hover { text-decoration: underline; }
+.hf-guides-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.hf-guide-item {
+  display: flex;
+  gap: 13px;
+  align-items: flex-start;
+  padding: 13px;
+  border-radius: 12px;
+  background: #FAF8F4;
+  border: 1px solid #EBE4D7;
+  text-decoration: none;
+  transition: border-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+}
+.hf-guide-item:hover {
+  border-color: #C9933A;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(10, 27, 46, 0.07);
+}
+.hf-guide-item img {
+  width: 68px;
+  height: 68px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+.hf-guide-tag {
+  display: block;
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #9E6F20;
+  margin-bottom: 3px;
+}
+.hf-guide-title {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #0A1B2E;
+  line-height: 1.35;
+}
+.hf-foreign-note {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid #EFEAE0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-size: 0.84rem;
+  color: #55606E;
+}
+.hf-foreign-note a {
+  color: #0A1B2E;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: #C9933A;
+  text-underline-offset: 3px;
+}
+
+/* Finder Bottom Action Bar */
+.hf-action-bar {
+  margin-top: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 18px 22px;
+  border-radius: 14px;
+  background: #0A1B2E;
+  color: #fff;
+}
+.hf-action-copy strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: #fff;
+  line-height: 1.2;
+}
+.hf-action-copy span {
+  font-size: 0.84rem;
+  color: rgba(255, 255, 255, 0.76);
+}
+.hf-action-btns {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* ===== REDESIGNED 3 DISTRICT CARDS (NO SPLIT COLLAGE) ===== */
+.dist-section {
+  background: #fff;
+  padding: 84px 0;
+}
+.dist-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.dist-card {
+  position: relative;
+  min-height: 470px;
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background: #0A1B2E;
+  border: 1px solid rgba(10, 27, 46, 0.12);
+  box-shadow: 0 14px 34px rgba(10, 27, 46, 0.1);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.dist-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 22px 46px rgba(10, 27, 46, 0.18);
+  border-color: rgba(201, 147, 58, 0.65);
+}
+.dist-card.is-highlighted {
+  box-shadow: 0 0 0 3px #C9933A, 0 24px 48px rgba(10, 27, 46, 0.24);
+}
+.dist-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s ease;
+}
+.dist-card:hover .dist-photo { transform: scale(1.06); }
+.dist-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(8, 20, 38, 0.12) 0%, rgba(8, 20, 38, 0.44) 42%, rgba(8, 20, 38, 0.94) 100%);
+}
+.dist-badge {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  z-index: 2;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(10, 27, 46, 0.78);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(231, 188, 106, 0.5);
+  color: #E7BC6A;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+.dist-body {
+  position: relative;
+  z-index: 2;
+  padding: 26px 24px 24px;
+  color: #fff;
+}
+.dist-title {
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  font-weight: 600;
+  line-height: 1.12;
+  margin: 0 0 8px;
+  color: #fff;
+}
+.dist-desc {
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.84);
+  margin: 0 0 16px;
+}
+.dist-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 18px;
+}
+.dist-pills span {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+.dist-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+.dist-link-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 15px;
+  border-radius: 999px;
+  background: #C9933A;
+  color: #0A1B2E;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.16s ease;
+}
+.dist-link-primary:hover { background: #DFAC56; }
+.dist-link-filter {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 13px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #fff;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.16s ease, border-color 0.16s ease;
+}
+.dist-link-filter:hover { background: rgba(255, 255, 255, 0.2); border-color: #E7BC6A; }
+
+/* ===== INTERACTIVE 78+ BUYER'S KNOWLEDGE LIBRARY ===== */
+.kl-section {
+  background: #FAF8F4;
+  padding: 84px 0;
+  border-top: 1px solid #ECE5D8;
+  border-bottom: 1px solid #ECE5D8;
+}
+.kl-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-bottom: 26px;
+}
+.kl-tab {
+  appearance: none;
+  border: 1px solid #DDD4C4;
+  background: #fff;
+  color: #364152;
+  border-radius: 999px;
+  padding: 10px 18px;
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+.kl-tab:hover { border-color: #C9933A; color: #0A1B2E; }
+.kl-tab.active {
+  background: #0A1B2E;
+  border-color: #0A1B2E;
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(10, 27, 46, 0.16);
+}
+.kl-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+.kl-card {
+  display: grid;
+  grid-template-columns: 168px 1fr;
+  background: #fff;
+  border: 1px solid #E6DFD2;
+  border-radius: 14px;
+  overflow: hidden;
+  text-decoration: none;
+  box-shadow: 0 6px 20px rgba(10, 27, 46, 0.04);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.kl-card:hover {
+  transform: translateY(-3px);
+  border-color: #C9933A;
+  box-shadow: 0 14px 30px rgba(10, 27, 46, 0.1);
+}
+.kl-thumb {
+  width: 100%;
+  height: 100%;
+  min-height: 168px;
+  object-fit: cover;
+}
+.kl-card-body {
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.kl-tag {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #9E6F20;
+  margin-bottom: 6px;
+}
+.kl-title {
+  font-family: var(--font-display);
+  font-size: 1.32rem;
+  font-weight: 600;
+  color: #0A1B2E;
+  line-height: 1.24;
+  margin: 0 0 8px;
+}
+.kl-summary {
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: #55606E;
+  margin: 0 0 12px;
+}
+.kl-cta {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #0A1B2E;
+  letter-spacing: 0.03em;
+}
+.kl-card:hover .kl-cta { color: #9E6F20; }
+
+.kl-footer-bar {
+  margin-top: 28px;
+  background: linear-gradient(135deg, #0A1B2E 0%, #143052 100%);
+  border: 1px solid rgba(201, 147, 58, 0.35);
+  border-radius: 14px;
+  padding: 20px 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  color: #fff;
+}
+.kl-footer-bar p {
+  margin: 0;
+  font-size: 0.94rem;
+  color: rgba(255, 255, 255, 0.86);
+}
+.kl-footer-bar strong { color: #E7BC6A; }
+
+@media (max-width: 980px) {
+  .dist-grid { grid-template-columns: 1fr; }
+  .dist-card { min-height: 390px; }
+  .hf-guides-grid { grid-template-columns: 1fr; }
+  .kl-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 680px) {
+  .hf-section, .dist-section, .kl-section { padding: 56px 0; }
+  .hf-console { padding: 20px 18px; }
+  .hf-row { grid-template-columns: 1fr; gap: 8px; }
+  .kl-card { grid-template-columns: 1fr; }
+  .kl-thumb { height: 175px; min-height: 175px; }
+  .htb-metrics { gap: 16px; }
+}
+</style>
 </head>
 <body class="home-page">
 <!-- Google Tag Manager (noscript) -->
@@ -132,9 +795,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </a>
     </div>
     <div class="hero-links">
-      <a href="/iskandar-puteri" data-i18n="hero-btn-areas">Explore Areas</a>
+      <a href="#jb-finder">Interactive Project Finder</a>
       <span aria-hidden="true">&middot;</span>
-      <a href="/articles" data-i18n="hero-btn-guides">Buying Guides</a>
+      <a href="#knowledge-library">78+ Buyer Guides</a>
       <span aria-hidden="true">&middot;</span>
       <a href="/mortgage-calculator">Mortgage Calculator</a>
     </div>
@@ -148,161 +811,220 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </header>
 
-<!-- ============ QUICK UTILITY: MORTGAGE CALCULATOR ============ -->
-<section aria-label="Mortgage Calculator" style="background:#0A1B2E;border-top:1px solid rgba(201,147,58,0.22);border-bottom:1px solid rgba(201,147,58,0.22);padding:22px 0;">
-  <div class="wrap" style="display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;">
-    <div style="display:flex;align-items:center;gap:14px;flex:1;min-width:250px;">
-      <div aria-hidden="true" style="width:44px;height:44px;border-radius:10px;background:rgba(201,147,58,0.16);border:1px solid rgba(201,147,58,0.4);display:grid;place-items:center;flex-shrink:0;color:#E7BC6A;">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="10" y2="11"/><line x1="14" y1="11" x2="16" y2="11"/><line x1="8" y1="15" x2="10" y2="15"/><line x1="14" y1="15" x2="16" y2="15"/><line x1="8" y1="19" x2="16" y2="19"/></svg>
+<!-- ============ AUTHORITY & QUICK TOOLS STRIP ============ -->
+<section class="home-trust-bar" aria-label="Site highlights and mortgage calculator">
+  <div class="wrap htb-inner">
+    <div class="htb-metrics">
+      <div class="htb-metric">
+        <strong>78+</strong>
+        <span id="htb-m-guides">Independent Buyer Guides</span>
       </div>
-      <div>
-        <div style="font-family:'Jost',sans-serif;font-size:0.7rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#E7BC6A;margin-bottom:2px;">Free Buyer Tool</div>
-        <div style="font-family:'Cormorant Garamond',Georgia,serif;font-size:1.35rem;font-weight:600;color:#fff;line-height:1.2;">JB Mortgage Calculator &mdash; Local &amp; Foreign Buyers</div>
-        <div style="font-family:'Jost',sans-serif;font-size:0.86rem;color:rgba(255,255,255,0.75);margin-top:2px;">Check your loan margin, down payment &amp; estimated monthly payment in seconds.</div>
+      <div class="htb-metric">
+        <strong>20</strong>
+        <span id="htb-m-projects">JB Project Breakdowns</span>
       </div>
-    </div>
-    <a href="/mortgage-calculator" style="display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;background:#C9933A;color:#0A1B2E;font-family:'Jost',sans-serif;font-size:0.9rem;font-weight:700;text-decoration:none;white-space:nowrap;box-shadow:0 6px 18px rgba(201,147,58,0.28);">
-      Open Mortgage Calculator &rarr;
-    </a>
-  </div>
-</section>
-
-<!-- ============ EXPLORE AREAS ============ -->
-<section class="on-offwhite">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <div>
-        <div class="eyebrow" data-i18n="explore-eyebrow">Explore Areas</div>
-        <h2 class="section-title" data-i18n="explore-headline">Three districts. Three very different buyer profiles.</h2>
-        <p class="section-sub" data-i18n="explore-sub">Each has its own pricing, character, and lifestyle fit. Pick where your interest sits.</p>
+      <div class="htb-metric">
+        <strong>3</strong>
+        <span id="htb-m-districts">Core Johor Districts</span>
       </div>
     </div>
-    <div class="area-grid">
-
-      <!-- JB Town -->
-      <a href="/jb-town" class="area-card area-card-collage reveal">
-        <div class="area-collage">
-          <div class="area-collage-img" style="background-image:url('/img-r/photos/jb-town/jb-bay-720.webp');"></div>
-          <div class="area-collage-img" style="background-image:url('/img-r/photos/jb-town/jb-rnf-night-720.webp');"></div>
-        </div>
-        <div class="area-card-overlay"></div>
-        <div class="area-card-body">
-          <div class="area-card-eyebrow" data-i18n="area-jbt-eyebrow">Entry Point</div>
-          <div class="area-card-title" data-i18n="area-jbt-title">Johor Bahru Town</div>
-          <p class="area-card-desc" data-i18n="area-jbt-desc">City-centre living and accessible entry-level projects close to the Causeway.</p>
-          <span class="area-card-link" data-i18n="area-jbt-link">Explore Johor Bahru Town</span>
-        </div>
-      </a>
-
-      <!-- Iskandar Puteri -->
-      <a href="/iskandar-puteri" class="area-card area-card-collage reveal">
-        <div class="area-collage">
-          <div class="area-collage-img" style="background-image:url('/img-r/photos/horizon-hills/hh-2-720.webp');"></div>
-          <div class="area-collage-img" style="background-image:url('/img-r/photos/eco-botanic/eco1-720.webp');"></div>
-        </div>
-        <div class="area-card-overlay"></div>
-        <div class="area-card-body">
-          <div class="area-card-eyebrow" data-i18n="area-ip-eyebrow">Core Focus</div>
-          <div class="area-card-title" data-i18n="area-ip-title">Iskandar Puteri</div>
-          <p class="area-card-desc" data-i18n="area-ip-desc">Eco Botanic, Horizon Hills, East Ledang &mdash; landed family and retirement living.</p>
-          <span class="area-card-link" data-i18n="area-ip-link">Explore Iskandar Puteri</span>
-        </div>
-      </a>
-
-      <!-- Forest City -->
-      <a href="/forest-city" class="area-card area-card-collage reveal">
-        <div class="area-collage">
-          <div class="area-collage-img" style="background-image:url('/img-r/photos/forest-city/fc-island-720.webp');"></div>
-          <div class="area-collage-img" style="background-image:url('/img-r/photos/forest-city/golf-1-720.webp');"></div>
-        </div>
-        <div class="area-card-overlay"></div>
-        <div class="area-card-body">
-          <div class="area-card-eyebrow" data-i18n="area-fc-eyebrow">Special Zone</div>
-          <div class="area-card-title" data-i18n="area-fc-title">Forest City</div>
-          <p class="area-card-desc" data-i18n="area-fc-desc">Special Financial Zone with tax incentives and a distinct island lifestyle proposition.</p>
-          <span class="area-card-link" data-i18n="area-fc-link">Explore Forest City</span>
-        </div>
-      </a>
-
+    <div class="htb-actions">
+      <a href="#jb-finder" class="htb-btn-ghost" id="htb-btn-finder">Find My JB Project &darr;</a>
+      <a href="/mortgage-calculator" class="htb-btn-primary" id="htb-btn-calc">JB Mortgage Calculator &rarr;</a>
     </div>
   </div>
 </section>
 
-<!-- ============ FEATURED PROJECTS ============ -->
-<section class="on-white">
+<!-- ============ INTERACTIVE PROJECT & GUIDE FINDER ============ -->
+<section class="hf-section" id="jb-finder">
   <div class="wrap">
-    <div class="section-head reveal">
+    <div class="hf-head">
       <div>
-        <div class="eyebrow" data-i18n="projects-eyebrow">Featured Projects</div>
-        <h2 class="section-title" data-i18n="projects-headline">Communities worth a look right now.</h2>
-        <p class="section-sub" data-i18n="projects-sub">A shortlist, not a directory &mdash; the projects I would bring a qualified buyer to today.</p>
+        <div class="eyebrow" id="hf-eyebrow">Interactive Property &amp; Guide Finder</div>
+        <h2 class="section-title" id="hf-title">Start here: pick your district, home type &amp; budget.</h2>
+        <p class="section-sub" id="hf-sub">Narrow down matching Johor Bahru projects and the exact buyer guides worth reading first &mdash; before you spend weeks searching.</p>
       </div>
-      <a href="/projects" class="btn btn-outline-dark" data-i18n="projects-all">View all projects</a>
+      <a href="/projects" class="btn btn-outline-dark" id="hf-all-btn">View all 20 projects</a>
+    </div>
+
+    <div class="hf-console" role="region" aria-label="Interactive JB Property Finder">
+      <div class="hf-row">
+        <div class="hf-step-label" id="hf-lbl-district">1. District</div>
+        <div class="hf-pills" id="hf-district-pills" role="group" aria-label="Choose district">
+          <button type="button" class="hf-pill active" data-district="all">All JB (20)</button>
+          <button type="button" class="hf-pill" data-district="jb-town">JB Town &middot; RTS / CIQ (10)</button>
+          <button type="button" class="hf-pill" data-district="iskandar-puteri">Iskandar Puteri &middot; Landed &amp; Medini (8)</button>
+          <button type="button" class="hf-pill" data-district="forest-city">Forest City &middot; SFZ / MM2H (2)</button>
+        </div>
+      </div>
+
+      <div class="hf-row">
+        <div class="hf-step-label" id="hf-lbl-type">2. Home Type</div>
+        <div class="hf-pills" id="hf-type-pills" role="group" aria-label="Choose home type">
+          <button type="button" class="hf-pill active" data-type="all">All Types</button>
+          <button type="button" class="hf-pill" data-type="condo">Condo / Serviced Suite</button>
+          <button type="button" class="hf-pill" data-type="landed">Landed / Villa</button>
+        </div>
+      </div>
+
+      <div class="hf-row">
+        <div class="hf-step-label" id="hf-lbl-budget">3. Starting Price</div>
+        <div class="hf-pills" id="hf-budget-pills" role="group" aria-label="Choose budget range">
+          <button type="button" class="hf-pill active" data-budget="all">Any Budget</button>
+          <button type="button" class="hf-pill" data-budget="under-1m">Under RM 1M</button>
+          <button type="button" class="hf-pill" data-budget="1m-1.5m">RM 1M &ndash; RM 1.5M</button>
+          <button type="button" class="hf-pill" data-budget="above-1.5m">RM 1.5M+</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recommended District Spotlight -->
+    <div class="hf-district-bar" id="hf-district-bar" aria-live="polite">
+      <div class="hf-db-text">
+        <strong id="hf-db-title">Exploring All 3 Core Johor Bahru Districts</strong>
+        <p id="hf-db-desc">Choose JB Town for RTS/CIQ high-rise connectivity, Iskandar Puteri for guarded landed homes &amp; Medini, or Forest City for SFZ / MM2H resort living.</p>
+      </div>
+      <div class="hf-db-actions">
+        <button type="button" class="hf-mini-btn secondary" id="hf-jump-district">Compare the 3 Districts &darr;</button>
+        <a href="/projects" class="hf-mini-btn" id="hf-area-link">Browse Full Directory &rarr;</a>
+      </div>
+    </div>
+
+    <!-- Live Matching Projects -->
+    <div class="hf-results-head">
+      <div class="hf-results-count" id="hf-results-count" aria-live="polite">Showing <strong>6</strong> of 20 projects</div>
+      <div class="hf-por-note" id="hf-por-note" style="display:none;"></div>
     </div>
     <div class="project-grid" id="home-projects"></div>
+    <div class="hf-more-wrap" id="hf-more-wrap"></div>
+
+    <!-- Tailored Guides for Current Selection -->
+    <div class="hf-guides-box">
+      <div class="hf-guides-head">
+        <h3 id="hf-guides-title">Recommended Guides to Read First</h3>
+        <a href="#knowledge-library" id="hf-guides-more">Explore all 78+ guides &darr;</a>
+      </div>
+      <div class="hf-guides-grid" id="hf-guides-grid"></div>
+      <div class="hf-foreign-note" id="hf-foreign-note">
+        <span>Buying as a Singaporean or foreigner? Check Johor's RM 1M rules, 8% MOT &amp; state levy before shortlisting: <a href="/articles/singaporean-buying-property-jb-guide">Singaporean Buying Guide</a> &middot; <a href="/articles/foreigner-buy-johor-property-below-rm1-million">Below RM 1M Rules</a></span>
+      </div>
+    </div>
+
+    <!-- Smart Action Footer -->
+    <div class="hf-action-bar">
+      <div class="hf-action-copy">
+        <strong id="hf-act-title">Want exact unit availability &amp; current developer packages?</strong>
+        <span id="hf-act-sub">Send your chosen criteria to Sam on WhatsApp, or run your loan numbers first.</span>
+      </div>
+      <div class="hf-action-btns">
+        <a href="/mortgage-calculator" class="htb-btn-ghost" id="hf-act-calc">Estimate Monthly Loan &rarr;</a>
+        <a href="https://wa.me/601156348518" target="_blank" rel="noopener" class="htb-btn-primary" id="hf-act-wa">WhatsApp Sam With This Selection &rarr;</a>
+      </div>
+    </div>
   </div>
 </section>
 
-<!-- ============ BUYING GUIDES ============ -->
-<section class="on-offwhite">
+<!-- ============ REDESIGNED EXPLORE BY DISTRICT ============ -->
+<section class="dist-section" id="explore-districts">
   <div class="wrap">
     <div class="section-head reveal">
       <div>
-        <div class="eyebrow" data-i18n="guides-eyebrow">Buying Guides</div>
-        <h2 class="section-title" data-i18n="guides-headline">Everything you need to know before you buy.</h2>
-        <p class="section-sub" data-i18n="guides-sub">Topic clusters covering Forest City, MM2H, JS-SEZ, golf communities, retirement, and more.</p>
+        <div class="eyebrow" data-i18n="explore-eyebrow" style="color:#9E6F20;">Explore by District</div>
+        <h2 class="section-title" data-i18n="explore-headline">Three districts. Three very different buyer profiles.</h2>
+        <p class="section-sub" data-i18n="explore-sub">Each district has its own commute, lifestyle, and pricing rhythm. Open the full area guide or filter projects directly.</p>
       </div>
-      <a href="/articles" class="btn btn-outline-dark" data-i18n="guides-all">All guides</a>
     </div>
-    <div class="guides-grid">
-      <a href="/articles?topic=forest-city" class="guide-cluster reveal">
-        <div class="guide-cluster-icon">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="7" width="5" height="14"/><rect x="8" y="3" width="8" height="18"/><rect x="16" y="9" width="5" height="12"/></svg>
+
+    <div class="dist-grid">
+      <!-- JB Town -->
+      <article class="dist-card reveal" id="district-jb-town">
+        <img class="dist-photo" src="/img-r/photos/jb-town/jb-rnf-night-1200.webp" alt="Johor Bahru Town waterfront skyline near CIQ and RTS Link" loading="lazy" decoding="async">
+        <div class="dist-scrim" aria-hidden="true"></div>
+        <span class="dist-badge" id="dist-jbt-badge">RTS &amp; CIQ Corridor</span>
+        <div class="dist-body">
+          <h3 class="dist-title" id="dist-jbt-title">Johor Bahru Town</h3>
+          <p class="dist-desc" id="dist-jbt-desc">City-centre high-rises near Bukit Chagar RTS and CIQ, waterfront towers, and strong cross-border commuter demand.</p>
+          <div class="dist-pills">
+            <span>10 Projects</span>
+            <span>Condos &amp; Urban</span>
+            <span>From RM 522K</span>
+          </div>
+          <div class="dist-actions">
+            <a href="/jb-town" class="dist-link-primary" id="dist-jbt-link">Explore JB Town &rarr;</a>
+            <button type="button" class="dist-link-filter" data-pick-district="jb-town">Filter Projects &uarr;</button>
+          </div>
         </div>
-        <div class="guide-cluster-label" data-i18n="guide-fc">Forest City</div>
-        <p class="guide-cluster-desc" data-i18n="guide-fc-desc">SFZ status, island living, Golf Villa, MM2H &mdash; the complete Forest City picture.</p>
-        <span class="guide-cluster-link">Explore &rarr;</span>
-      </a>
-      <a href="/articles/mm2h-malaysia-2026-complete-guide" class="guide-cluster reveal">
-        <div class="guide-cluster-icon">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M8 5v4M16 5v4"/></svg>
+      </article>
+
+      <!-- Iskandar Puteri -->
+      <article class="dist-card reveal" id="district-iskandar-puteri">
+        <img class="dist-photo" src="/img-r/photos/estuari/estuari-greens-semid-1200.webp" alt="Iskandar Puteri guarded landed township and Semi-D homes" loading="lazy" decoding="async">
+        <div class="dist-scrim" aria-hidden="true"></div>
+        <span class="dist-badge" id="dist-ip-badge">Second Link &middot; Core Focus</span>
+        <div class="dist-body">
+          <h3 class="dist-title" id="dist-ip-title">Iskandar Puteri</h3>
+          <p class="dist-desc" id="dist-ip-desc">Horizon Hills, Eco Botanic, Wawari, Sunway City &amp; Medini &mdash; guarded landed family homes, international schools, and value condos.</p>
+          <div class="dist-pills">
+            <span>8 New Projects</span>
+            <span>Landed &amp; Medini</span>
+            <span>From RM 299K</span>
+          </div>
+          <div class="dist-actions">
+            <a href="/iskandar-puteri" class="dist-link-primary" id="dist-ip-link">Explore Iskandar Puteri &rarr;</a>
+            <button type="button" class="dist-link-filter" data-pick-district="iskandar-puteri">Filter Projects &uarr;</button>
+          </div>
         </div>
-        <div class="guide-cluster-label" data-i18n="guide-mm2h">MM2H Programme</div>
-        <p class="guide-cluster-desc" data-i18n="guide-mm2h-desc">Eligibility, deposit requirements, Forest City SFZ track, and how to apply.</p>
-        <span class="guide-cluster-link">Explore &rarr;</span>
-      </a>
-      <a href="/articles/js-sez-johor-singapore-special-economic-zone-property-guide" class="guide-cluster reveal">
-        <div class="guide-cluster-icon">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="12 2 2 7 12 12 22 7"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+      </article>
+
+      <!-- Forest City -->
+      <article class="dist-card reveal" id="district-forest-city">
+        <img class="dist-photo" src="/img-r/photos/forest-city/sfz-mm2h-sunset-aerial-1200.webp" alt="Forest City Special Financial Zone sunset aerial view" loading="lazy" decoding="async">
+        <div class="dist-scrim" aria-hidden="true"></div>
+        <span class="dist-badge" id="dist-fc-badge">Special Financial Zone</span>
+        <div class="dist-body">
+          <h3 class="dist-title" id="dist-fc-title">Forest City</h3>
+          <p class="dist-desc" id="dist-fc-desc">Special Financial Zone with dedicated SFZ MM2H track, two internationally ranked golf courses, and duty-free island living.</p>
+          <div class="dist-pills">
+            <span>2 Projects</span>
+            <span>SFZ &middot; MM2H &middot; Golf</span>
+            <span>From RM 577K</span>
+          </div>
+          <div class="dist-actions">
+            <a href="/forest-city" class="dist-link-primary" id="dist-fc-link">Explore Forest City &rarr;</a>
+            <button type="button" class="dist-link-filter" data-pick-district="forest-city">Filter Projects &uarr;</button>
+          </div>
         </div>
-        <div class="guide-cluster-label" data-i18n="guide-sez">JS-SEZ</div>
-        <p class="guide-cluster-desc" data-i18n="guide-sez-desc">The Johor-Singapore Special Economic Zone and what it means for property values.</p>
-        <span class="guide-cluster-link">Explore &rarr;</span>
-      </a>
-      <a href="/articles/forest-city-golf-villa-guide" class="guide-cluster reveal">
-        <div class="guide-cluster-icon">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M12 12v9M9 21h6"/><path d="M6 18c0-1.5 2.5-3 6-3s6 1.5 6 3"/></svg>
-        </div>
-        <div class="guide-cluster-label" data-i18n="guide-golf">Golf Communities</div>
-        <p class="guide-cluster-desc" data-i18n="guide-golf-desc">Horizon Hills, Forest City Golf, Leisure Farm &mdash; golf-facing properties compared.</p>
-        <span class="guide-cluster-link">Explore &rarr;</span>
-      </a>
-      <a href="/articles/international-schools-iskandar-puteri-2026" class="guide-cluster reveal">
-        <div class="guide-cluster-icon">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 1.1 2.7 2 6 2s6-.9 6-2v-5"/></svg>
-        </div>
-        <div class="guide-cluster-label" data-i18n="guide-schools">International Schools</div>
-        <p class="guide-cluster-desc" data-i18n="guide-schools-desc">Which townships sit closest to Johor's best international schools.</p>
-        <span class="guide-cluster-link">Explore &rarr;</span>
-      </a>
-      <a href="/articles/retiring-iskandar-puteri-golf-healthcare" class="guide-cluster reveal">
-        <div class="guide-cluster-icon">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
-        </div>
-        <div class="guide-cluster-label" data-i18n="guide-retire">Retirement in JB</div>
-        <p class="guide-cluster-desc" data-i18n="guide-retire-desc">Cost of living, healthcare, lifestyle, and the best communities for retirees.</p>
-        <span class="guide-cluster-link">Explore &rarr;</span>
-      </a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INTERACTIVE 78+ BUYER'S KNOWLEDGE LIBRARY ============ -->
+<section class="kl-section" id="knowledge-library">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow" id="kl-eyebrow" style="color:#9E6F20;">Buyer's Knowledge Library &middot; 78+ Guides</div>
+        <h2 class="section-title" id="kl-headline">Read the real ground truth before you book a unit.</h2>
+        <p class="section-sub" id="kl-sub">Pick a topic below to open practical guides written for buyers &mdash; covering foreign rules, real buying costs, RTS vs Second Link, township comparisons, and MM2H.</p>
+      </div>
+      <a href="/articles" class="btn btn-outline-dark" data-i18n="guides-all">All 78+ guides</a>
+    </div>
+
+    <div class="kl-tabs" id="kl-tabs" role="tablist" aria-label="Buyer guide topics">
+      <button type="button" class="kl-tab active" role="tab" aria-selected="true" data-topic="start">Start Here &middot; Foreign &amp; SG Buyers</button>
+      <button type="button" class="kl-tab" role="tab" aria-selected="false" data-topic="rts">RTS Link &amp; JB Town</button>
+      <button type="button" class="kl-tab" role="tab" aria-selected="false" data-topic="landed">Iskandar Puteri &amp; Landed</button>
+      <button type="button" class="kl-tab" role="tab" aria-selected="false" data-topic="forest-city">Forest City &amp; MM2H</button>
+      <button type="button" class="kl-tab" role="tab" aria-selected="false" data-topic="compare">Project &amp; Area Comparisons</button>
+      <button type="button" class="kl-tab" role="tab" aria-selected="false" data-topic="lifestyle">Retirement &amp; Malaysians in SG</button>
+    </div>
+
+    <div class="kl-grid" id="kl-grid" aria-live="polite"></div>
+
+    <div class="kl-footer-bar">
+      <p id="kl-footer-copy">Showing curated highlights from <strong>78+ independent Johor Bahru property articles</strong> written by Sam Tee.</p>
+      <a href="/articles" class="htb-btn-primary" id="kl-footer-btn">Browse Full Article Library &rarr;</a>
     </div>
   </div>
 </section>
@@ -312,7 +1034,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="wrap">
     <div class="section-head reveal">
       <div>
-        <div class="eyebrow" data-i18n="articles-eyebrow">Latest Articles</div>
+        <div class="eyebrow" data-i18n="articles-eyebrow" style="color:#9E6F20;">Latest Articles</div>
         <h2 class="section-title" data-i18n="articles-headline">Recent guides and market analysis.</h2>
       </div>
       <a href="/articles" class="btn btn-outline-dark" data-i18n="articles-all">All articles</a>
@@ -321,119 +1043,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
-<!-- ============ BUYER'S KNOWLEDGE HUB ============ -->
-<section class="on-offwhite knowledge-hub-duplicate" aria-hidden="true">
-  <div class="wrap">
-    <div class="section-head reveal" style="margin-bottom:36px;">
-      <div>
-        <div class="eyebrow" style="display:flex;align-items:center;gap:12px;">
-          <span style="display:inline-block;width:32px;height:1px;background:#C9933A;"></span>
-          <span data-i18n="hub-eyebrow">BUYER'S KNOWLEDGE HUB</span>
-          <span style="display:inline-block;width:32px;height:1px;background:#C9933A;"></span>
-        </div>
-        <h2 class="section-title" style="margin-top:12px;" data-i18n="hub-headline">Understand the market before you buy.</h2>
-        <p class="section-sub" style="max-width:560px;" data-i18n="hub-sub">Essential guides from Sam's advisory desk — covering JS-SEZ, MM2H, area comparisons, schools, and buying process. Every guide is written for buyers, not sellers.</p>
-      </div>
-    </div>
-
-    <div style="background:#0A1B2E;border-radius:10px;padding:28px 32px;">
-      <div style="font-family:'Jost',sans-serif;font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;color:#C9933A;margin-bottom:18px;padding-bottom:16px;border-bottom:1px solid rgba(255,255,255,0.1);">
-        <span data-i18n="hub-banner">ESSENTIAL READING &nbsp;&middot;&nbsp; Guides updated for 2026 &mdash; researched and written by Sam Tee</span>
-      </div>
-
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0;">
-
-        <a href="/articles/js-sez-johor-singapore-special-economic-zone-property-guide" style="display:flex;align-items:flex-start;gap:14px;padding:14px 20px 14px 0;border-bottom:1px solid rgba(255,255,255,0.07);text-decoration:none;">
-          <img src="photos/horizon-hills/hh-2.jpg" srcset="/img-r/photos/horizon-hills/hh-2-720.webp 720w, /img-r/photos/horizon-hills/hh-2-1200.webp 1200w, photos/horizon-hills/hh-2.jpg 1536w" sizes="(max-width: 860px) 100vw, 860px" alt="JS-SEZ guide" style="width:52px;height:52px;object-fit:cover;border-radius:5px;flex-shrink:0;" loading="lazy" decoding="async">
-          <div>
-            <div style="font-family:'Jost',sans-serif;font-size:0.63rem;letter-spacing:0.1em;text-transform:uppercase;color:#C9933A;margin-bottom:4px;">JS-SEZ &middot; Policy</div>
-            <div style="font-family:'Cormorant Garamond',serif;font-size:1rem;color:#fff;line-height:1.3;font-weight:600;" data-i18n="hub-jssez">JS-SEZ Complete Guide: What It Means for Johor Buyers</div>
-          </div>
-        </a>
-
-        <a href="/articles/mm2h-malaysia-2026-complete-guide" style="display:flex;align-items:flex-start;gap:14px;padding:14px 0 14px 20px;border-bottom:1px solid rgba(255,255,255,0.07);text-decoration:none;">
-          <img src="photos/horizon-hills/hh-club.jpg" srcset="/img-r/photos/horizon-hills/hh-club-720.webp 720w, photos/horizon-hills/hh-club.jpg 1000w" sizes="(max-width: 860px) 100vw, 860px" alt="MM2H guide" style="width:52px;height:52px;object-fit:cover;border-radius:5px;flex-shrink:0;" loading="lazy" decoding="async">
-          <div>
-            <div style="font-family:'Jost',sans-serif;font-size:0.63rem;letter-spacing:0.1em;text-transform:uppercase;color:#C9933A;margin-bottom:4px;">MM2H &middot; Visa</div>
-            <div style="font-family:'Cormorant Garamond',serif;font-size:1rem;color:#fff;line-height:1.3;font-weight:600;" data-i18n="hub-mm2h">MM2H 2026 Complete Guide: Eligibility, Costs &amp; How to Apply</div>
-          </div>
-        </a>
-
-        <a href="/articles/is-forest-city-worth-buying-2026" style="display:flex;align-items:flex-start;gap:14px;padding:14px 20px 14px 0;border-bottom:1px solid rgba(255,255,255,0.07);text-decoration:none;">
-          <img src="photos/forest-city/forest-city-site-1.jpg" srcset="/img-r/photos/forest-city/forest-city-site-1-720.webp 720w, /img-r/photos/forest-city/forest-city-site-1-1200.webp 1200w, photos/forest-city/forest-city-site-1.jpg 1600w" sizes="(max-width: 860px) 100vw, 860px" alt="Forest City guide" style="width:52px;height:52px;object-fit:cover;border-radius:5px;flex-shrink:0;" loading="lazy" decoding="async">
-          <div>
-            <div style="font-family:'Jost',sans-serif;font-size:0.63rem;letter-spacing:0.1em;text-transform:uppercase;color:#C9933A;margin-bottom:4px;">Market Outlook</div>
-            <div style="font-family:'Cormorant Garamond',serif;font-size:1rem;color:#fff;line-height:1.3;font-weight:600;" data-i18n="hub-fc">Is Forest City Worth Buying in 2026?</div>
-          </div>
-        </a>
-
-        <a href="/articles/is-sunway-city-iskandar-puteri-worth-buying-2026" style="display:flex;align-items:flex-start;gap:14px;padding:14px 0 14px 20px;border-bottom:1px solid rgba(255,255,255,0.07);text-decoration:none;">
-          <img src="photos/sunway-iskandar/sunway-iskandar-drone.jpg" srcset="/img-r/photos/sunway-iskandar/sunway-iskandar-drone-720.webp 720w, photos/sunway-iskandar/sunway-iskandar-drone.jpg 1200w" sizes="(max-width: 860px) 100vw, 860px" alt="Sunway City guide" style="width:52px;height:52px;object-fit:cover;border-radius:5px;flex-shrink:0;" loading="lazy" decoding="async">
-          <div>
-            <div style="font-family:'Jost',sans-serif;font-size:0.63rem;letter-spacing:0.1em;text-transform:uppercase;color:#C9933A;margin-bottom:4px;">Buyer Guide</div>
-            <div style="font-family:'Cormorant Garamond',serif;font-size:1rem;color:#fff;line-height:1.3;font-weight:600;" data-i18n="hub-sunway">Is Sunway City Iskandar Puteri Worth Buying? My Honest Buyer Guide</div>
-          </div>
-        </a>
-
-        <a href="/articles/international-schools-iskandar-puteri-2026" style="display:flex;align-items:flex-start;gap:14px;padding:14px 20px 14px 0;border-bottom:1px solid rgba(255,255,255,0.07);text-decoration:none;">
-          <img src="photos/eco-botanic/educity.jpg" srcset="/img-r/photos/eco-botanic/educity-720.webp 720w, /img-r/photos/eco-botanic/educity-1200.webp 1200w, photos/eco-botanic/educity.jpg 1535w" sizes="(max-width: 860px) 100vw, 860px" alt="International schools" style="width:52px;height:52px;object-fit:cover;border-radius:5px;flex-shrink:0;" loading="lazy" decoding="async">
-          <div>
-            <div style="font-family:'Jost',sans-serif;font-size:0.63rem;letter-spacing:0.1em;text-transform:uppercase;color:#C9933A;margin-bottom:4px;">Schools &middot; Family</div>
-            <div style="font-family:'Cormorant Garamond',serif;font-size:1rem;color:#fff;line-height:1.3;font-weight:600;" data-i18n="hub-schools">International Schools in Iskandar Puteri 2026: Full Guide</div>
-          </div>
-        </a>
-
-        <a href="/articles/horizon-hills-vs-eco-botanic-vs-east-ledang" style="display:flex;align-items:flex-start;gap:14px;padding:14px 0 14px 20px;border-bottom:1px solid rgba(255,255,255,0.07);text-decoration:none;">
-          <img src="photos/horizon-hills/hh-3.jpg" alt="Area comparison" style="width:52px;height:52px;object-fit:cover;border-radius:5px;flex-shrink:0;" loading="lazy" decoding="async">
-          <div>
-            <div style="font-family:'Jost',sans-serif;font-size:0.63rem;letter-spacing:0.1em;text-transform:uppercase;color:#C9933A;margin-bottom:4px;">Comparison</div>
-            <div style="font-family:'Cormorant Garamond',serif;font-size:1rem;color:#fff;line-height:1.3;font-weight:600;" data-i18n="hub-compare">Horizon Hills vs Eco Botanic vs East Ledang: Which to Buy?</div>
-          </div>
-        </a>
-
-        <a href="/articles/forest-city-mm2h-sfz-guide" style="display:flex;align-items:flex-start;gap:14px;padding:14px 20px 14px 0;border-bottom:1px solid rgba(255,255,255,0.07);text-decoration:none;">
-          <img src="photos/forest-city/sfz-mm2h-sunset-aerial.jpg" srcset="/img-r/photos/forest-city/sfz-mm2h-sunset-aerial-720.webp 720w, /img-r/photos/forest-city/sfz-mm2h-sunset-aerial-1200.webp 1200w, photos/forest-city/sfz-mm2h-sunset-aerial.jpg 1600w" sizes="(max-width: 860px) 100vw, 860px" alt="Forest City SFZ MM2H" style="width:52px;height:52px;object-fit:cover;border-radius:5px;flex-shrink:0;" loading="lazy" decoding="async">
-          <div>
-            <div style="font-family:'Jost',sans-serif;font-size:0.63rem;letter-spacing:0.1em;text-transform:uppercase;color:#C9933A;margin-bottom:4px;">Forest City &middot; SFZ</div>
-            <div style="font-family:'Cormorant Garamond',serif;font-size:1rem;color:#fff;line-height:1.3;font-weight:600;" data-i18n="hub-sfz">Forest City SFZ MM2H: What Property Buyers Should Know</div>
-          </div>
-        </a>
-
-        <a href="/articles/retiring-iskandar-puteri-golf-healthcare" style="display:flex;align-items:flex-start;gap:14px;padding:14px 0 14px 20px;border-bottom:1px solid rgba(255,255,255,0.07);text-decoration:none;">
-          <img src="photos/horizon-hills/hh-4.jpg" srcset="/img-r/photos/horizon-hills/hh-4-720.webp 720w, photos/horizon-hills/hh-4.jpg 1200w" sizes="(max-width: 860px) 100vw, 860px" alt="Retirement guide" style="width:52px;height:52px;object-fit:cover;border-radius:5px;flex-shrink:0;" loading="lazy" decoding="async">
-          <div>
-            <div style="font-family:'Jost',sans-serif;font-size:0.63rem;letter-spacing:0.1em;text-transform:uppercase;color:#C9933A;margin-bottom:4px;">Retirement &middot; Lifestyle</div>
-            <div style="font-family:'Cormorant Garamond',serif;font-size:1rem;color:#fff;line-height:1.3;font-weight:600;" data-i18n="hub-retire">Retiring in Iskandar Puteri: Golf, Healthcare &amp; What to Expect</div>
-          </div>
-        </a>
-
-        <a href="/articles/who-should-buy-landed-iskandar-puteri" style="display:flex;align-items:flex-start;gap:14px;padding:14px 20px 14px 0;border-bottom:1px solid rgba(255,255,255,0.07);text-decoration:none;">
-          <img src="photos/horizon-hills/hh-5.jpg" srcset="/img-r/photos/horizon-hills/hh-5-720.webp 720w, photos/horizon-hills/hh-5.jpg 1200w" sizes="(max-width: 860px) 100vw, 860px" alt="Landed property guide" style="width:52px;height:52px;object-fit:cover;border-radius:5px;flex-shrink:0;" loading="lazy" decoding="async">
-          <div>
-            <div style="font-family:'Jost',sans-serif;font-size:0.63rem;letter-spacing:0.1em;text-transform:uppercase;color:#C9933A;margin-bottom:4px;">Landed &middot; Buying Guide</div>
-            <div style="font-family:'Cormorant Garamond',serif;font-size:1rem;color:#fff;line-height:1.3;font-weight:600;" data-i18n="hub-landed">Who Should Buy Landed Property in Iskandar Puteri?</div>
-          </div>
-        </a>
-
-        <a href="/articles/second-link-sunway-city-vs-forest-city" style="display:flex;align-items:flex-start;gap:14px;padding:14px 0 14px 20px;border-bottom:1px solid rgba(255,255,255,0.07);text-decoration:none;">
-          <img src="photos/sunway-iskandar/sunway-second-link.jpg" srcset="/img-r/photos/sunway-iskandar/sunway-second-link-720.webp 720w, photos/sunway-iskandar/sunway-second-link.jpg 1024w" sizes="(max-width: 860px) 100vw, 860px" alt="Second Link corridor" style="width:52px;height:52px;object-fit:cover;border-radius:5px;flex-shrink:0;" loading="lazy" decoding="async">
-          <div>
-            <div style="font-family:'Jost',sans-serif;font-size:0.63rem;letter-spacing:0.1em;text-transform:uppercase;color:#C9933A;margin-bottom:4px;">Location &middot; Second Link</div>
-            <div style="font-family:'Cormorant Garamond',serif;font-size:1rem;color:#fff;line-height:1.3;font-weight:600;" data-i18n="hub-2ndlink">Buying Near the Second Link: Sunway City vs Forest City</div>
-          </div>
-        </a>
-
-        <a href="/articles" style="grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:8px;padding:16px;margin-top:6px;border:1px solid rgba(201,147,58,0.3);border-radius:6px;text-decoration:none;font-family:'Jost',sans-serif;font-size:0.82rem;font-weight:600;letter-spacing:0.06em;color:#C9933A;">
-          <span data-i18n="hub-view-all">View all buyer guides &rarr;</span>
-        </a>
-
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- ============ ABOUT SAM ============ -->
-<section class="on-white about-sam-section">
+<section class="on-offwhite about-sam-section">
   <div class="wrap">
     <div class="about-sam-grid about-sam-light">
       <div class="about-sam-photo reveal">
@@ -461,8 +1072,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
         <div class="about-sam-ctas">
           <a href="https://wa.me/601156348518?text=Hi%20Sam%2C%20I%27d%20like%20to%20find%20out%20more%20about%20Johor%20property." target="_blank" rel="noopener" class="btn btn-gold" data-i18n="profile-btn-wa">Chat on WhatsApp</a>
-          <a href="/iskandar-puteri" class="btn btn-outline" data-i18n="profile-btn-explore">Explore Properties</a>
-          <a href="/about-sam-tee" class="btn btn-outline">Full Profile</a>
+          <a href="/iskandar-puteri" class="btn btn-outline-dark" data-i18n="profile-btn-explore">Explore Properties</a>
+          <a href="/about-sam-tee" class="btn btn-outline-dark">Full Profile</a>
         </div>
         <div class="about-sam-social">
           <a href="https://www.youtube.com/@SamTeeJBProperty" target="_blank" rel="noopener" class="social-link">
@@ -480,10 +1091,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </section>
 
 <!-- ============ CTA ============ -->
-<section class="on-offwhite cta-section">
+<section class="on-white cta-section">
   <div class="wrap" style="text-align:center;">
     <div class="eyebrow reveal" style="justify-content:center; display:flex;" data-i18n="cta-eyebrow">Let's Talk</div>
-    <h2 class="section-title reveal" style="margin-top:8px;" data-i18n="cta-headline">Not sure where to start&mdash; Send me your situation.</h2>
+    <h2 class="section-title reveal" style="margin-top:8px;" data-i18n="cta-headline">Not sure where to start? Send me your situation.</h2>
     <p class="section-sub reveal" style="margin: 14px auto 32px; text-align:center;" data-i18n="cta-sub">A short WhatsApp message is enough &mdash; purpose, budget range, and timeline. I'll point you to the right district before we talk projects.</p>
     <a class="btn btn-gold reveal" href="https://wa.me/601156348518?text=Hi%20Sam%2C%20I%27d%20like%20to%20find%20out%20more%20about%20Johor%20property." target="_blank" rel="noopener" data-i18n="cta-btn">Chat with Sam on WhatsApp</a>
   </div>
@@ -508,8 +1119,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <h4 data-i18n="footer-guides">Guides</h4>
           <a href="/articles?topic=mm2h">MM2H</a>
           <a href="/articles?topic=js-sez">JS-SEZ</a>
-          <a href="/articles?topic=golf">Golf Communities</a>
-          <a href="/articles?topic=retirement">Retirement</a>
+          <a href="/mortgage-calculator">Mortgage Calculator</a>
+          <a href="/projects">All Projects</a>
         </div>
         <div class="footer-col">
           <h4 data-i18n="footer-contact">Contact</h4>
@@ -527,7 +1138,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </div>
     <div class="footer-bottom">
-      <span>&copy; The JB Residence. Sam Tee, Property Advisor. &middot; v2.5</span>
+      <span>&copy; The JB Residence. Sam Tee, Property Advisor.</span>
       <span>Johor Bahru, Malaysia</span>
     </div>
   </div>
@@ -562,8 +1173,814 @@ document.addEventListener('DOMContentLoaded', function () {
 </script>
 <script src="js/main.js?v=4.40"></script>
 <script>
-  renderFeaturedProjects(['forest-city-golf-villa', 'rf-princess-cove', 'summer-suites'], '#home-projects');
-  renderAllArticles('#home-articles', 3);
+(function () {
+  'use strict';
+
+  var finderState = {
+    district: 'all',
+    type: 'all',
+    budget: 'all',
+    includePor: false,
+    showAll: false
+  };
+  var activeKlTopic = 'start';
+  var cachedProjects = [];
+
+  var DISTRICT_INFO = {
+    all: {
+      en: {
+        title: 'Exploring All 3 Core Johor Bahru Districts',
+        desc: 'Pick JB Town for RTS/CIQ high-rises, Iskandar Puteri for guarded landed homes & Medini, or Forest City for SFZ / MM2H resort living.',
+        jumpLabel: 'Compare the 3 Districts ↓',
+        linkLabel: 'Browse All 20 Projects →',
+        linkHref: '/projects',
+        targetId: 'explore-districts'
+      },
+      zh: {
+        title: '正在浏览新山 3 大核心置业区',
+        desc: '新山市区主打 RTS / CIQ 高层公寓，依斯干达公主城主打有地洋房与 Medini，森林城市主打 SFZ / MM2H 与高尔夫度假生活。',
+        jumpLabel: '对比三大区域板块 ↓',
+        linkLabel: '查看全部 20 个项目 →',
+        linkHref: '/projects',
+        targetId: 'explore-districts'
+      }
+    },
+    'jb-town': {
+      en: {
+        title: 'Best Fit: Johor Bahru Town (RTS & CIQ Corridor)',
+        desc: 'Ideal for cross-border commuters, Causeway/RTS connectivity, urban convenience, and high-rise rental demand.',
+        jumpLabel: 'Jump to JB Town Overview ↓',
+        linkLabel: 'Open Full JB Town Guide →',
+        linkHref: '/jb-town',
+        targetId: 'district-jb-town'
+      },
+      zh: {
+        title: '推荐板块：新山市区（RTS 与 CIQ 关卡走廊）',
+        desc: '适合每日往返新加坡、重视步行到 RTS / CIQ 便利度、市区商业配套与公寓租赁需求的买家。',
+        jumpLabel: '跳到新山市区板块 ↓',
+        linkLabel: '进入新山市区完整指南 →',
+        linkHref: '/jb-town',
+        targetId: 'district-jb-town'
+      }
+    },
+    'iskandar-puteri': {
+      en: {
+        title: 'Best Fit: Iskandar Puteri (Second Link · Landed & Medini)',
+        desc: 'Ideal for families wanting guarded landed townships, international schools, quieter greenery, or Medini condo entry points.',
+        jumpLabel: 'Jump to Iskandar Puteri Overview ↓',
+        linkLabel: 'Open Iskandar Puteri Guide →',
+        linkHref: '/iskandar-puteri',
+        targetId: 'district-iskandar-puteri'
+      },
+      zh: {
+        title: '推荐板块：依斯干达公主城（第二通道 · 有地洋房与 Medini）',
+        desc: '适合重视围篱保安有地住宅、国际学校、宜居家庭环境，或寻找 Medini 灵活门槛公寓的买家。',
+        jumpLabel: '跳到依斯干达板块 ↓',
+        linkLabel: '进入依斯干达完整指南 →',
+        linkHref: '/iskandar-puteri',
+        targetId: 'district-iskandar-puteri'
+      }
+    },
+    'forest-city': {
+      en: {
+        title: 'Best Fit: Forest City (Special Financial Zone & MM2H)',
+        desc: 'Ideal for buyers exploring the SFZ MM2H track, golf-front villas, sea-view apartments, and quiet island resort living.',
+        jumpLabel: 'Jump to Forest City Overview ↓',
+        linkLabel: 'Open Forest City Guide →',
+        linkHref: '/forest-city',
+        targetId: 'district-forest-city'
+      },
+      zh: {
+        title: '推荐板块：森林城市（金融特区 SFZ 与 MM2H）',
+        desc: '适合考虑 SFZ 金融特区第二家园（MM2H）、高尔夫球场别墅或安静海岛度假式居住的买家。',
+        jumpLabel: '跳到森林城市板块 ↓',
+        linkLabel: '进入森林城市完整指南 →',
+        linkHref: '/forest-city',
+        targetId: 'district-forest-city'
+      }
+    }
+  };
+
+  var FINDER_GUIDES = {
+    all: [
+      {
+        href: '/articles/singaporean-buying-property-jb-guide',
+        img: '/img-r/photos/jb-town/jb-ciq-building-720.webp',
+        tag: ['Start Here', '必读入门'],
+        title: ['Singaporean Buying Property in JB: Rules, Costs & Best Areas', '新加坡人在新山买房：规则、费用与地区指南']
+      },
+      {
+        href: '/articles/rts-vs-second-link-singaporean-lifestyle',
+        img: '/img-r/photos/jb-town/RTS1-720.webp',
+        tag: ['Location Choice', '选区对比'],
+        title: ['RTS/CIQ vs Second Link: Which JB Lifestyle Fits You Better?', 'RTS/CIQ 还是第二通道？哪种新山生活方式更适合你']
+      },
+      {
+        href: '/articles/jb-condo-vs-landed-investment-2026',
+        img: '/img-r/photos/jb-town/jbseaview-720.webp',
+        tag: ['Strategy', '房型对比'],
+        title: ['JB Condo vs Landed: Which Makes More Sense in 2026?', '新山公寓 vs 有地房产：2026 年该怎么选？']
+      }
+    ],
+    'jb-town': [
+      {
+        href: '/articles/walk-to-ciq-vs-walk-to-rts-jb-condo',
+        img: '/img-r/photos/jb-town/RTS1-720.webp',
+        tag: ['Commute Guide', '通勤实测'],
+        title: ['Walk to CIQ vs Walk to RTS: What Is the Real Difference?', '走路去 CIQ vs 走路去 RTS：新山公寓真实差别']
+      },
+      {
+        href: '/articles/jb-elevated-art-rts-property-impact',
+        img: '/img-r/photos/jb-town/bukit-chagar-rts-station-render-720.webp',
+        tag: ['Infrastructure', '基建分析'],
+        title: ['JB Elevated ART & RTS Link: Which Areas Actually Benefit?', '新山高架智轨 e-ART 与 RTS：哪些区域真正受益？']
+      },
+      {
+        href: '/articles/aethera-residences-vs-ctc-skyone',
+        img: '/img-r/photos/aethera-residences/aethera-jb-town-rts-location-720.webp',
+        tag: ['Head-to-Head', '项目对比'],
+        title: ['Aethera Residences vs CTC SkyOne: Which RTS Condo Fits You?', 'Aethera vs CTC SkyOne：哪一个步行 RTS 公寓适合你？']
+      }
+    ],
+    'iskandar-puteri': [
+      {
+        href: '/articles/iskandar-puteri-landed-property-by-budget-2026',
+        img: '/img-r/photos/estuari/estuari-home-options-720.webp',
+        tag: ['Budget Breakdown', '预算指南'],
+        title: ['What Can RM 1M, RM 1.5M & RM 2M Buy in Iskandar Puteri?', 'RM 1M、1.5M 与 2M 在依斯干达能买什么有地房？']
+      },
+      {
+        href: '/articles/riveria-garden-vs-estuari-vs-the-kews-terrace',
+        img: '/img-r/photos/estuari/estuari-parkhomes-terrace-720.webp',
+        tag: ['New Terrace', '新排屋对比'],
+        title: ['Riveria Garden vs Estuari vs The Kews: New Terrace Compared', 'Riveria、Estuari 与 The Kews：三大新排屋对比']
+      },
+      {
+        href: '/articles/horizon-hills-vs-eco-botanic-vs-east-ledang',
+        img: '/img-r/photos/horizon-hills/hh-2-720.webp',
+        tag: ['Townships', '成熟社区'],
+        title: ['Horizon Hills vs Eco Botanic vs East Ledang: Which to Buy?', 'Horizon Hills、Eco Botanic、East Ledang 怎么选？']
+      }
+    ],
+    'iskandar-condo': [
+      {
+        href: '/articles/medini-condo-guide-2026',
+        img: '/img-r/photos/iskandar-puteri/legoland-720.webp',
+        tag: ['Medini Guide', 'Medini 指南'],
+        title: ['Medini Condo Guide 2026: Prices, Rental Demand & Who It Suits', 'Medini 公寓 2026 指南：价格、租金与适合人群']
+      },
+      {
+        href: '/articles/foreigner-buy-johor-property-below-rm1-million',
+        img: '/img-r/photos/jb-town/jb-bay-720.webp',
+        tag: ['Under RM 1M', '百万以下规则'],
+        title: ['Can Foreigners Buy Property Below RM 1 Million in Johor?', '外国人可以在新山买 RM 100 万以下的房产吗？']
+      },
+      {
+        href: '/articles/international-schools-iskandar-puteri-2026',
+        img: '/img-r/photos/eco-botanic/educity-720.webp',
+        tag: ['Schools', '国际学校'],
+        title: ['International Schools in Iskandar Puteri: Full Family Guide', '依斯干达公主城国际学校完整指南']
+      }
+    ],
+    'forest-city': [
+      {
+        href: '/articles/is-forest-city-worth-buying-2026',
+        img: '/img-r/photos/forest-city/fc-island-720.webp',
+        tag: ['Honest Review', '真实评估'],
+        title: ['Is Forest City Worth Buying in 2026? An Advisor’s Honest View', '2026 年森林城市值得买吗？本地顾问的真实分析']
+      },
+      {
+        href: '/articles/forest-city-mm2h-sfz-guide',
+        img: '/img-r/photos/forest-city/sfz-mm2h-sunset-aerial-720.webp',
+        tag: ['SFZ · MM2H', '金融特区'],
+        title: ['Forest City SFZ MM2H: What Property Buyers Should Know', '森林城市 SFZ MM2H：买房申请第二家园须知']
+      },
+      {
+        href: '/articles/forest-city-golf-villa-guide',
+        img: '/img-r/photos/villa-garden-exterior-720.webp',
+        tag: ['Golf Villa', '高尔夫别墅'],
+        title: ['Forest City Golf Villa: What You Get & Who It Actually Suits', '森林城市高尔夫别墅实拍与适合人群分析']
+      }
+    ]
+  };
+
+  var KL_TOPICS = {
+    start: [
+      {
+        href: '/articles/singaporean-buying-property-jb-guide',
+        img: '/img-r/photos/jb-town/jb-ciq-building-720.webp',
+        tag: ['Foreign & SG Rules', '新加坡人必读'],
+        title: ['Singaporean Buying Property in JB: Rules, Costs & Best Areas', '新加坡人在新山买房：规则、费用与地区指南'],
+        summary: ['Johor’s RM 1M guideline (except Medini), under-RM 1M routes, 8% MOT & 3% state levy, HDB basics, and best districts.', '涵盖柔佛 RM 100 万门槛（Medini 除外）、百万以下路线、8% 印花税与 3% 州税及选区思路。']
+      },
+      {
+        href: '/articles/foreign-buyer-costs-johor-property-2026',
+        img: '/img-r/photos/articles/foreign-buyer-checklist-720.webp',
+        tag: ['Buying Costs', '置业成本'],
+        title: ['Foreign Buyer Costs in Johor: 8% MOT Duty & 3% State Levy', '外国人柔佛买房成本：8% MOT 印花税与 3% 州政府征费'],
+        summary: ['Clear breakdown of the two main government charges beyond the purchase price, with a practical RM 1M example.', '清晰拆解房价之外的两大公开政府费用，配合 RM 100 万实例说明。']
+      },
+      {
+        href: '/articles/foreigner-buy-johor-property-below-rm1-million',
+        img: '/img-r/photos/jb-town/jb-bay-720.webp',
+        tag: ['Under RM 1M', '百万以下'],
+        title: ['Can Foreigners Buy Property Below RM 1 Million in JB?', '外国人可以在新山买 RM 100 万以下的房产吗？'],
+        summary: ['Three legal routes: state-approved new projects, Medini, and Forest City — plus what to verify before booking.', '三种合规路线：获批新盘、Medini 与森林城市，以及下订前必须核实的重点。']
+      },
+      {
+        href: '/articles/foreigner-housing-loan-malaysia',
+        img: '/img-r/photos/articles/foreigner-housing-loan-720.webp',
+        tag: ['Financing', '房贷指南'],
+        title: ['Can Foreigners Get a Housing Loan in Malaysia?', '外国人可以在马来西亚申请房贷吗？'],
+        summary: ['How Malaysian banks assess Singapore income vs overseas income, indicative margins, documents, and fund transfers.', '解析马来西亚银行如何评估新加坡及海外收入、贷款参考比例与准备文件。']
+      }
+    ],
+    rts: [
+      {
+        href: '/articles/jb-elevated-art-rts-property-impact',
+        img: '/img-r/photos/jb-town/bukit-chagar-rts-station-render-720.webp',
+        tag: ['RTS & e-ART', '捷运与智轨'],
+        title: ['JB Elevated ART & RTS Link: Which Areas Actually Benefit?', '新山高架智轨 e-ART 与 RTS 捷运：哪些区域真正受益？'],
+        summary: ['How the approved RM 10B feeder network connects into Bukit Chagar RTS and separates real transit hubs from hype.', '分析 100 亿令吉 e-ART 接驳网如何连接武吉查卡 RTS，分清真正受益区与炒作区。']
+      },
+      {
+        href: '/articles/walk-to-ciq-vs-walk-to-rts-jb-condo',
+        img: '/img-r/photos/jb-town/RTS1-720.webp',
+        tag: ['Commute Comparison', '通勤对比'],
+        title: ['Walk to CIQ vs Walk to RTS: What Is the Difference?', '走路去 CIQ vs 走路去 RTS：新山买家该怎么比？'],
+        summary: ['Compare bus vs RTS travel routines, covered linkways, and R&F Princess Cove, Aethera Residences, and CTC SkyOne.', '比较巴士与 RTS 日常通勤、有盖连桥，以及 R&F、Aethera 与 SkyOne 的差别。']
+      },
+      {
+        href: '/articles/rf-princess-cove-phase-3-good-buy',
+        img: '/img-r/photos/jb-town/jb-rnf-night-720.webp',
+        tag: ['Project Review', '项目评测'],
+        title: ['R&F Princess Cove Phase 3: Who Should Buy & Who Should Not', 'R&F 公主湾第 3 期：谁该买，谁不该买？'],
+        summary: ['An honest look at JB Town’s best-known waterfront high-rise — layouts, density, CIQ route, and real trade-offs.', '诚实拆解新山市区最知名海景高层：户型、密度、关卡步行路线与真实取舍。']
+      },
+      {
+        href: '/articles/rts-vs-second-link-singaporean-lifestyle',
+        img: '/img-r/photos/jb-town/jb-to-sg-720.webp',
+        tag: ['Lifestyle Fit', '生活方式'],
+        title: ['RTS/CIQ Homes vs Second Link: Which Fits Your Routine?', 'RTS/CIQ 公寓还是第二通道有地？按日常习惯选'],
+        summary: ['Why transit-first buyers lean toward RTS/CIQ condos while car-first families prefer Iskandar Puteri landed homes.', '从通勤、空间与日常生活角度，对比市区高层与第二通道有地住宅。']
+      }
+    ],
+    landed: [
+      {
+        href: '/articles/iskandar-puteri-landed-property-by-budget-2026',
+        img: '/img-r/photos/estuari/estuari-home-options-720.webp',
+        tag: ['By Budget', '按预算选房'],
+        title: ['What Can RM 1M, RM 1.5M & RM 2M Buy in Iskandar Puteri?', 'RM 1M、RM 1.5M 与 RM 2M 在依斯干达能买什么？'],
+        summary: ['Practical breakdown of terrace, cluster, and Semi-D choices across three real budget bands.', '按三个真实预算档位，拆解排屋、田字屋与半独立洋房的取舍。']
+      },
+      {
+        href: '/articles/riveria-garden-vs-estuari-vs-the-kews-terrace',
+        img: '/img-r/photos/estuari/estuari-parkhomes-terrace-720.webp',
+        tag: ['New Launches', '新盘横评'],
+        title: ['Riveria Garden vs Estuari vs The Kews: New Terrace Compared', 'Riveria Garden、Estuari 与 The Kews 排屋横评'],
+        summary: ['Side-by-side comparison of land size, layout, density, title, clubhouse, and daily convenience.', '从土地面积、户型、密度、地契、会所与日常便利并排比较三大新盘。']
+      },
+      {
+        href: '/articles/horizon-hills-vs-eco-botanic-vs-east-ledang',
+        img: '/img-r/photos/horizon-hills/hh-2-720.webp',
+        tag: ['Townships', '成熟镇区'],
+        title: ['Horizon Hills vs Eco Botanic vs East Ledang: Which to Buy?', 'Horizon Hills vs Eco Botanic vs East Ledang 怎么选？'],
+        summary: ['How Iskandar Puteri’s three benchmark townships differ on golf lifestyle, commercial vibrancy, and home sizing.', '比较依斯干达三大标杆社区的高尔夫氛围、商业便利度与屋型格局。']
+      },
+      {
+        href: '/articles/international-schools-iskandar-puteri-2026',
+        img: '/img-r/photos/eco-botanic/educity-720.webp',
+        tag: ['Family & Schools', '国际学校'],
+        title: ['International Schools in Iskandar Puteri: Full Guide', '依斯干达公主城国际学校完整指南'],
+        summary: ['Marlborough College, Raffles American, Sunway International & EduCity — and which residential estates sit closest.', '梳理 Marlborough、Raffles、Sunway 等国际学校及最方便接送的住宅社区。']
+      }
+    ],
+    'forest-city': [
+      {
+        href: '/articles/is-forest-city-worth-buying-2026',
+        img: '/img-r/photos/forest-city/fc-island-720.webp',
+        tag: ['Honest Assessment', '真实评估'],
+        title: ['Is Forest City Worth Buying in 2026? Honest Assessment', '2026 年森林城市值得买吗？真实评估'],
+        summary: ['Which buyer profiles genuinely find value in Forest City today, and three essential checks before choosing a unit.', '分析哪类买家真正在森林城市找到价值，以及选单位前必做的三项核实。']
+      },
+      {
+        href: '/articles/forest-city-mm2h-sfz-guide',
+        img: '/img-r/photos/forest-city/sfz-mm2h-sunset-aerial-720.webp',
+        tag: ['SFZ · MM2H', '金融特区 MM2H'],
+        title: ['Forest City SFZ MM2H: What Property Buyers Should Know', '森林城市 SFZ MM2H：买家须知'],
+        summary: ['Core SFZ MM2H requirements, High-Rise vs Golf Villa differences, and key checks before linking a home purchase.', '详解 SFZ 通道要求、高层公寓与高尔夫别墅差别及买房联动要点。']
+      },
+      {
+        href: '/articles/forest-city-golf-villa-guide',
+        img: '/img-r/photos/villa-garden-exterior-720.webp',
+        tag: ['Golf Villa', '实拍解析'],
+        title: ['Forest City Golf Villa: What You Get & Who It Suits', '森林城市高尔夫别墅：真实配置与适合人群'],
+        summary: ['Real site-visit walkthrough of private garden, rooftop terrace, golf views, and resort membership details.', '实地探访实拍：私人花园、天台露台、球场景观与球会会籍详情。']
+      },
+      {
+        href: '/articles/mm2h-malaysia-2026-complete-guide',
+        img: '/img-r/photos/forest-city/sfz-mm2h-garden-720.webp',
+        tag: ['Visa Programme', '第二家园总览'],
+        title: ['MM2H Malaysia Complete Guide: Silver, Gold, Platinum & SFZ', '马来西亚 MM2H 完整指南：白银、黄金、白金与 SFZ'],
+        summary: ['Compare deposit tiers, property purchase rules, the 90-day stay requirement, and which track fits your plan.', '对比各等级定存、购房门槛、居住天数要求，找到适合你的申请通道。']
+      }
+    ],
+    compare: [
+      {
+        href: '/articles/aethera-residences-vs-ctc-skyone',
+        img: '/img-r/photos/aethera-residences/aethera-jb-town-rts-location-720.webp',
+        tag: ['RTS Condos', 'RTS 公寓对比'],
+        title: ['Aethera Residences vs CTC SkyOne: Which RTS Condo Fits You?', 'Aethera vs CTC SkyOne：哪一个步行 RTS 公寓适合你？'],
+        summary: ['Compare covered RTS linkways, tower density, own-stay vs multi-key layouts, and surrounding retail.', '从拟建有盖步道、项目密度、自住与多钥匙户型及周边配套全面对比。']
+      },
+      {
+        href: '/articles/sunway-city-vs-horizon-hills-vs-eco-botanic',
+        img: '/img-r/photos/sunway-iskandar/sunway-town-720.webp',
+        tag: ['Landed Townships', '三大城镇对比'],
+        title: ['Sunway City vs Horizon Hills vs Eco Botanic: Compared', '阳光城 vs Horizon Hills vs Eco Botanic 深度对比'],
+        summary: ['Tenure, international schools, developer models, maturity, and which family profile each township suits best.', '对比地契、学校、发展商规划、社区成熟度及各自最适合的家庭类型。']
+      },
+      {
+        href: '/articles/second-link-sunway-city-vs-forest-city',
+        img: '/img-r/photos/sunway-iskandar/sunway-second-link-720.webp',
+        tag: ['Second Link', '第二通道对比'],
+        title: ['Buying Near the Second Link: Sunway City vs Forest City', '第二通道附近置业：阳光城 vs 森林城市'],
+        summary: ['Two major Second Link masterplans compared on daily convenience, SFZ incentives, schools, and community maturity.', '对比两大第二通道大盘的日常生活便利、SFZ 政策、学校与社区氛围。']
+      },
+      {
+        href: '/articles/jb-condo-vs-landed-investment-2026',
+        img: '/img-r/photos/jb-town/jbseaview-720.webp',
+        tag: ['Investment Logic', '投资逻辑'],
+        title: ['JB Condo vs Landed: Which Is the Better Investment?', '新山公寓 vs 有地房产：哪个投资逻辑更稳？'],
+        summary: ['Honest breakdown of rental yield, capital growth, resale liquidity, holding costs, and tenant profiles.', '诚实分析租金回报、长期增值、转手流动性、持有成本与租客来源。']
+      }
+    ],
+    lifestyle: [
+      {
+        href: '/articles/can-singaporeans-retire-in-johor-bahru',
+        img: '/img-r/photos/jb-town/jb-to-sg-720.webp',
+        tag: ['Retirement', '退休规划'],
+        title: ['Can Singaporeans Retire in Johor Bahru? Practical Guide', '新加坡人适合在新山退休吗？实用指南'],
+        summary: ['Healthcare access, living costs, residency pathways, driving vs transit, and which JB districts suit retirees.', '从医疗、生活开销、签证居留、出行方式出发，看哪些区域真正适合退休。']
+      },
+      {
+        href: '/articles/malaysian-working-singapore-buy-jb-town-or-iskandar-puteri',
+        img: '/img-r/photos/jb-town/rts-link-train-720.webp',
+        tag: ['SG Income Buyers', '马劳置业'],
+        title: ['Malaysian Working in Singapore: JB Town or Iskandar Puteri?', '在新加坡工作的马来西亚人：买新山市区还是依斯干达？'],
+        summary: ['A clear decision framework based on your checkpoint, work hours, family stage, and SGD income advantage.', '根据过关口岸、通勤节奏、家庭阶段与新币收入优势，给出清晰选区框架。']
+      },
+      {
+        href: '/articles/js-sez-johor-singapore-special-economic-zone-property-guide',
+        img: '/img-r/photos/horizon-hills/hh-2-720.webp',
+        tag: ['JS-SEZ Policy', '柔新经济特区'],
+        title: ['JS-SEZ Complete Guide: What It Means for JB Property', 'JS-SEZ 柔新特别经济区完整指南：对新山房市意味着什么'],
+        summary: ['Approved zones, tax incentives, corporate spillover, and how to separate real long-term catalysts from short-term hype.', '读懂特区范围、税务优惠与企业进驻逻辑，区分长期基本面与短期炒作。']
+      },
+      {
+        href: '/articles/verify-property-agent-malaysia',
+        img: '/img-r/photos/articles/verify-property-agent-720.webp',
+        tag: ['Buyer Protection', '防坑指南'],
+        title: ['How to Verify a Registered Property Agent in Malaysia', '如何核实马来西亚正规注册房产中介（REN）'],
+        summary: ['Five quick steps to check a REN tag, mobile number, and registered agency using the official LPPEH directory.', '五个实用步骤教你在 LPPEH 官方名录核对中介 REN 号码与所属公司。']
+      }
+    ]
+  };
+
+  function isZh() {
+    return (typeof _currentLang !== 'undefined' && _currentLang === 'zh');
+  }
+
+  function parseStartPrice(fromStr) {
+    if (!fromStr) return null;
+    var s = String(fromStr).toUpperCase().replace(/,/g, '').trim();
+    var m = s.match(/([0-9.]+)\s*([MK])?/);
+    if (!m) return null;
+    var n = parseFloat(m[1]);
+    if (isNaN(n)) return null;
+    if (m[2] === 'M') return n * 1000000;
+    if (m[2] === 'K') return n * 1000;
+    return n;
+  }
+
+  function matchesDistrict(p, dist) {
+    if (dist === 'all') return true;
+    if (dist === 'jb-town') return (p.area === 'JB Town' || p.area === 'Other JB Areas');
+    if (dist === 'iskandar-puteri') return (p.area === 'Iskandar Puteri');
+    if (dist === 'forest-city') return (p.area === 'Forest City');
+    return true;
+  }
+
+  function matchesBudget(price, budget) {
+    if (budget === 'all') return true;
+    if (price === null) return finderState.includePor;
+    if (budget === 'under-1m') return price < 1000000;
+    if (budget === '1m-1.5m') return price >= 1000000 && price <= 1500000;
+    if (budget === 'above-1.5m') return price >= 1500000;
+    return true;
+  }
+
+  function updateStaticI18n() {
+    var zh = isZh();
+    var set = function (id, en, z) {
+      var el = document.getElementById(id);
+      if (el) el.textContent = zh ? z : en;
+    };
+    set('htb-m-guides', 'Independent Buyer Guides', '篇独立置业深度指南');
+    set('htb-m-projects', 'JB Project Breakdowns', '个新山项目完整解析');
+    set('htb-m-districts', 'Core Johor Districts', '大核心置业区域');
+    set('htb-btn-finder', 'Find My JB Project ↓', '帮我筛选新山项目 ↓');
+    set('htb-btn-calc', 'JB Mortgage Calculator →', '新山房贷计算器 →');
+
+    set('hf-eyebrow', 'Interactive Property & Guide Finder', '互动选房与指南引导');
+    set('hf-title', 'Start here: pick your district, home type & budget.', '从这里开始：选地区、房型和预算，立刻看适合你的项目。');
+    set('hf-sub', 'Narrow down matching Johor Bahru projects and the exact buyer guides worth reading first — before you spend weeks searching.', '一步筛选匹配的新山项目，并同步推荐最值得先读的置业指南，省下几周摸索时间。');
+    set('hf-all-btn', 'View all 20 projects', '查看全部 20 个项目');
+    set('hf-lbl-district', '1. District', '1. 选择地区');
+    set('hf-lbl-type', '2. Home Type', '2. 选择房型');
+    set('hf-lbl-budget', '3. Starting Price', '3. 预算范围');
+    set('hf-guides-title', 'Recommended Guides to Read First', '针对你选择的必读置业指南');
+    set('hf-guides-more', 'Explore all 78+ guides ↓', '浏览全部 78+ 篇指南 ↓');
+    set('hf-act-title', 'Want exact unit availability & current developer packages?', '想了解最新在售单位、实价与发展商配套？');
+    set('hf-act-sub', 'Send your chosen criteria to Sam on WhatsApp, or run your loan numbers first.', '把你刚才选的条件直接发给 Sam，或先用计算器估算月供。');
+    set('hf-act-calc', 'Estimate Monthly Loan →', '先算房贷月供 →');
+
+    set('kl-eyebrow', 'Buyer’s Knowledge Library · 78+ Guides', '买家知识库 · 78+ 篇深度指南');
+    set('kl-headline', 'Read the real ground truth before you book a unit.', '下订前，先把新山买房的真实门道读透。');
+    set('kl-sub', 'Pick a topic below to open practical guides written for buyers — covering foreign rules, real buying costs, RTS vs Second Link, township comparisons, and MM2H.', '点选下方主题直接开始看指南——涵盖外国人买房规则、真实成本、RTS 与第二通道对比、热门社区横评与 MM2H。');
+    set('kl-footer-btn', 'Browse Full Article Library →', '查看全部 78+ 篇文章 →');
+
+    var fn = document.getElementById('hf-foreign-note');
+    if (fn) {
+      fn.innerHTML = zh
+        ? '<span>新加坡或外国买家？选盘前建议先读柔佛 RM 100 万门槛、8% 印花税与州税规则：<a href="/articles/singaporean-buying-property-jb-guide">新加坡人买房指南</a> &middot; <a href="/articles/foreigner-buy-johor-property-below-rm1-million">百万以下买房规则</a></span>'
+        : '<span>Buying as a Singaporean or foreigner? Check Johor’s RM 1M rules, 8% MOT &amp; state levy before shortlisting: <a href="/articles/singaporean-buying-property-jb-guide">Singaporean Buying Guide</a> &middot; <a href="/articles/foreigner-buy-johor-property-below-rm1-million">Below RM 1M Rules</a></span>';
+    }
+    var klFoot = document.getElementById('kl-footer-copy');
+    if (klFoot) {
+      klFoot.innerHTML = zh
+        ? '以上只是精选入口——网站共收录 <strong>78+ 篇新山置业独立深度指南</strong>，由 Sam Tee 持续更新。'
+        : 'Showing curated highlights from <strong>78+ independent Johor Bahru property articles</strong> written by Sam Tee.';
+    }
+
+    var pillText = {
+      district: {
+        all: ['All JB (20)', '全部新山 (20)'],
+        'jb-town': ['JB Town · RTS / CIQ (10)', '新山市区 · RTS / CIQ (10)'],
+        'iskandar-puteri': ['Iskandar Puteri · Landed & Medini (8)', '依斯干达公主城 · 有地与 Medini (8)'],
+        'forest-city': ['Forest City · SFZ / MM2H (2)', '森林城市 · SFZ / MM2H (2)']
+      },
+      type: {
+        all: ['All Types', '全部房型'],
+        condo: ['Condo / Serviced Suite', '公寓 / 服务式公寓'],
+        landed: ['Landed / Villa', '有地住宅 / 别墅']
+      },
+      budget: {
+        all: ['Any Budget', '不限预算'],
+        'under-1m': ['Under RM 1M', 'RM 100 万以下'],
+        '1m-1.5m': ['RM 1M – RM 1.5M', 'RM 100 万 – 150 万'],
+        'above-1.5m': ['RM 1.5M+', 'RM 150 万以上']
+      }
+    };
+    document.querySelectorAll('#hf-district-pills .hf-pill').forEach(function (b) {
+      var p = pillText.district[b.dataset.district];
+      if (p) b.textContent = zh ? p[1] : p[0];
+    });
+    document.querySelectorAll('#hf-type-pills .hf-pill').forEach(function (b) {
+      var p = pillText.type[b.dataset.type];
+      if (p) b.textContent = zh ? p[1] : p[0];
+    });
+    document.querySelectorAll('#hf-budget-pills .hf-pill').forEach(function (b) {
+      var p = pillText.budget[b.dataset.budget];
+      if (p) b.textContent = zh ? p[1] : p[0];
+    });
+
+    var klTabLabels = {
+      start: ['Start Here · Foreign & SG Buyers', '入门必读 · 外国与新加坡买家'],
+      rts: ['RTS Link & JB Town', 'RTS 捷运与新山市区'],
+      landed: ['Iskandar Puteri & Landed', '依斯干达与有地住宅'],
+      'forest-city': ['Forest City & MM2H', '森林城市与 MM2H'],
+      compare: ['Project & Area Comparisons', '热门项目与区域横评'],
+      lifestyle: ['Retirement & Malaysians in SG', '退休与马劳置业']
+    };
+    document.querySelectorAll('#kl-tabs .kl-tab').forEach(function (b) {
+      var p = klTabLabels[b.dataset.topic];
+      if (p) b.textContent = zh ? p[1] : p[0];
+    });
+
+    document.querySelectorAll('.dist-link-filter').forEach(function (b) {
+      b.textContent = zh ? '筛选该区项目 ↑' : 'Filter Projects ↑';
+    });
+
+    set('dist-jbt-badge', 'RTS & CIQ Corridor', 'RTS 与 CIQ 关卡走廊');
+    set('dist-jbt-title', 'Johor Bahru Town', '新山市区');
+    set('dist-jbt-desc', 'City-centre high-rises near Bukit Chagar RTS and CIQ, waterfront towers, and strong cross-border commuter demand.', '靠近武吉查卡 RTS 与 CIQ 关卡的市区高层公寓、海滨住宅与强劲跨堤通勤租赁需求。');
+    set('dist-jbt-link', 'Explore JB Town →', '探索新山市区 →');
+
+    set('dist-ip-badge', 'Second Link · Core Focus', '第二通道 · 核心重点');
+    set('dist-ip-title', 'Iskandar Puteri', '依斯干达公主城');
+    set('dist-ip-desc', 'Horizon Hills, Eco Botanic, Wawari, Sunway City & Medini — guarded landed family homes, international schools, and value condos.', 'Horizon Hills、Eco Botanic、Wawari、阳光城与 Medini——围篱保安有地住宅、国际学校及高性价比公寓。');
+    set('dist-ip-link', 'Explore Iskandar Puteri →', '探索依斯干达 →');
+
+    set('dist-fc-badge', 'Special Financial Zone', '特别金融区 SFZ');
+    set('dist-fc-title', 'Forest City', '森林城市');
+    set('dist-fc-desc', 'Special Financial Zone with dedicated SFZ MM2H track, two internationally ranked golf courses, and duty-free island living.', '享专属 SFZ MM2H 第二家园通道、两座国际排名高尔夫球场与免税海岛度假生活方式。');
+    set('dist-fc-link', 'Explore Forest City →', '探索森林城市 →');
+  }
+
+  function renderFinderGuides() {
+    var zh = isZh();
+    var key = finderState.district;
+    if (key === 'iskandar-puteri' && finderState.type === 'condo') key = 'iskandar-condo';
+    var items = FINDER_GUIDES[key] || FINDER_GUIDES.all;
+    var grid = document.getElementById('hf-guides-grid');
+    if (!grid) return;
+    grid.innerHTML = items.map(function (g) {
+      return '<a href="' + g.href + '" class="hf-guide-item">' +
+        '<img src="' + g.img + '" alt="" width="68" height="68" loading="lazy" decoding="async">' +
+        '<div>' +
+          '<span class="hf-guide-tag">' + (zh ? g.tag[1] : g.tag[0]) + '</span>' +
+          '<span class="hf-guide-title">' + (zh ? g.title[1] : g.title[0]) + '</span>' +
+        '</div>' +
+      '</a>';
+    }).join('');
+  }
+
+  function renderFinder() {
+    var zh = isZh();
+    var lang = zh ? 'zh' : 'en';
+    var dInfo = DISTRICT_INFO[finderState.district][lang];
+    document.getElementById('hf-db-title').textContent = dInfo.title;
+    document.getElementById('hf-db-desc').textContent = dInfo.desc;
+    var jumpBtn = document.getElementById('hf-jump-district');
+    jumpBtn.textContent = dInfo.jumpLabel;
+    jumpBtn.setAttribute('data-jump-target', dInfo.targetId);
+    var areaLink = document.getElementById('hf-area-link');
+    areaLink.textContent = dInfo.linkLabel;
+    areaLink.setAttribute('href', dInfo.linkHref);
+
+    // Filter projects
+    var basePool = cachedProjects.filter(function (p) {
+      if (!matchesDistrict(p, finderState.district)) return false;
+      var meta = (typeof CARD_META !== 'undefined' && CARD_META[p.slug]) ? CARD_META[p.slug] : {};
+      if (finderState.type !== 'all' && meta.type !== finderState.type) return false;
+      return true;
+    });
+
+    var porHiddenCount = 0;
+    var matched = basePool.filter(function (p) {
+      var meta = (typeof CARD_META !== 'undefined' && CARD_META[p.slug]) ? CARD_META[p.slug] : {};
+      var price = parseStartPrice(meta.from);
+      if (price === null && finderState.budget !== 'all' && !finderState.includePor) {
+        porHiddenCount++;
+        return false;
+      }
+      return matchesBudget(price, finderState.budget);
+    });
+
+    // Prioritize featured diversity when "all" is active
+    var displayList = finderState.showAll ? matched : matched.slice(0, 6);
+    var grid = document.getElementById('home-projects');
+    var countEl = document.getElementById('hf-results-count');
+    var porEl = document.getElementById('hf-por-note');
+    var moreWrap = document.getElementById('hf-more-wrap');
+
+    if (matched.length === 0) {
+      countEl.innerHTML = zh ? '当前筛选下有 <strong>0</strong> 个公开起步价项目' : '<strong>0</strong> projects with published starting prices in this exact range';
+      var extraBtn = porHiddenCount > 0
+        ? '<button type="button" class="hf-mini-btn" id="hf-show-por-empty">' + (zh ? ('查看 ' + porHiddenCount + ' 个询价项目') : ('Show ' + porHiddenCount + ' price-on-request projects')) + '</button>'
+        : '';
+      grid.innerHTML = '<div class="hf-empty" style="grid-column:1/-1;">' +
+        '<p>' + (zh ? '这个组合目前没有列出公开起步价的新盘（部分高端或市区项目为询价制，二手豪宅如 Horizon Hills / Eco Botanic 也可由 Sam 帮你配对）。' : 'No listed new launch has a published starting price in this exact bracket — some city launches are price-on-request, and established resale homes (Horizon Hills / Eco Botanic) are also available via Sam.') + '</p>' +
+        '<div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">' +
+          extraBtn +
+          '<button type="button" class="hf-mini-btn secondary" id="hf-reset-btn">' + (zh ? '重置筛选条件' : 'Reset filters') + '</button>' +
+        '</div>' +
+      '</div>';
+      moreWrap.innerHTML = '';
+      var resetBtn = document.getElementById('hf-reset-btn');
+      if (resetBtn) resetBtn.addEventListener('click', function () {
+        finderState.district = 'all';
+        finderState.type = 'all';
+        finderState.budget = 'all';
+        finderState.includePor = false;
+        finderState.showAll = false;
+        syncFinderPills();
+        renderFinder();
+      });
+      var showPorEmpty = document.getElementById('hf-show-por-empty');
+      if (showPorEmpty) showPorEmpty.addEventListener('click', function () {
+        finderState.includePor = true;
+        renderFinder();
+      });
+    } else {
+      countEl.innerHTML = zh
+        ? ('显示 <strong>' + displayList.length + '</strong> / 共 <strong>' + matched.length + '</strong> 个匹配项目')
+        : ('Showing <strong>' + displayList.length + '</strong> of <strong>' + matched.length + '</strong> matching projects');
+      grid.innerHTML = displayList.map(function (p) { return projectCardHtmlExtended(p); }).join('');
+      if (typeof initReveal === 'function') initReveal();
+      grid.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+
+      if (matched.length > 6) {
+        moreWrap.innerHTML = '<button type="button" class="btn btn-outline-dark" id="hf-toggle-more">' +
+          (finderState.showAll
+            ? (zh ? '收起部分项目 ↑' : 'Show fewer projects ↑')
+            : (zh ? ('展开全部 ' + matched.length + ' 个匹配项目 ↓') : ('Show all ' + matched.length + ' matching projects ↓'))) +
+          '</button>';
+        document.getElementById('hf-toggle-more').addEventListener('click', function () {
+          finderState.showAll = !finderState.showAll;
+          renderFinder();
+        });
+      } else {
+        moreWrap.innerHTML = '';
+      }
+    }
+
+    if (porHiddenCount > 0 && matched.length > 0) {
+      porEl.style.display = 'inline-flex';
+      porEl.innerHTML = zh
+        ? ('另有 ' + porHiddenCount + ' 个询价项目未按预算过滤 &middot; <button type="button" id="hf-show-por">一并显示</button>')
+        : ('+ ' + porHiddenCount + ' price-on-request launches &middot; <button type="button" id="hf-show-por">Show them too</button>');
+      document.getElementById('hf-show-por').addEventListener('click', function () {
+        finderState.includePor = true;
+        renderFinder();
+      });
+    } else {
+      porEl.style.display = 'none';
+    }
+
+    // Update dynamic WhatsApp link with user's exact selection
+    var distNames = { all: 'All JB', 'jb-town': 'JB Town (RTS/CIQ)', 'iskandar-puteri': 'Iskandar Puteri', 'forest-city': 'Forest City' };
+    var typeNames = { all: 'Any type', condo: 'Condo / Serviced Suite', landed: 'Landed / Villa' };
+    var budgetNames = { all: 'Any budget', 'under-1m': 'Under RM 1M', '1m-1.5m': 'RM 1M - RM 1.5M', 'above-1.5m': 'RM 1.5M+' };
+    var waMsg = 'Hi Sam, I used your homepage finder: District: ' + distNames[finderState.district] +
+      ', Type: ' + typeNames[finderState.type] +
+      ', Budget: ' + budgetNames[finderState.budget] +
+      '. Could you suggest 2-3 suitable JB options and share current developer packages?';
+    var waBtn = document.getElementById('hf-act-wa');
+    if (waBtn) {
+      waBtn.href = 'https://wa.me/601156348518?text=' + encodeURIComponent(waMsg);
+      waBtn.textContent = zh ? '把筛选条件发给 Sam (WhatsApp) →' : 'WhatsApp Sam With This Selection →';
+    }
+
+    renderFinderGuides();
+  }
+
+  function syncFinderPills() {
+    document.querySelectorAll('#hf-district-pills .hf-pill').forEach(function (b) {
+      b.classList.toggle('active', b.dataset.district === finderState.district);
+    });
+    document.querySelectorAll('#hf-type-pills .hf-pill').forEach(function (b) {
+      b.classList.toggle('active', b.dataset.type === finderState.type);
+    });
+    document.querySelectorAll('#hf-budget-pills .hf-pill').forEach(function (b) {
+      b.classList.toggle('active', b.dataset.budget === finderState.budget);
+    });
+  }
+
+  function renderKnowledgeLibrary() {
+    var zh = isZh();
+    var items = KL_TOPICS[activeKlTopic] || KL_TOPICS.start;
+    var grid = document.getElementById('kl-grid');
+    if (!grid) return;
+    grid.innerHTML = items.map(function (a) {
+      return '<a href="' + a.href + '" class="kl-card">' +
+        '<img class="kl-thumb" src="' + a.img + '" alt="" loading="lazy" decoding="async">' +
+        '<div class="kl-card-body">' +
+          '<div>' +
+            '<div class="kl-tag">' + (zh ? a.tag[1] : a.tag[0]) + '</div>' +
+            '<h3 class="kl-title">' + (zh ? a.title[1] : a.title[0]) + '</h3>' +
+            '<p class="kl-summary">' + (zh ? a.summary[1] : a.summary[0]) + '</p>' +
+          '</div>' +
+          '<span class="kl-cta">' + (zh ? '阅读完整指南 →' : 'Read guide →') + '</span>' +
+        '</div>' +
+      '</a>';
+    }).join('');
+  }
+
+  function bindEvents() {
+    document.querySelectorAll('#hf-district-pills .hf-pill').forEach(function (b) {
+      b.addEventListener('click', function () {
+        finderState.district = b.dataset.district;
+        finderState.showAll = false;
+        finderState.includePor = false;
+        syncFinderPills();
+        renderFinder();
+      });
+    });
+    document.querySelectorAll('#hf-type-pills .hf-pill').forEach(function (b) {
+      b.addEventListener('click', function () {
+        finderState.type = b.dataset.type;
+        finderState.showAll = false;
+        finderState.includePor = false;
+        syncFinderPills();
+        renderFinder();
+      });
+    });
+    document.querySelectorAll('#hf-budget-pills .hf-pill').forEach(function (b) {
+      b.addEventListener('click', function () {
+        finderState.budget = b.dataset.budget;
+        finderState.showAll = false;
+        finderState.includePor = false;
+        syncFinderPills();
+        renderFinder();
+      });
+    });
+
+    // Jump to matching district card and highlight it
+    var jumpBtn = document.getElementById('hf-jump-district');
+    if (jumpBtn) {
+      jumpBtn.addEventListener('click', function () {
+        var tid = jumpBtn.getAttribute('data-jump-target') || 'explore-districts';
+        var el = document.getElementById(tid);
+        if (!el) return;
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (el.classList.contains('dist-card')) {
+          document.querySelectorAll('.dist-card.is-highlighted').forEach(function (c) { c.classList.remove('is-highlighted'); });
+          el.classList.add('is-highlighted');
+          setTimeout(function () { el.classList.remove('is-highlighted'); }, 2600);
+        }
+      });
+    }
+
+    // Reverse link: clicking "Filter Projects ↑" on any district card jumps to finder with that district selected
+    document.querySelectorAll('.dist-link-filter').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        finderState.district = btn.getAttribute('data-pick-district') || 'all';
+        finderState.type = 'all';
+        finderState.budget = 'all';
+        finderState.includePor = false;
+        finderState.showAll = false;
+        syncFinderPills();
+        renderFinder();
+        var finderEl = document.getElementById('jb-finder');
+        if (finderEl) finderEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    // Knowledge Library tabs
+    document.querySelectorAll('#kl-tabs .kl-tab').forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        activeKlTopic = tab.dataset.topic;
+        document.querySelectorAll('#kl-tabs .kl-tab').forEach(function (t) {
+          var active = (t === tab);
+          t.classList.toggle('active', active);
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        renderKnowledgeLibrary();
+      });
+    });
+
+    // Re-render interactive sections on language switch
+    var langBtn = document.querySelector('.lang-toggle');
+    if (langBtn) {
+      langBtn.addEventListener('click', function () {
+        setTimeout(function () {
+          updateStaticI18n();
+          renderFinder();
+          renderKnowledgeLibrary();
+        }, 10);
+      });
+    }
+  }
+
+  async function initHomepage() {
+    var all = await getProjectsExtended();
+    cachedProjects = all.filter(function (p) {
+      return !(typeof PROJECT_LISTING_EXCLUDED_SLUGS !== 'undefined' && PROJECT_LISTING_EXCLUDED_SLUGS.has(p.slug));
+    });
+    // Put a nice mix of top projects first when showing "All JB"
+    var leadOrder = ['ascent-park', 'rf-princess-cove', 'forest-city-golf-villa', 'estuari-greens-parkhomes', 'summer-suites', 'bodaiju-residences'];
+    cachedProjects.sort(function (a, b) {
+      var ia = leadOrder.indexOf(a.slug);
+      var ib = leadOrder.indexOf(b.slug);
+      if (ia !== -1 && ib !== -1) return ia - ib;
+      if (ia !== -1) return -1;
+      if (ib !== -1) return 1;
+      return 0;
+    });
+
+    bindEvents();
+    updateStaticI18n();
+    renderFinder();
+    renderKnowledgeLibrary();
+    renderAllArticles('#home-articles', 3);
+
+    // Ensure main.js language re-render hook works on #home-projects too
+    var grid = document.getElementById('home-projects');
+    if (grid) grid._rerender = function () {
+      updateStaticI18n();
+      renderFinder();
+      renderKnowledgeLibrary();
+    };
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initHomepage);
+  } else {
+    initHomepage();
+  }
+})();
 </script>
 </body>
 </html>
