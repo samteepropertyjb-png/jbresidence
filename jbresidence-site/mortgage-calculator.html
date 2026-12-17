@@ -528,49 +528,26 @@
       border-radius: 12px;
       padding: 20px;
     }
-    .mc-cash-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 12px;
-      font-size: 0.9rem;
-      color: #465060;
-      padding: 7px 0;
-    }
-    .mc-cash-row strong { color: #0B1E3D; font-weight: 700; text-align: right; }
-    .mc-cash-total {
-      margin-top: 10px;
-      padding-top: 12px;
-      border-top: 1.5px solid #D9CEB8;
-    }
-    .mc-cash-total span {
+    .mc-cash-box-title {
       display: block;
       font-size: 0.78rem;
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: #8C5E14;
-      margin-bottom: 4px;
+      margin-bottom: 8px;
     }
-    .mc-cash-total strong {
-      display: block;
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 1.7rem;
-      font-weight: 700;
-      color: #0B1E3D;
-      line-height: 1.15;
+    .mc-cash-box p {
+      font-size: 0.88rem;
+      line-height: 1.6;
+      color: #465060;
+      margin: 0 0 10px;
     }
-    .mc-cash-sgd {
-      font-size: 0.84rem;
-      color: #7A5415;
-      margin-top: 5px;
-      min-height: 18px;
-    }
+    .mc-cash-box p:last-child { margin-bottom: 0; }
     .mc-cash-note {
-      font-size: 0.8rem;
-      line-height: 1.5;
+      font-size: 0.82rem;
+      line-height: 1.55;
       color: #5E6775;
-      margin: 12px 0 0;
     }
 
     @media (max-width: 920px) {
@@ -765,64 +742,53 @@
           </aside>
         </div>
 
-        <!-- OTHER UPFRONT BUYING COSTS (LIVE BREAKDOWN) -->
+        <!-- OTHER UPFRONT BUYING COSTS (GUIDELINE) -->
         <div class="mc-extra-card" aria-live="polite">
           <div class="mc-extra-head">
             <div>
               <span class="mc-section-label">Beyond Monthly Installment</span>
-              <h2>Other Estimated Buying Costs Involved</h2>
-              <p>Besides your down payment and monthly loan repayment, factor in MOT transfer stamp duty, loan stamp duty, legal fees, and (for foreigners) Johor state consent charges.</p>
+              <h2>Other Buying Costs to Keep in Mind</h2>
+              <p id="mc-extra-sub">Besides your down payment, set aside extra cash for transaction costs. Exact figures follow your appointed law firm's quotation.</p>
             </div>
-            <span class="mc-extra-pill" id="mc-extra-pct-pill">Est. extra costs: ~4.2% – 4.7% of price</span>
+            <span class="mc-extra-pill" id="mc-extra-pill">Guideline only &middot; Follow lawyer quotation</span>
           </div>
 
           <div class="mc-extra-grid">
             <ul class="mc-cost-list">
-              <li class="mc-cost-row">
+              <li class="mc-cost-row" id="mc-cost-local-row">
+                <div class="mc-cost-name">
+                  <strong>Transaction Costs Guideline</strong>
+                  <span>As a rough guide, set aside about <strong>7% – 8%</strong> of the property price in cash to cover transfer stamp duty (MOT), loan stamp duty, legal fees, and disbursements. Selected new-launch developer packages may absorb part of the legal fees.</span>
+                </div>
+                <div class="mc-cost-amt">~7% – 8%</div>
+              </li>
+              <li class="mc-cost-row hidden" id="mc-cost-mot-row">
                 <div class="mc-cost-name">
                   <strong>MOT / Transfer Stamp Duty</strong>
-                  <span id="mc-cost-mot-desc">Progressive Malaysian residential rate (1% to 4%).</span>
+                  <span>Flat 8% federal rate (from 1 Jan 2026) for qualifying foreign residential transfers.</span>
                 </div>
-                <div class="mc-cost-amt" id="mc-cost-mot">RM 18,000</div>
+                <div class="mc-cost-amt" id="mc-cost-mot">RM 80,000</div>
               </li>
               <li class="mc-cost-row hidden" id="mc-cost-levy-row">
                 <div class="mc-cost-name">
-                  <strong>Johor State Foreign Consent Levy + App. Fee</strong>
-                  <span>Published Johor rate: 3% of price (min RM 30,000) + RM 2,000 registration fee. Rules may vary in special zones.</span>
+                  <strong>Johor State Foreign Consent Levy</strong>
+                  <span id="mc-cost-levy-desc">3% of property price for RM 1M+ units (or RM 50,000 fixed floor for state-approved units below RM 1M). Rules vary in Medini &amp; Forest City.</span>
                 </div>
-                <div class="mc-cost-amt" id="mc-cost-levy">RM 32,000</div>
+                <div class="mc-cost-amt" id="mc-cost-levy">RM 30,000</div>
               </li>
-              <li class="mc-cost-row">
+              <li class="mc-cost-row hidden" id="mc-cost-legal-row">
                 <div class="mc-cost-name">
-                  <strong>Loan Agreement Stamp Duty</strong>
-                  <span id="mc-cost-loan-sd-desc">0.5% of total loan amount.</span>
+                  <strong>Legal Fees &amp; Other Disbursements</strong>
+                  <span>Covers SPA &amp; loan legal fees, loan stamp duty, and disbursements. Selected new-launch developer packages may absorb part of the legal fees.</span>
                 </div>
-                <div class="mc-cost-amt" id="mc-cost-loan-sd">RM 3,600</div>
-              </li>
-              <li class="mc-cost-row">
-                <div class="mc-cost-name">
-                  <strong>Legal Fees &amp; Disbursements (Sale + Loan)</strong>
-                  <span>Rough guide ~1.5% – 2.0% of property price. Selected new-launch developer packages may absorb part of legal fees.</span>
-                </div>
-                <div class="mc-cost-amt" id="mc-cost-legal">RM 12,000 – RM 16,000</div>
+                <div class="mc-cost-amt">Follow lawyer quotation</div>
               </li>
             </ul>
 
             <div class="mc-cash-box">
-              <div class="mc-cash-row">
-                <span id="mc-cash-down-lbl">Down Payment (10%)</span>
-                <strong id="mc-cash-down">RM 80,000</strong>
-              </div>
-              <div class="mc-cash-row">
-                <span>Est. Extra Buying Costs</span>
-                <strong id="mc-cash-extra">RM 33,600 – RM 37,600</strong>
-              </div>
-              <div class="mc-cash-total">
-                <span>Estimated Total Cash Budget</span>
-                <strong id="mc-cash-total">RM 113,600 – RM 117,600</strong>
-                <div class="mc-cash-sgd" id="mc-cash-sgd"></div>
-              </div>
-              <p class="mc-cash-note" id="mc-cash-note">Illustrative estimate only — excludes valuation fees, renovation, furnishings, and management deposits. Always confirm the exact completion breakdown with your conveyancing lawyer.</p>
+              <span class="mc-cash-box-title">Follow Lawyer Quotation</span>
+              <p>These numbers are a simple buying guideline only, not a formal legal quotation. Exact legal fees, stamp duty, and disbursements depend on the property type, developer package, and the appointed law firm.</p>
+              <p class="mc-cash-note">Excludes valuation fees, renovation, furnishings, and management deposits. Message me on WhatsApp if you want to check current developer packages for a specific JB project.</p>
             </div>
           </div>
         </div>
@@ -844,7 +810,7 @@
               <li><strong>Typical loan margin:</strong> Up to 90% for a 1st or 2nd residential housing loan; a 3rd residential loan is usually capped at 70%.</li>
               <li><strong>Malaysians working in Singapore:</strong> Most major Malaysian banks accept Singapore employment income with standard payslips, CPF statements, and tax filings.</li>
               <li><strong>Tenure:</strong> Up to 35 years or up to age 70, whichever comes first, depending on the bank.</li>
-              <li><strong>Extra upfront costs:</strong> Plan separately for transfer stamp duty, loan stamp duty, legal fees, and valuation (where applicable).</li>
+              <li><strong>Extra upfront costs:</strong> As a general guideline, set aside roughly 7%–8% of the property price in cash for transaction costs (MOT, legal fees, and disbursements); exact figures follow your lawyer's quotation.</li>
             </ul>
           </div>
           <div class="mc-note-card">
@@ -852,7 +818,7 @@
             <ul>
               <li><strong>Indicative loan margin:</strong> Commonly around 70%–75% (up to 80% for selected MM2H or strong-income profiles), subject to Malaysian bank assessment.</li>
               <li><strong>Minimum price rules:</strong> Foreign-buyer minimum purchase rules in Johor are typically RM 1,000,000 for standard zones, while zones such as Medini and Forest City follow separate rules.</li>
-              <li><strong>Extra upfront costs:</strong> Remember to budget beyond the down payment for Malaysia's 8% foreign residential MOT stamp duty (from 2026), Johor's 3% foreign consent levy (min RM 30,000 + RM 2,000 fee), loan stamp duty, and legal fees.</li>
+              <li><strong>Extra upfront costs:</strong> Plan for Malaysia's 8% foreign residential MOT stamp duty (from 2026) and Johor's state consent levy (3% for RM 1M+ units, or RM 50,000 minimum floor for state-approved below-RM 1M units), plus legal fees and disbursements per your lawyer's quotation.</li>
               <li><strong>Pre-check early:</strong> Share your budget and income profile with me and I can point you to matching JB projects and bank contacts.</li>
             </ul>
           </div>
@@ -975,30 +941,14 @@
         barRightLbl: document.getElementById('mc-bar-right-lbl'),
         waBtn: document.getElementById('mc-wa-btn'),
         projectBanner: document.getElementById('mc-project-banner'),
-        extraPctPill: document.getElementById('mc-extra-pct-pill'),
-        costMotDesc: document.getElementById('mc-cost-mot-desc'),
+        extraSub: document.getElementById('mc-extra-sub'),
+        costLocalRow: document.getElementById('mc-cost-local-row'),
+        costMotRow: document.getElementById('mc-cost-mot-row'),
         costMot: document.getElementById('mc-cost-mot'),
         costLevyRow: document.getElementById('mc-cost-levy-row'),
         costLevy: document.getElementById('mc-cost-levy'),
-        costLoanSdDesc: document.getElementById('mc-cost-loan-sd-desc'),
-        costLoanSd: document.getElementById('mc-cost-loan-sd'),
-        costLegal: document.getElementById('mc-cost-legal'),
-        cashDownLbl: document.getElementById('mc-cash-down-lbl'),
-        cashDown: document.getElementById('mc-cash-down'),
-        cashExtra: document.getElementById('mc-cash-extra'),
-        cashTotal: document.getElementById('mc-cash-total'),
-        cashSgd: document.getElementById('mc-cash-sgd')
+        costLegalRow: document.getElementById('mc-cost-legal-row')
       };
-
-      function calcLocalMOT(price) {
-        var duty = 0;
-        var t1 = Math.min(price, 100000);
-        duty += t1 * 0.01;
-        if (price > 100000) duty += Math.min(price - 100000, 400000) * 0.02;
-        if (price > 500000) duty += Math.min(price - 500000, 500000) * 0.03;
-        if (price > 1000000) duty += (price - 1000000) * 0.04;
-        return duty;
-      }
 
       function fmtRM(n) {
         return 'RM ' + Math.round(n).toLocaleString('en-MY');
@@ -1093,38 +1043,20 @@
           els.outMonthlySgd.textContent = '';
         }
 
-        // Extra buying costs breakdown
+        // Extra buying costs guideline
         var isForeign = (state.buyer === 'foreign');
-        var mot = isForeign ? (price * 0.08) : calcLocalMOT(price);
-        var levy = isForeign ? (Math.max(30000, price * 0.03) + 2000) : 0;
-        var loanSd = loan * 0.005;
-        var legalLo = price * 0.015;
-        var legalHi = price * 0.02;
-        var extraLo = mot + levy + loanSd + legalLo;
-        var extraHi = mot + levy + loanSd + legalHi;
-        var pctLo = (extraLo / price * 100).toFixed(1);
-        var pctHi = (extraHi / price * 100).toFixed(1);
-        var cashLo = down + extraLo;
-        var cashHi = down + extraHi;
-
-        els.extraPctPill.textContent = 'Est. extra costs: ~' + pctLo + '% \u2013 ' + pctHi + '% of price';
-        els.costMotDesc.textContent = isForeign
-          ? 'Flat 8% federal rate (from 1 Jan 2026) for qualifying foreign residential transfers.'
-          : 'Progressive Malaysian residential rate (1% first RM100K, 2% next RM400K, 3% next RM500K, 4% above RM1M).';
-        els.costMot.textContent = fmtRM(mot);
+        els.costLocalRow.classList.toggle('hidden', isForeign);
+        els.costMotRow.classList.toggle('hidden', !isForeign);
         els.costLevyRow.classList.toggle('hidden', !isForeign);
-        if (isForeign) els.costLevy.textContent = fmtRM(levy);
-        els.costLoanSdDesc.textContent = '0.5% of ' + fmtRM(loan) + ' loan amount.';
-        els.costLoanSd.textContent = fmtRM(loanSd);
-        els.costLegal.textContent = fmtRM(legalLo) + ' \u2013 ' + fmtRM(legalHi);
-        els.cashDownLbl.textContent = 'Down Payment (' + downPct + '%)';
-        els.cashDown.textContent = fmtRM(down);
-        els.cashExtra.textContent = fmtRM(extraLo) + ' \u2013 ' + fmtRM(extraHi);
-        els.cashTotal.textContent = fmtRM(cashLo) + ' \u2013 ' + fmtRM(cashHi);
-        if (state.showSgd && state.sgdRate > 0) {
-          els.cashSgd.textContent = '\u2248 ' + fmtSGD(cashLo / state.sgdRate) + ' \u2013 ' + fmtSGD(cashHi / state.sgdRate) + ' (at 1 SGD = RM ' + state.sgdRate.toFixed(2) + ')';
+        els.costLegalRow.classList.toggle('hidden', !isForeign);
+        if (isForeign) {
+          var mot = price * 0.08;
+          var levy = price < 1000000 ? 50000 : (price * 0.03);
+          els.extraSub.textContent = 'Besides your down payment, the two main public government charges for foreign buyers are 8% MOT stamp duty and Johor\u2019s state consent levy. Legal fees and other disbursements follow your appointed lawyer\u2019s quotation.';
+          els.costMot.textContent = fmtRM(mot);
+          els.costLevy.textContent = fmtRM(levy);
         } else {
-          els.cashSgd.textContent = '';
+          els.extraSub.textContent = 'Besides your down payment, set aside extra cash for transaction costs. Exact figures follow your appointed law firm\u2019s quotation.';
         }
 
         var projText = state.project ? (' for ' + state.project) : '';
