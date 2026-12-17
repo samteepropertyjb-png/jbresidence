@@ -63,45 +63,13 @@
   }
   </script>
   <style>
-    /* The Kews only: interactive site plan + single-window floor-plan modal (not in shared project-page.css) */
-    .kt-map-scroll { overflow-x: auto; border: 1px solid var(--pj-line); border-radius: var(--pj-radius); background: #F6F3EC; box-shadow: var(--pj-shadow); -webkit-overflow-scrolling: touch; }
-    .kt-map { position: relative; min-width: 100%; }
+    /* The Kews only: site-plan pin positions (pins switch the standard layout tabs below) */
+    .kt-map-scroll { overflow-x: auto; border-radius: var(--pj-radius); -webkit-overflow-scrolling: touch; }
+    .kt-map { position: relative; }
     .kt-map > img { display: block; width: 100%; height: auto; }
-    .kt-pin { position: absolute; transform: translate(-50%, -50%); width: 36px; height: 36px; padding: 0; border: 3px solid #fff; border-radius: 50%; background: var(--pj-navy); color: #fff; font: 700 .92rem/1 var(--font-body, 'Jost', sans-serif); cursor: pointer; box-shadow: 0 6px 16px rgba(10,27,46,.35); transition: transform .15s ease, background .15s ease; }
-    .kt-pin:hover, .kt-pin:focus-visible, .kt-pin.is-hot { background: var(--pj-gold); transform: translate(-50%, -50%) scale(1.15); outline: none; }
-    .kt-pin span { position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%); padding: 5px 10px; border-radius: 6px; background: var(--pj-navy); color: #fff; font-size: .74rem; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .15s ease; }
-    .kt-pin:hover span, .kt-pin:focus-visible span, .kt-pin.is-hot span { opacity: 1; }
-    .kt-map-cap { margin: 10px 2px 0; color: var(--pj-muted); font-size: .84rem; }
-    .kt-swipe { display: none; }
-    .kt-phase { margin: 30px 0 4px; }
-    .kt-phase + .pj-sub { margin: 0 0 14px; }
-    .kt-open.is-hot { border-color: var(--pj-gold); }
-    .kt-details { display: none; }
-    html.kt-lock { overflow: hidden; }
-    .kt-modal { position: fixed; inset: 0; margin: auto; width: min(1180px, 96vw); max-width: none; height: min(860px, 94vh); max-height: none; padding: 0; border: 0; border-radius: var(--pj-radius); background: #fff; color: var(--pj-ink); box-shadow: 0 30px 80px rgba(0,0,0,.35); overflow: hidden; }
-    .kt-modal[open] { display: flex; flex-direction: column; }
-    .kt-modal::backdrop { background: rgba(10,27,46,.75); }
-    .kt-modal-bar { display: flex; align-items: center; gap: 12px; padding: 10px 12px 10px 16px; border-bottom: 1px solid var(--pj-line); }
-    .kt-tabs { display: flex; gap: 6px; flex: 1; overflow-x: auto; padding: 2px; }
-    .kt-tabs .pj-tab { flex: none; margin: 0; }
-    .kt-close { flex: none; width: 40px; height: 40px; border: 0; border-radius: 50%; background: var(--pj-bg); color: var(--pj-navy); font-size: 1.5rem; line-height: 1; cursor: pointer; }
-    .kt-modal-body { flex: 1; min-height: 0; overflow: auto; }
-    .kt-detail { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(300px, 1fr); min-height: 100%; }
-    .kt-d-plan { display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 18px; background: #fff; border-right: 1px solid var(--pj-line); }
-    .kt-d-plan a { display: block; cursor: zoom-in; }
-    .kt-d-plan img { display: block; width: 100%; height: auto; max-height: calc(min(860px, 94vh) - 170px); object-fit: contain; }
-    .kt-d-hint { margin: 0; color: var(--pj-muted); font-size: .78rem; text-align: center; }
-    .kt-modal-nav { display: flex; justify-content: space-between; gap: 12px; padding: 10px 12px; border-top: 1px solid var(--pj-line); }
-    .kt-modal-nav button { padding: 9px 16px; border: 1px solid var(--pj-line); border-radius: 999px; background: #fff; color: var(--pj-navy); font: 700 .82rem/1 var(--font-body, 'Jost', sans-serif); cursor: pointer; }
-    @media (max-width: 760px) {
-      .kt-map { width: 780px; }
-      .kt-swipe { display: inline; }
-      .kt-pin { width: 30px; height: 30px; font-size: .82rem; }
-      .kt-modal { width: 100vw; height: 100dvh; max-height: 100dvh; border-radius: 0; }
-      .kt-detail { grid-template-columns: 1fr; }
-      .kt-d-plan { border-right: 0; border-bottom: 1px solid var(--pj-line); }
-      .kt-d-plan img { max-height: none; }
-    }
+    .kt-pin { position: absolute; transform: translate(-50%, -50%); width: 34px; height: 34px; padding: 0; border: 3px solid #fff; border-radius: 50%; background: var(--pj-navy); color: #fff; font-weight: 700; cursor: pointer; box-shadow: 0 6px 16px rgba(10,27,46,.35); }
+    .kt-pin:hover, .kt-pin:focus-visible { background: var(--pj-gold); outline: none; }
+    @media (max-width: 760px) { .kt-map { width: 780px; } .kt-pin { width: 30px; height: 30px; } }
   </style>
 </head>
 <body class="pj-page">
@@ -232,223 +200,304 @@
       </div>
     </section>
 
-    <!-- 4. INTERACTIVE SITE PLAN & FLOOR PLANS (The Kews) -->
+    <!-- 4. SITE PLAN & FLOOR PLANS (The Kews: pins switch the layout tabs) -->
     <section class="pj-section pj-section-white" id="layouts">
-      <div class="pj-wrap">
+      <div class="pj-wrap" data-pj-layouts>
         <div class="pj-head">
           <span class="pj-eyebrow">Site Plan &amp; Floor Plans</span>
           <h2 class="pj-h2">Tap a number on the site plan to see the layout</h2>
-          <p class="pj-sub">Every house type opens in one window with its floor plan, size and room count. Use the tabs or arrows to move between types.</p>
+          <p class="pj-sub"><strong>Kew Green 1:</strong> Pine, Fir &amp; Elm &middot; 171 link homes &middot; RM 1.063M &ndash; 2.099M &middot; expected completion October 2027<br><strong>Kew Green 2:</strong> Palm, Cassia, Oak &amp; Birch &middot; 160 units &middot; RM 1.397M &ndash; 3.814M &middot; expected completion September 2028</p>
         </div>
         <div class="kt-map-scroll">
           <div class="kt-map">
             <img src="/img-r/photos/the-kews/kew-green-site-plan-1200.webp" srcset="/img-r/photos/the-kews/kew-green-site-plan-720.webp 720w, /img-r/photos/the-kews/kew-green-site-plan-1200.webp 1200w, ../photos/the-kews/kew-green-site-plan.jpg 1868w" sizes="(max-width: 760px) 780px, 1120px" data-full="../photos/the-kews/kew-green-site-plan.jpg" alt="Kew Green site plan with Phase 1 and Phase 2 house types" loading="lazy" decoding="async">
-            <button class="kt-pin" type="button" data-type="pine" style="left:30%;top:24%" aria-label="Pine: open the floor plan">1<span>Pine</span></button>
-            <button class="kt-pin" type="button" data-type="fir" style="left:55%;top:38.5%" aria-label="Fir: open the floor plan">2<span>Fir</span></button>
-            <button class="kt-pin" type="button" data-type="elm" style="left:42%;top:52%" aria-label="Elm: open the floor plan">3<span>Elm</span></button>
-            <button class="kt-pin" type="button" data-type="palm" style="left:83.5%;top:54%" aria-label="Palm: open the floor plan">4<span>Palm</span></button>
-            <button class="kt-pin" type="button" data-type="cassia" style="left:30%;top:68%" aria-label="Cassia: open the floor plan">5<span>Cassia</span></button>
-            <button class="kt-pin" type="button" data-type="cassia" style="left:91%;top:77%" aria-label="Cassia: open the floor plan">5<span>Cassia</span></button>
-            <button class="kt-pin" type="button" data-type="oak" style="left:25%;top:81%" aria-label="Oak: open the floor plan">6<span>Oak</span></button>
-            <button class="kt-pin" type="button" data-type="oak" style="left:10.5%;top:70%" aria-label="Oak: open the floor plan">6<span>Oak</span></button>
-            <button class="kt-pin" type="button" data-type="birch" style="left:79%;top:71.5%" aria-label="Birch: open the floor plan">7<span>Birch</span></button>
-            <button class="kt-pin" type="button" data-type="birch" style="left:40.4%;top:66%" aria-label="Birch: open the floor plan">7<span>Birch</span></button>
+            <button class="kt-pin" type="button" data-type="pine" style="left:30%;top:24%" aria-label="Pine: show the floor plan">1</button>
+            <button class="kt-pin" type="button" data-type="fir" style="left:55%;top:38.5%" aria-label="Fir: show the floor plan">2</button>
+            <button class="kt-pin" type="button" data-type="elm" style="left:42%;top:52%" aria-label="Elm: show the floor plan">3</button>
+            <button class="kt-pin" type="button" data-type="palm" style="left:83.5%;top:54%" aria-label="Palm: show the floor plan">4</button>
+            <button class="kt-pin" type="button" data-type="cassia" style="left:30%;top:68%" aria-label="Cassia: show the floor plan">5</button>
+            <button class="kt-pin" type="button" data-type="cassia" style="left:91%;top:77%" aria-label="Cassia: show the floor plan">5</button>
+            <button class="kt-pin" type="button" data-type="oak" style="left:25%;top:81%" aria-label="Oak: show the floor plan">6</button>
+            <button class="kt-pin" type="button" data-type="oak" style="left:10.5%;top:70%" aria-label="Oak: show the floor plan">6</button>
+            <button class="kt-pin" type="button" data-type="birch" style="left:79%;top:71.5%" aria-label="Birch: show the floor plan">7</button>
+            <button class="kt-pin" type="button" data-type="birch" style="left:40.4%;top:66%" aria-label="Birch: show the floor plan">7</button>
           </div>
         </div>
-        <p class="kt-map-cap">Kew Green site plan from the developer. Colours follow the legend at the top right. <span class="kt-swipe">Swipe sideways to see the whole plan.</span></p>
-        <h3 class="pj-plan-title kt-phase">Kew Green 1</h3>
-        <p class="pj-sub">Pine, Fir &amp; Elm &middot; 171 link homes &middot; RM 1.063M &ndash; 2.099M &middot; expected completion October 2027</p>
-        <div class="pj-tab-bar" aria-label="Kew Green 1 house types">
-          <button type="button" class="pj-tab kt-open" data-type="pine">
-            1 &middot; Pine <small>20' &times; 70' &middot; 2,003 sq ft</small>
+        <p class="pj-sub">Kew Green site plan from the developer. On a phone, swipe sideways to see the whole plan.</p>
+        <div class="pj-tab-bar" role="tablist" aria-label="House types">
+          <button type="button" class="pj-tab active" role="tab" aria-selected="true" data-tab="pine">
+            1 &middot; Pine <small>2,003 sq ft</small>
           </button>
-          <button type="button" class="pj-tab kt-open" data-type="fir">
-            2 &middot; Fir <small>22' &times; 80' &middot; 2,581 sq ft</small>
+          <button type="button" class="pj-tab" role="tab" aria-selected="false" data-tab="fir">
+            2 &middot; Fir <small>2,581 sq ft</small>
           </button>
-          <button type="button" class="pj-tab kt-open" data-type="elm">
-            3 &middot; Elm <small>22' &times; 90' &middot; 3,433 sq ft</small>
+          <button type="button" class="pj-tab" role="tab" aria-selected="false" data-tab="elm">
+            3 &middot; Elm <small>3,433 sq ft</small>
           </button>
-        </div>
-        <h3 class="pj-plan-title kt-phase">Kew Green 2</h3>
-        <p class="pj-sub">Palm, Cassia, Oak &amp; Birch &middot; 160 units &middot; RM 1.397M &ndash; 3.814M &middot; expected completion September 2028</p>
-        <div class="pj-tab-bar" aria-label="Kew Green 2 house types">
-          <button type="button" class="pj-tab kt-open" data-type="palm">
-            4 &middot; Palm <small>24' &times; 70' &middot; 2,497 sq ft</small>
+          <button type="button" class="pj-tab" role="tab" aria-selected="false" data-tab="palm">
+            4 &middot; Palm <small>2,497 sq ft</small>
           </button>
-          <button type="button" class="pj-tab kt-open" data-type="cassia">
-            5 &middot; Cassia <small>34' &times; 75' &middot; 2,710 sq ft</small>
+          <button type="button" class="pj-tab" role="tab" aria-selected="false" data-tab="cassia">
+            5 &middot; Cassia <small>2,710 sq ft</small>
           </button>
-          <button type="button" class="pj-tab kt-open" data-type="oak">
-            6 &middot; Oak <small>39'&ndash;45' &times; 90' &middot; 4,679 sq ft</small>
+          <button type="button" class="pj-tab" role="tab" aria-selected="false" data-tab="oak">
+            6 &middot; Oak <small>4,679 sq ft</small>
           </button>
-          <button type="button" class="pj-tab kt-open" data-type="birch">
-            7 &middot; Birch <small>39' &times; 90'/120' &middot; 3,660&ndash;4,091 sq ft</small>
+          <button type="button" class="pj-tab" role="tab" aria-selected="false" data-tab="birch">
+            7 &middot; Birch <small>3,660&ndash;4,091 sq ft</small>
           </button>
         </div>
-        <div class="kt-details">
-          <article class="kt-detail" id="type-pine" data-type="pine" data-title="Pine">
-            <div class="kt-d-plan"><a href="../photos/the-kews/kew-green-pine-floor-plan.jpg" target="_blank" rel="noopener"><img src="../photos/the-kews/kew-green-pine-floor-plan.jpg" alt="Pine at The Kews Kew Green floor plan, developer brochure" loading="lazy" decoding="async"></a><p class="kt-d-hint">Tap the plan to open it full size.</p></div>
-            <div class="pj-plan-info">
-              <div>
-                <span class="pj-plan-tag">Kew Green 1 &middot; Double-storey link</span>
-                <h3 class="pj-plan-title">1. Pine</h3>
-                <div class="pj-plan-specs">
-                  <div class="pj-plan-spec"><span>Land Size</span><strong>20' &times; 70'</strong></div>
-                  <div class="pj-plan-spec"><span>Built-up</span><strong>2,003 sq ft</strong></div>
-                  <div class="pj-plan-spec"><span>Bed / Bath</span><strong>4 / 4</strong></div>
-                  <div class="pj-plan-spec"><span>Units</span><strong>55</strong></div>
-                </div>
-                <ul class="pj-plan-points">
-                  <li>Entry point to Kew Green: ground-floor bedroom with bath, three bedrooms upstairs.</li>
-                </ul>
-              </div>
-              <a class="pj-wa-btn" href="https://wa.me/601156348518?text=Hi%20Sam%2C%20I%27m%20interested%20in%20The%20Kews%20Kew%20Green%20(Pine).%20Could%20you%20share%20available%20units%20and%20the%20latest%20price%3F" target="_blank" rel="noopener">
-                <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.001 3C9.108 3 3.5 8.609 3.5 15.502c0 2.61.788 5.038 2.131 7.066L4 29l6.61-1.598a12.39 12.39 0 0 0 5.39 1.245h.001c6.892 0 12.499-5.609 12.499-12.502C28.5 9.252 22.892 3 16.001 3zm0 22.7h-.001a10.18 10.18 0 0 1-5.196-1.43l-.373-.222-3.892.942.97-3.83-.243-.394a10.16 10.16 0 0 1-1.567-5.464c0-5.628 4.587-10.205 10.305-10.205 2.752 0 5.34 1.073 7.286 3.021a10.235 10.235 0 0 1 3.014 7.287c0 5.627-4.692 10.295-10.303 10.295zm5.633-7.713c-.309-.155-1.827-.901-2.11-1.005-.282-.103-.488-.155-.694.155-.205.31-.797 1.005-.977 1.211-.18.206-.36.232-.668.078-.309-.155-1.302-.48-2.481-1.532-.917-.817-1.536-1.826-1.716-2.134-.18-.31-.02-.477.16-.633.155-.155.36-.41.539-.617.18-.206.232-.36.36-.6.13-.232.065-.438-.04-.617-.103-.18-.694-1.677-.952-2.296-.258-.617-.523-.51-.719-.52-.18-.012-.388-.012-.594-.012-.205 0-.539.077-.822.387-.283.31-1.077 1.057-1.077 2.58s1.103 2.992 1.257 3.198c.155.206 2.146 3.278 5.2 4.466 3.054 1.188 3.054.793 3.606.742.553-.052 1.827-.747 2.084-1.468.257-.72.257-1.338.18-1.468-.077-.13-.283-.206-.591-.36z"/></svg>
-                Check Available Pine Units
-              </a>
+        <div class="pj-layout-panel active" role="tabpanel" data-panel="pine">
+          <div class="pj-plan-media">
+            <div class="pj-plan-slide active">
+              <img src="../photos/the-kews/kew-green-pine-floor-plan.jpg" data-full="../photos/the-kews/kew-green-pine-floor-plan.jpg" alt="Pine at The Kews Kew Green floor plan, developer brochure" loading="lazy" decoding="async">
+              <div class="pj-plan-slide-caption">Pine</div>
             </div>
-          </article>
-          <article class="kt-detail" id="type-fir" data-type="fir" data-title="Fir">
-            <div class="kt-d-plan"><a href="../photos/the-kews/kew-green-fir-floor-plan.jpg" target="_blank" rel="noopener"><img src="../photos/the-kews/kew-green-fir-floor-plan.jpg" alt="Fir at The Kews Kew Green floor plan, developer brochure" loading="lazy" decoding="async"></a><p class="kt-d-hint">Tap the plan to open it full size.</p></div>
-            <div class="pj-plan-info">
-              <div>
-                <span class="pj-plan-tag">Kew Green 1 &middot; Double-storey link</span>
-                <h3 class="pj-plan-title">2. Fir</h3>
-                <div class="pj-plan-specs">
-                  <div class="pj-plan-spec"><span>Land Size</span><strong>22' &times; 80'</strong></div>
-                  <div class="pj-plan-spec"><span>Built-up</span><strong>2,581 sq ft</strong></div>
-                  <div class="pj-plan-spec"><span>Bed / Bath</span><strong>4 / 4</strong></div>
-                  <div class="pj-plan-spec"><span>Units</span><strong>77</strong></div>
-                </div>
-                <ul class="pj-plan-points">
-                  <li>Wider, deeper lot than Pine, with a ground-floor bedroom and rear patio.</li>
-                </ul>
+            <div class="pj-plan-nav">
+              <div class="pj-plan-nav-btns">
+                <button type="button" class="pj-plan-arrow pj-plan-prev" aria-label="Previous plan">&#8249;</button>
+                <span class="pj-plan-counter">1 / 1</span>
+                <button type="button" class="pj-plan-arrow pj-plan-next" aria-label="Next plan">&#8250;</button>
               </div>
-              <a class="pj-wa-btn" href="https://wa.me/601156348518?text=Hi%20Sam%2C%20I%27m%20interested%20in%20The%20Kews%20Kew%20Green%20(Fir).%20Could%20you%20share%20available%20units%20and%20the%20latest%20price%3F" target="_blank" rel="noopener">
-                <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.001 3C9.108 3 3.5 8.609 3.5 15.502c0 2.61.788 5.038 2.131 7.066L4 29l6.61-1.598a12.39 12.39 0 0 0 5.39 1.245h.001c6.892 0 12.499-5.609 12.499-12.502C28.5 9.252 22.892 3 16.001 3zm0 22.7h-.001a10.18 10.18 0 0 1-5.196-1.43l-.373-.222-3.892.942.97-3.83-.243-.394a10.16 10.16 0 0 1-1.567-5.464c0-5.628 4.587-10.205 10.305-10.205 2.752 0 5.34 1.073 7.286 3.021a10.235 10.235 0 0 1 3.014 7.287c0 5.627-4.692 10.295-10.303 10.295zm5.633-7.713c-.309-.155-1.827-.901-2.11-1.005-.282-.103-.488-.155-.694.155-.205.31-.797 1.005-.977 1.211-.18.206-.36.232-.668.078-.309-.155-1.302-.48-2.481-1.532-.917-.817-1.536-1.826-1.716-2.134-.18-.31-.02-.477.16-.633.155-.155.36-.41.539-.617.18-.206.232-.36.36-.6.13-.232.065-.438-.04-.617-.103-.18-.694-1.677-.952-2.296-.258-.617-.523-.51-.719-.52-.18-.012-.388-.012-.594-.012-.205 0-.539.077-.822.387-.283.31-1.077 1.057-1.077 2.58s1.103 2.992 1.257 3.198c.155.206 2.146 3.278 5.2 4.466 3.054 1.188 3.054.793 3.606.742.553-.052 1.827-.747 2.084-1.468.257-.72.257-1.338.18-1.468-.077-.13-.283-.206-.591-.36z"/></svg>
-                Check Available Fir Units
-              </a>
+              <button type="button" class="pj-plan-zoom-link">Zoom floor plan &#x2922;</button>
             </div>
-          </article>
-          <article class="kt-detail" id="type-elm" data-type="elm" data-title="Elm">
-            <div class="kt-d-plan"><a href="../photos/the-kews/kew-green-elm-floor-plan.jpg" target="_blank" rel="noopener"><img src="../photos/the-kews/kew-green-elm-floor-plan.jpg" alt="Elm at The Kews Kew Green floor plan, developer brochure" loading="lazy" decoding="async"></a><p class="kt-d-hint">Tap the plan to open it full size.</p></div>
-            <div class="pj-plan-info">
-              <div>
-                <span class="pj-plan-tag">Kew Green 1 &middot; Three-storey link</span>
-                <h3 class="pj-plan-title">3. Elm</h3>
-                <div class="pj-plan-specs">
-                  <div class="pj-plan-spec"><span>Land Size</span><strong>22' &times; 90'</strong></div>
-                  <div class="pj-plan-spec"><span>Built-up</span><strong>3,433 sq ft</strong></div>
-                  <div class="pj-plan-spec"><span>Bed / Bath</span><strong>4 / 6</strong></div>
-                  <div class="pj-plan-spec"><span>Units</span><strong>39</strong></div>
-                </div>
-                <ul class="pj-plan-points">
-                  <li>Three floors, with a second-floor entertainment area, bathroom and balcony.</li>
-                </ul>
+          </div>
+          <div class="pj-plan-info">
+            <div>
+              <span class="pj-plan-tag">Kew Green 1</span>
+              <h3 class="pj-plan-title">1. Pine</h3>
+              <div class="pj-plan-specs">
+                <div class="pj-plan-spec"><span>Land Size</span><strong>20' &times; 70'</strong></div>
+                <div class="pj-plan-spec"><span>Built-up</span><strong>2,003 sq ft</strong></div>
+                <div class="pj-plan-spec"><span>Bed / Bath</span><strong>4 / 4</strong></div>
+                <div class="pj-plan-spec"><span>Units</span><strong>55</strong></div>
               </div>
-              <a class="pj-wa-btn" href="https://wa.me/601156348518?text=Hi%20Sam%2C%20I%27m%20interested%20in%20The%20Kews%20Kew%20Green%20(Elm).%20Could%20you%20share%20available%20units%20and%20the%20latest%20price%3F" target="_blank" rel="noopener">
-                <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.001 3C9.108 3 3.5 8.609 3.5 15.502c0 2.61.788 5.038 2.131 7.066L4 29l6.61-1.598a12.39 12.39 0 0 0 5.39 1.245h.001c6.892 0 12.499-5.609 12.499-12.502C28.5 9.252 22.892 3 16.001 3zm0 22.7h-.001a10.18 10.18 0 0 1-5.196-1.43l-.373-.222-3.892.942.97-3.83-.243-.394a10.16 10.16 0 0 1-1.567-5.464c0-5.628 4.587-10.205 10.305-10.205 2.752 0 5.34 1.073 7.286 3.021a10.235 10.235 0 0 1 3.014 7.287c0 5.627-4.692 10.295-10.303 10.295zm5.633-7.713c-.309-.155-1.827-.901-2.11-1.005-.282-.103-.488-.155-.694.155-.205.31-.797 1.005-.977 1.211-.18.206-.36.232-.668.078-.309-.155-1.302-.48-2.481-1.532-.917-.817-1.536-1.826-1.716-2.134-.18-.31-.02-.477.16-.633.155-.155.36-.41.539-.617.18-.206.232-.36.36-.6.13-.232.065-.438-.04-.617-.103-.18-.694-1.677-.952-2.296-.258-.617-.523-.51-.719-.52-.18-.012-.388-.012-.594-.012-.205 0-.539.077-.822.387-.283.31-1.077 1.057-1.077 2.58s1.103 2.992 1.257 3.198c.155.206 2.146 3.278 5.2 4.466 3.054 1.188 3.054.793 3.606.742.553-.052 1.827-.747 2.084-1.468.257-.72.257-1.338.18-1.468-.077-.13-.283-.206-.591-.36z"/></svg>
-                Check Available Elm Units
-              </a>
+              <ul class="pj-plan-points">
+                <li>Entry point to Kew Green: ground-floor bedroom with bath, three bedrooms upstairs.</li>
+              </ul>
             </div>
-          </article>
-          <article class="kt-detail" id="type-palm" data-type="palm" data-title="Palm">
-            <div class="kt-d-plan"><a href="../photos/the-kews/kew-green-palm-floor-plan.jpg" target="_blank" rel="noopener"><img src="../photos/the-kews/kew-green-palm-floor-plan.jpg" alt="Palm at The Kews Kew Green floor plan, developer brochure" loading="lazy" decoding="async"></a><p class="kt-d-hint">Tap the plan to open it full size.</p></div>
-            <div class="pj-plan-info">
-              <div>
-                <span class="pj-plan-tag">Kew Green 2 &middot; Double-storey link</span>
-                <h3 class="pj-plan-title">4. Palm</h3>
-                <div class="pj-plan-specs">
-                  <div class="pj-plan-spec"><span>Land Size</span><strong>24' &times; 70'</strong></div>
-                  <div class="pj-plan-spec"><span>Built-up</span><strong>2,497 sq ft</strong></div>
-                  <div class="pj-plan-spec"><span>Bed / Bath</span><strong>4 / 4</strong></div>
-                  <div class="pj-plan-spec"><span>Units</span><strong>16</strong></div>
-                </div>
-                <ul class="pj-plan-points">
-                  <li>Wider 24-foot frontage with two store rooms, a patio and a balcony.</li>
-                </ul>
+            <a class="pj-wa-btn" href="https://wa.me/601156348518?text=Hi%20Sam%2C%20I%27m%20interested%20in%20The%20Kews%20Kew%20Green%20(Pine).%20Could%20you%20share%20available%20units%20and%20the%20latest%20price%3F" target="_blank" rel="noopener">
+              <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.001 3C9.108 3 3.5 8.609 3.5 15.502c0 2.61.788 5.038 2.131 7.066L4 29l6.61-1.598a12.39 12.39 0 0 0 5.39 1.245h.001c6.892 0 12.499-5.609 12.499-12.502C28.5 9.252 22.892 3 16.001 3zm0 22.7h-.001a10.18 10.18 0 0 1-5.196-1.43l-.373-.222-3.892.942.97-3.83-.243-.394a10.16 10.16 0 0 1-1.567-5.464c0-5.628 4.587-10.205 10.305-10.205 2.752 0 5.34 1.073 7.286 3.021a10.235 10.235 0 0 1 3.014 7.287c0 5.627-4.692 10.295-10.303 10.295zm5.633-7.713c-.309-.155-1.827-.901-2.11-1.005-.282-.103-.488-.155-.694.155-.205.31-.797 1.005-.977 1.211-.18.206-.36.232-.668.078-.309-.155-1.302-.48-2.481-1.532-.917-.817-1.536-1.826-1.716-2.134-.18-.31-.02-.477.16-.633.155-.155.36-.41.539-.617.18-.206.232-.36.36-.6.13-.232.065-.438-.04-.617-.103-.18-.694-1.677-.952-2.296-.258-.617-.523-.51-.719-.52-.18-.012-.388-.012-.594-.012-.205 0-.539.077-.822.387-.283.31-1.077 1.057-1.077 2.58s1.103 2.992 1.257 3.198c.155.206 2.146 3.278 5.2 4.466 3.054 1.188 3.054.793 3.606.742.553-.052 1.827-.747 2.084-1.468.257-.72.257-1.338.18-1.468-.077-.13-.283-.206-.591-.36z"/></svg>
+              Check Available Pine Units
+            </a>
+          </div>
+        </div>
+        <div class="pj-layout-panel" role="tabpanel" data-panel="fir">
+          <div class="pj-plan-media">
+            <div class="pj-plan-slide active">
+              <img src="../photos/the-kews/kew-green-fir-floor-plan.jpg" data-full="../photos/the-kews/kew-green-fir-floor-plan.jpg" alt="Fir at The Kews Kew Green floor plan, developer brochure" loading="lazy" decoding="async">
+              <div class="pj-plan-slide-caption">Fir</div>
+            </div>
+            <div class="pj-plan-nav">
+              <div class="pj-plan-nav-btns">
+                <button type="button" class="pj-plan-arrow pj-plan-prev" aria-label="Previous plan">&#8249;</button>
+                <span class="pj-plan-counter">1 / 1</span>
+                <button type="button" class="pj-plan-arrow pj-plan-next" aria-label="Next plan">&#8250;</button>
               </div>
-              <a class="pj-wa-btn" href="https://wa.me/601156348518?text=Hi%20Sam%2C%20I%27m%20interested%20in%20The%20Kews%20Kew%20Green%20(Palm).%20Could%20you%20share%20available%20units%20and%20the%20latest%20price%3F" target="_blank" rel="noopener">
-                <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.001 3C9.108 3 3.5 8.609 3.5 15.502c0 2.61.788 5.038 2.131 7.066L4 29l6.61-1.598a12.39 12.39 0 0 0 5.39 1.245h.001c6.892 0 12.499-5.609 12.499-12.502C28.5 9.252 22.892 3 16.001 3zm0 22.7h-.001a10.18 10.18 0 0 1-5.196-1.43l-.373-.222-3.892.942.97-3.83-.243-.394a10.16 10.16 0 0 1-1.567-5.464c0-5.628 4.587-10.205 10.305-10.205 2.752 0 5.34 1.073 7.286 3.021a10.235 10.235 0 0 1 3.014 7.287c0 5.627-4.692 10.295-10.303 10.295zm5.633-7.713c-.309-.155-1.827-.901-2.11-1.005-.282-.103-.488-.155-.694.155-.205.31-.797 1.005-.977 1.211-.18.206-.36.232-.668.078-.309-.155-1.302-.48-2.481-1.532-.917-.817-1.536-1.826-1.716-2.134-.18-.31-.02-.477.16-.633.155-.155.36-.41.539-.617.18-.206.232-.36.36-.6.13-.232.065-.438-.04-.617-.103-.18-.694-1.677-.952-2.296-.258-.617-.523-.51-.719-.52-.18-.012-.388-.012-.594-.012-.205 0-.539.077-.822.387-.283.31-1.077 1.057-1.077 2.58s1.103 2.992 1.257 3.198c.155.206 2.146 3.278 5.2 4.466 3.054 1.188 3.054.793 3.606.742.553-.052 1.827-.747 2.084-1.468.257-.72.257-1.338.18-1.468-.077-.13-.283-.206-.591-.36z"/></svg>
-                Check Available Palm Units
-              </a>
+              <button type="button" class="pj-plan-zoom-link">Zoom floor plan &#x2922;</button>
             </div>
-          </article>
-          <article class="kt-detail" id="type-cassia" data-type="cassia" data-title="Cassia">
-            <div class="kt-d-plan"><a href="../photos/the-kews/kew-green-cassia-floor-plan.jpg" target="_blank" rel="noopener"><img src="../photos/the-kews/kew-green-cassia-floor-plan.jpg" alt="Cassia at The Kews Kew Green floor plan, developer brochure" loading="lazy" decoding="async"></a><p class="kt-d-hint">Tap the plan to open it full size.</p></div>
-            <div class="pj-plan-info">
-              <div>
-                <span class="pj-plan-tag">Kew Green 2 &middot; Double-storey cluster</span>
-                <h3 class="pj-plan-title">5. Cassia</h3>
-                <div class="pj-plan-specs">
-                  <div class="pj-plan-spec"><span>Land Size</span><strong>34' &times; 75'</strong></div>
-                  <div class="pj-plan-spec"><span>Built-up</span><strong>2,710 sq ft (2,787 with balcony)</strong></div>
-                  <div class="pj-plan-spec"><span>Bed / Bath</span><strong>4 / 5</strong></div>
-                  <div class="pj-plan-spec"><span>Units</span><strong>76 (60 + 16 with balcony)</strong></div>
-                </div>
-                <ul class="pj-plan-points">
-                  <li>Wet and dry kitchen and a ground-floor bedroom; balcony version available.</li>
-                </ul>
+          </div>
+          <div class="pj-plan-info">
+            <div>
+              <span class="pj-plan-tag">Kew Green 1</span>
+              <h3 class="pj-plan-title">2. Fir</h3>
+              <div class="pj-plan-specs">
+                <div class="pj-plan-spec"><span>Land Size</span><strong>22' &times; 80'</strong></div>
+                <div class="pj-plan-spec"><span>Built-up</span><strong>2,581 sq ft</strong></div>
+                <div class="pj-plan-spec"><span>Bed / Bath</span><strong>4 / 4</strong></div>
+                <div class="pj-plan-spec"><span>Units</span><strong>77</strong></div>
               </div>
-              <a class="pj-wa-btn" href="https://wa.me/601156348518?text=Hi%20Sam%2C%20I%27m%20interested%20in%20The%20Kews%20Kew%20Green%20(Cassia).%20Could%20you%20share%20available%20units%20and%20the%20latest%20price%3F" target="_blank" rel="noopener">
-                <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.001 3C9.108 3 3.5 8.609 3.5 15.502c0 2.61.788 5.038 2.131 7.066L4 29l6.61-1.598a12.39 12.39 0 0 0 5.39 1.245h.001c6.892 0 12.499-5.609 12.499-12.502C28.5 9.252 22.892 3 16.001 3zm0 22.7h-.001a10.18 10.18 0 0 1-5.196-1.43l-.373-.222-3.892.942.97-3.83-.243-.394a10.16 10.16 0 0 1-1.567-5.464c0-5.628 4.587-10.205 10.305-10.205 2.752 0 5.34 1.073 7.286 3.021a10.235 10.235 0 0 1 3.014 7.287c0 5.627-4.692 10.295-10.303 10.295zm5.633-7.713c-.309-.155-1.827-.901-2.11-1.005-.282-.103-.488-.155-.694.155-.205.31-.797 1.005-.977 1.211-.18.206-.36.232-.668.078-.309-.155-1.302-.48-2.481-1.532-.917-.817-1.536-1.826-1.716-2.134-.18-.31-.02-.477.16-.633.155-.155.36-.41.539-.617.18-.206.232-.36.36-.6.13-.232.065-.438-.04-.617-.103-.18-.694-1.677-.952-2.296-.258-.617-.523-.51-.719-.52-.18-.012-.388-.012-.594-.012-.205 0-.539.077-.822.387-.283.31-1.077 1.057-1.077 2.58s1.103 2.992 1.257 3.198c.155.206 2.146 3.278 5.2 4.466 3.054 1.188 3.054.793 3.606.742.553-.052 1.827-.747 2.084-1.468.257-.72.257-1.338.18-1.468-.077-.13-.283-.206-.591-.36z"/></svg>
-                Check Available Cassia Units
-              </a>
+              <ul class="pj-plan-points">
+                <li>Wider, deeper lot than Pine, with a ground-floor bedroom and rear patio.</li>
+              </ul>
             </div>
-          </article>
-          <article class="kt-detail" id="type-oak" data-type="oak" data-title="Oak">
-            <div class="kt-d-plan"><a href="../photos/the-kews/kew-green-oak-floor-plan.jpg" target="_blank" rel="noopener"><img src="../photos/the-kews/kew-green-oak-floor-plan.jpg" alt="Oak at The Kews Kew Green floor plan, developer brochure" loading="lazy" decoding="async"></a><p class="kt-d-hint">Tap the plan to open it full size.</p></div>
-            <div class="pj-plan-info">
-              <div>
-                <span class="pj-plan-tag">Kew Green 2 &middot; Three-storey semi-D</span>
-                <h3 class="pj-plan-title">6. Oak</h3>
-                <div class="pj-plan-specs">
-                  <div class="pj-plan-spec"><span>Land Size</span><strong>39' / 40' / 45' &times; 90'</strong></div>
-                  <div class="pj-plan-spec"><span>Built-up</span><strong>4,679 sq ft (4,975 with basement)</strong></div>
-                  <div class="pj-plan-spec"><span>Bed / Bath</span><strong>6 / 7 + powder</strong></div>
-                  <div class="pj-plan-spec"><span>Units</span><strong>56 (50 + 6 with basement)</strong></div>
-                </div>
-                <ul class="pj-plan-points">
-                  <li>The largest Kew Green home, with a second-floor junior master suite. <a href="../photos/the-kews/kew-green-oak-basement-floor-plan.jpg" target="_blank" rel="noopener">See the basement version</a>.</li>
-                </ul>
+            <a class="pj-wa-btn" href="https://wa.me/601156348518?text=Hi%20Sam%2C%20I%27m%20interested%20in%20The%20Kews%20Kew%20Green%20(Fir).%20Could%20you%20share%20available%20units%20and%20the%20latest%20price%3F" target="_blank" rel="noopener">
+              <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.001 3C9.108 3 3.5 8.609 3.5 15.502c0 2.61.788 5.038 2.131 7.066L4 29l6.61-1.598a12.39 12.39 0 0 0 5.39 1.245h.001c6.892 0 12.499-5.609 12.499-12.502C28.5 9.252 22.892 3 16.001 3zm0 22.7h-.001a10.18 10.18 0 0 1-5.196-1.43l-.373-.222-3.892.942.97-3.83-.243-.394a10.16 10.16 0 0 1-1.567-5.464c0-5.628 4.587-10.205 10.305-10.205 2.752 0 5.34 1.073 7.286 3.021a10.235 10.235 0 0 1 3.014 7.287c0 5.627-4.692 10.295-10.303 10.295zm5.633-7.713c-.309-.155-1.827-.901-2.11-1.005-.282-.103-.488-.155-.694.155-.205.31-.797 1.005-.977 1.211-.18.206-.36.232-.668.078-.309-.155-1.302-.48-2.481-1.532-.917-.817-1.536-1.826-1.716-2.134-.18-.31-.02-.477.16-.633.155-.155.36-.41.539-.617.18-.206.232-.36.36-.6.13-.232.065-.438-.04-.617-.103-.18-.694-1.677-.952-2.296-.258-.617-.523-.51-.719-.52-.18-.012-.388-.012-.594-.012-.205 0-.539.077-.822.387-.283.31-1.077 1.057-1.077 2.58s1.103 2.992 1.257 3.198c.155.206 2.146 3.278 5.2 4.466 3.054 1.188 3.054.793 3.606.742.553-.052 1.827-.747 2.084-1.468.257-.72.257-1.338.18-1.468-.077-.13-.283-.206-.591-.36z"/></svg>
+              Check Available Fir Units
+            </a>
+          </div>
+        </div>
+        <div class="pj-layout-panel" role="tabpanel" data-panel="elm">
+          <div class="pj-plan-media">
+            <div class="pj-plan-slide active">
+              <img src="../photos/the-kews/kew-green-elm-floor-plan.jpg" data-full="../photos/the-kews/kew-green-elm-floor-plan.jpg" alt="Elm at The Kews Kew Green floor plan, developer brochure" loading="lazy" decoding="async">
+              <div class="pj-plan-slide-caption">Elm</div>
+            </div>
+            <div class="pj-plan-nav">
+              <div class="pj-plan-nav-btns">
+                <button type="button" class="pj-plan-arrow pj-plan-prev" aria-label="Previous plan">&#8249;</button>
+                <span class="pj-plan-counter">1 / 1</span>
+                <button type="button" class="pj-plan-arrow pj-plan-next" aria-label="Next plan">&#8250;</button>
               </div>
-              <a class="pj-wa-btn" href="https://wa.me/601156348518?text=Hi%20Sam%2C%20I%27m%20interested%20in%20The%20Kews%20Kew%20Green%20(Oak).%20Could%20you%20share%20available%20units%20and%20the%20latest%20price%3F" target="_blank" rel="noopener">
-                <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.001 3C9.108 3 3.5 8.609 3.5 15.502c0 2.61.788 5.038 2.131 7.066L4 29l6.61-1.598a12.39 12.39 0 0 0 5.39 1.245h.001c6.892 0 12.499-5.609 12.499-12.502C28.5 9.252 22.892 3 16.001 3zm0 22.7h-.001a10.18 10.18 0 0 1-5.196-1.43l-.373-.222-3.892.942.97-3.83-.243-.394a10.16 10.16 0 0 1-1.567-5.464c0-5.628 4.587-10.205 10.305-10.205 2.752 0 5.34 1.073 7.286 3.021a10.235 10.235 0 0 1 3.014 7.287c0 5.627-4.692 10.295-10.303 10.295zm5.633-7.713c-.309-.155-1.827-.901-2.11-1.005-.282-.103-.488-.155-.694.155-.205.31-.797 1.005-.977 1.211-.18.206-.36.232-.668.078-.309-.155-1.302-.48-2.481-1.532-.917-.817-1.536-1.826-1.716-2.134-.18-.31-.02-.477.16-.633.155-.155.36-.41.539-.617.18-.206.232-.36.36-.6.13-.232.065-.438-.04-.617-.103-.18-.694-1.677-.952-2.296-.258-.617-.523-.51-.719-.52-.18-.012-.388-.012-.594-.012-.205 0-.539.077-.822.387-.283.31-1.077 1.057-1.077 2.58s1.103 2.992 1.257 3.198c.155.206 2.146 3.278 5.2 4.466 3.054 1.188 3.054.793 3.606.742.553-.052 1.827-.747 2.084-1.468.257-.72.257-1.338.18-1.468-.077-.13-.283-.206-.591-.36z"/></svg>
-                Check Available Oak Units
-              </a>
+              <button type="button" class="pj-plan-zoom-link">Zoom floor plan &#x2922;</button>
             </div>
-          </article>
-          <article class="kt-detail" id="type-birch" data-type="birch" data-title="Birch">
-            <div class="kt-d-plan"><a href="../photos/the-kews/kew-green-birch-floor-plan.jpg" target="_blank" rel="noopener"><img src="../photos/the-kews/kew-green-birch-floor-plan.jpg" alt="Birch at The Kews Kew Green floor plan, developer brochure" loading="lazy" decoding="async"></a><p class="kt-d-hint">Tap the plan to open it full size.</p></div>
-            <div class="pj-plan-info">
-              <div>
-                <span class="pj-plan-tag">Kew Green 2 &middot; Double-storey semi-D</span>
-                <h3 class="pj-plan-title">7. Birch</h3>
-                <div class="pj-plan-specs">
-                  <div class="pj-plan-spec"><span>Land Size</span><strong>39' &times; 90' or 120'</strong></div>
-                  <div class="pj-plan-spec"><span>Built-up</span><strong>3,660 &ndash; 4,091 sq ft</strong></div>
-                  <div class="pj-plan-spec"><span>Bed / Bath</span><strong>5 / 6 + powder</strong></div>
-                  <div class="pj-plan-spec"><span>Units</span><strong>12</strong></div>
-                </div>
-                <ul class="pj-plan-points">
-                  <li>Semi-D on a 90 ft or 120 ft deep lot, with Bedroom 5 downstairs.</li>
-                </ul>
+          </div>
+          <div class="pj-plan-info">
+            <div>
+              <span class="pj-plan-tag">Kew Green 1</span>
+              <h3 class="pj-plan-title">3. Elm</h3>
+              <div class="pj-plan-specs">
+                <div class="pj-plan-spec"><span>Land Size</span><strong>22' &times; 90'</strong></div>
+                <div class="pj-plan-spec"><span>Built-up</span><strong>3,433 sq ft</strong></div>
+                <div class="pj-plan-spec"><span>Bed / Bath</span><strong>4 / 6</strong></div>
+                <div class="pj-plan-spec"><span>Units</span><strong>39</strong></div>
               </div>
-              <a class="pj-wa-btn" href="https://wa.me/601156348518?text=Hi%20Sam%2C%20I%27m%20interested%20in%20The%20Kews%20Kew%20Green%20(Birch).%20Could%20you%20share%20available%20units%20and%20the%20latest%20price%3F" target="_blank" rel="noopener">
-                <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.001 3C9.108 3 3.5 8.609 3.5 15.502c0 2.61.788 5.038 2.131 7.066L4 29l6.61-1.598a12.39 12.39 0 0 0 5.39 1.245h.001c6.892 0 12.499-5.609 12.499-12.502C28.5 9.252 22.892 3 16.001 3zm0 22.7h-.001a10.18 10.18 0 0 1-5.196-1.43l-.373-.222-3.892.942.97-3.83-.243-.394a10.16 10.16 0 0 1-1.567-5.464c0-5.628 4.587-10.205 10.305-10.205 2.752 0 5.34 1.073 7.286 3.021a10.235 10.235 0 0 1 3.014 7.287c0 5.627-4.692 10.295-10.303 10.295zm5.633-7.713c-.309-.155-1.827-.901-2.11-1.005-.282-.103-.488-.155-.694.155-.205.31-.797 1.005-.977 1.211-.18.206-.36.232-.668.078-.309-.155-1.302-.48-2.481-1.532-.917-.817-1.536-1.826-1.716-2.134-.18-.31-.02-.477.16-.633.155-.155.36-.41.539-.617.18-.206.232-.36.36-.6.13-.232.065-.438-.04-.617-.103-.18-.694-1.677-.952-2.296-.258-.617-.523-.51-.719-.52-.18-.012-.388-.012-.594-.012-.205 0-.539.077-.822.387-.283.31-1.077 1.057-1.077 2.58s1.103 2.992 1.257 3.198c.155.206 2.146 3.278 5.2 4.466 3.054 1.188 3.054.793 3.606.742.553-.052 1.827-.747 2.084-1.468.257-.72.257-1.338.18-1.468-.077-.13-.283-.206-.591-.36z"/></svg>
-                Check Available Birch Units
-              </a>
+              <ul class="pj-plan-points">
+                <li>Three floors, with a second-floor entertainment area, bathroom and balcony.</li>
+              </ul>
             </div>
-          </article>
+            <a class="pj-wa-btn" href="https://wa.me/601156348518?text=Hi%20Sam%2C%20I%27m%20interested%20in%20The%20Kews%20Kew%20Green%20(Elm).%20Could%20you%20share%20available%20units%20and%20the%20latest%20price%3F" target="_blank" rel="noopener">
+              <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.001 3C9.108 3 3.5 8.609 3.5 15.502c0 2.61.788 5.038 2.131 7.066L4 29l6.61-1.598a12.39 12.39 0 0 0 5.39 1.245h.001c6.892 0 12.499-5.609 12.499-12.502C28.5 9.252 22.892 3 16.001 3zm0 22.7h-.001a10.18 10.18 0 0 1-5.196-1.43l-.373-.222-3.892.942.97-3.83-.243-.394a10.16 10.16 0 0 1-1.567-5.464c0-5.628 4.587-10.205 10.305-10.205 2.752 0 5.34 1.073 7.286 3.021a10.235 10.235 0 0 1 3.014 7.287c0 5.627-4.692 10.295-10.303 10.295zm5.633-7.713c-.309-.155-1.827-.901-2.11-1.005-.282-.103-.488-.155-.694.155-.205.31-.797 1.005-.977 1.211-.18.206-.36.232-.668.078-.309-.155-1.302-.48-2.481-1.532-.917-.817-1.536-1.826-1.716-2.134-.18-.31-.02-.477.16-.633.155-.155.36-.41.539-.617.18-.206.232-.36.36-.6.13-.232.065-.438-.04-.617-.103-.18-.694-1.677-.952-2.296-.258-.617-.523-.51-.719-.52-.18-.012-.388-.012-.594-.012-.205 0-.539.077-.822.387-.283.31-1.077 1.057-1.077 2.58s1.103 2.992 1.257 3.198c.155.206 2.146 3.278 5.2 4.466 3.054 1.188 3.054.793 3.606.742.553-.052 1.827-.747 2.084-1.468.257-.72.257-1.338.18-1.468-.077-.13-.283-.206-.591-.36z"/></svg>
+              Check Available Elm Units
+            </a>
+          </div>
+        </div>
+        <div class="pj-layout-panel" role="tabpanel" data-panel="palm">
+          <div class="pj-plan-media">
+            <div class="pj-plan-slide active">
+              <img src="../photos/the-kews/kew-green-palm-floor-plan.jpg" data-full="../photos/the-kews/kew-green-palm-floor-plan.jpg" alt="Palm at The Kews Kew Green floor plan, developer brochure" loading="lazy" decoding="async">
+              <div class="pj-plan-slide-caption">Palm</div>
+            </div>
+            <div class="pj-plan-nav">
+              <div class="pj-plan-nav-btns">
+                <button type="button" class="pj-plan-arrow pj-plan-prev" aria-label="Previous plan">&#8249;</button>
+                <span class="pj-plan-counter">1 / 1</span>
+                <button type="button" class="pj-plan-arrow pj-plan-next" aria-label="Next plan">&#8250;</button>
+              </div>
+              <button type="button" class="pj-plan-zoom-link">Zoom floor plan &#x2922;</button>
+            </div>
+          </div>
+          <div class="pj-plan-info">
+            <div>
+              <span class="pj-plan-tag">Kew Green 2</span>
+              <h3 class="pj-plan-title">4. Palm</h3>
+              <div class="pj-plan-specs">
+                <div class="pj-plan-spec"><span>Land Size</span><strong>24' &times; 70'</strong></div>
+                <div class="pj-plan-spec"><span>Built-up</span><strong>2,497 sq ft</strong></div>
+                <div class="pj-plan-spec"><span>Bed / Bath</span><strong>4 / 4</strong></div>
+                <div class="pj-plan-spec"><span>Units</span><strong>16</strong></div>
+              </div>
+              <ul class="pj-plan-points">
+                <li>Wider 24-foot frontage with two store rooms, a patio and a balcony.</li>
+              </ul>
+            </div>
+            <a class="pj-wa-btn" href="https://wa.me/601156348518?text=Hi%20Sam%2C%20I%27m%20interested%20in%20The%20Kews%20Kew%20Green%20(Palm).%20Could%20you%20share%20available%20units%20and%20the%20latest%20price%3F" target="_blank" rel="noopener">
+              <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.001 3C9.108 3 3.5 8.609 3.5 15.502c0 2.61.788 5.038 2.131 7.066L4 29l6.61-1.598a12.39 12.39 0 0 0 5.39 1.245h.001c6.892 0 12.499-5.609 12.499-12.502C28.5 9.252 22.892 3 16.001 3zm0 22.7h-.001a10.18 10.18 0 0 1-5.196-1.43l-.373-.222-3.892.942.97-3.83-.243-.394a10.16 10.16 0 0 1-1.567-5.464c0-5.628 4.587-10.205 10.305-10.205 2.752 0 5.34 1.073 7.286 3.021a10.235 10.235 0 0 1 3.014 7.287c0 5.627-4.692 10.295-10.303 10.295zm5.633-7.713c-.309-.155-1.827-.901-2.11-1.005-.282-.103-.488-.155-.694.155-.205.31-.797 1.005-.977 1.211-.18.206-.36.232-.668.078-.309-.155-1.302-.48-2.481-1.532-.917-.817-1.536-1.826-1.716-2.134-.18-.31-.02-.477.16-.633.155-.155.36-.41.539-.617.18-.206.232-.36.36-.6.13-.232.065-.438-.04-.617-.103-.18-.694-1.677-.952-2.296-.258-.617-.523-.51-.719-.52-.18-.012-.388-.012-.594-.012-.205 0-.539.077-.822.387-.283.31-1.077 1.057-1.077 2.58s1.103 2.992 1.257 3.198c.155.206 2.146 3.278 5.2 4.466 3.054 1.188 3.054.793 3.606.742.553-.052 1.827-.747 2.084-1.468.257-.72.257-1.338.18-1.468-.077-.13-.283-.206-.591-.36z"/></svg>
+              Check Available Palm Units
+            </a>
+          </div>
+        </div>
+        <div class="pj-layout-panel" role="tabpanel" data-panel="cassia">
+          <div class="pj-plan-media">
+            <div class="pj-plan-slide active">
+              <img src="../photos/the-kews/kew-green-cassia-floor-plan.jpg" data-full="../photos/the-kews/kew-green-cassia-floor-plan.jpg" alt="Cassia at The Kews Kew Green floor plan, developer brochure" loading="lazy" decoding="async">
+              <div class="pj-plan-slide-caption">Cassia</div>
+            </div>
+            <div class="pj-plan-nav">
+              <div class="pj-plan-nav-btns">
+                <button type="button" class="pj-plan-arrow pj-plan-prev" aria-label="Previous plan">&#8249;</button>
+                <span class="pj-plan-counter">1 / 1</span>
+                <button type="button" class="pj-plan-arrow pj-plan-next" aria-label="Next plan">&#8250;</button>
+              </div>
+              <button type="button" class="pj-plan-zoom-link">Zoom floor plan &#x2922;</button>
+            </div>
+          </div>
+          <div class="pj-plan-info">
+            <div>
+              <span class="pj-plan-tag">Kew Green 2</span>
+              <h3 class="pj-plan-title">5. Cassia</h3>
+              <div class="pj-plan-specs">
+                <div class="pj-plan-spec"><span>Land Size</span><strong>34' &times; 75'</strong></div>
+                <div class="pj-plan-spec"><span>Built-up</span><strong>2,710 sq ft (2,787 with balcony)</strong></div>
+                <div class="pj-plan-spec"><span>Bed / Bath</span><strong>4 / 5</strong></div>
+                <div class="pj-plan-spec"><span>Units</span><strong>76 (60 + 16 with balcony)</strong></div>
+              </div>
+              <ul class="pj-plan-points">
+                <li>Wet and dry kitchen and a ground-floor bedroom; balcony version available.</li>
+              </ul>
+            </div>
+            <a class="pj-wa-btn" href="https://wa.me/601156348518?text=Hi%20Sam%2C%20I%27m%20interested%20in%20The%20Kews%20Kew%20Green%20(Cassia).%20Could%20you%20share%20available%20units%20and%20the%20latest%20price%3F" target="_blank" rel="noopener">
+              <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.001 3C9.108 3 3.5 8.609 3.5 15.502c0 2.61.788 5.038 2.131 7.066L4 29l6.61-1.598a12.39 12.39 0 0 0 5.39 1.245h.001c6.892 0 12.499-5.609 12.499-12.502C28.5 9.252 22.892 3 16.001 3zm0 22.7h-.001a10.18 10.18 0 0 1-5.196-1.43l-.373-.222-3.892.942.97-3.83-.243-.394a10.16 10.16 0 0 1-1.567-5.464c0-5.628 4.587-10.205 10.305-10.205 2.752 0 5.34 1.073 7.286 3.021a10.235 10.235 0 0 1 3.014 7.287c0 5.627-4.692 10.295-10.303 10.295zm5.633-7.713c-.309-.155-1.827-.901-2.11-1.005-.282-.103-.488-.155-.694.155-.205.31-.797 1.005-.977 1.211-.18.206-.36.232-.668.078-.309-.155-1.302-.48-2.481-1.532-.917-.817-1.536-1.826-1.716-2.134-.18-.31-.02-.477.16-.633.155-.155.36-.41.539-.617.18-.206.232-.36.36-.6.13-.232.065-.438-.04-.617-.103-.18-.694-1.677-.952-2.296-.258-.617-.523-.51-.719-.52-.18-.012-.388-.012-.594-.012-.205 0-.539.077-.822.387-.283.31-1.077 1.057-1.077 2.58s1.103 2.992 1.257 3.198c.155.206 2.146 3.278 5.2 4.466 3.054 1.188 3.054.793 3.606.742.553-.052 1.827-.747 2.084-1.468.257-.72.257-1.338.18-1.468-.077-.13-.283-.206-.591-.36z"/></svg>
+              Check Available Cassia Units
+            </a>
+          </div>
+        </div>
+        <div class="pj-layout-panel" role="tabpanel" data-panel="oak">
+          <div class="pj-plan-media">
+            <div class="pj-plan-slide active">
+              <img src="../photos/the-kews/kew-green-oak-floor-plan.jpg" data-full="../photos/the-kews/kew-green-oak-floor-plan.jpg" alt="Oak at The Kews Kew Green floor plan, developer brochure" loading="lazy" decoding="async">
+              <div class="pj-plan-slide-caption">Oak</div>
+            </div>
+            <div class="pj-plan-slide">
+              <img src="../photos/the-kews/kew-green-oak-basement-floor-plan.jpg" data-full="../photos/the-kews/kew-green-oak-basement-floor-plan.jpg" alt="Oak with basement at The Kews Kew Green floor plan, developer brochure" loading="lazy" decoding="async">
+              <div class="pj-plan-slide-caption">Oak with basement</div>
+            </div>
+            <div class="pj-plan-nav">
+              <div class="pj-plan-nav-btns">
+                <button type="button" class="pj-plan-arrow pj-plan-prev" aria-label="Previous plan">&#8249;</button>
+                <span class="pj-plan-counter">1 / 2</span>
+                <button type="button" class="pj-plan-arrow pj-plan-next" aria-label="Next plan">&#8250;</button>
+              </div>
+              <button type="button" class="pj-plan-zoom-link">Zoom floor plan &#x2922;</button>
+            </div>
+          </div>
+          <div class="pj-plan-info">
+            <div>
+              <span class="pj-plan-tag">Kew Green 2</span>
+              <h3 class="pj-plan-title">6. Oak</h3>
+              <div class="pj-plan-specs">
+                <div class="pj-plan-spec"><span>Land Size</span><strong>39' / 40' / 45' &times; 90'</strong></div>
+                <div class="pj-plan-spec"><span>Built-up</span><strong>4,679 sq ft (4,975 with basement)</strong></div>
+                <div class="pj-plan-spec"><span>Bed / Bath</span><strong>6 / 7 + powder</strong></div>
+                <div class="pj-plan-spec"><span>Units</span><strong>56 (50 + 6 with basement)</strong></div>
+              </div>
+              <ul class="pj-plan-points">
+                <li>The largest Kew Green home, with a second-floor junior master suite. Use the arrows to see the basement version.</li>
+              </ul>
+            </div>
+            <a class="pj-wa-btn" href="https://wa.me/601156348518?text=Hi%20Sam%2C%20I%27m%20interested%20in%20The%20Kews%20Kew%20Green%20(Oak).%20Could%20you%20share%20available%20units%20and%20the%20latest%20price%3F" target="_blank" rel="noopener">
+              <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.001 3C9.108 3 3.5 8.609 3.5 15.502c0 2.61.788 5.038 2.131 7.066L4 29l6.61-1.598a12.39 12.39 0 0 0 5.39 1.245h.001c6.892 0 12.499-5.609 12.499-12.502C28.5 9.252 22.892 3 16.001 3zm0 22.7h-.001a10.18 10.18 0 0 1-5.196-1.43l-.373-.222-3.892.942.97-3.83-.243-.394a10.16 10.16 0 0 1-1.567-5.464c0-5.628 4.587-10.205 10.305-10.205 2.752 0 5.34 1.073 7.286 3.021a10.235 10.235 0 0 1 3.014 7.287c0 5.627-4.692 10.295-10.303 10.295zm5.633-7.713c-.309-.155-1.827-.901-2.11-1.005-.282-.103-.488-.155-.694.155-.205.31-.797 1.005-.977 1.211-.18.206-.36.232-.668.078-.309-.155-1.302-.48-2.481-1.532-.917-.817-1.536-1.826-1.716-2.134-.18-.31-.02-.477.16-.633.155-.155.36-.41.539-.617.18-.206.232-.36.36-.6.13-.232.065-.438-.04-.617-.103-.18-.694-1.677-.952-2.296-.258-.617-.523-.51-.719-.52-.18-.012-.388-.012-.594-.012-.205 0-.539.077-.822.387-.283.31-1.077 1.057-1.077 2.58s1.103 2.992 1.257 3.198c.155.206 2.146 3.278 5.2 4.466 3.054 1.188 3.054.793 3.606.742.553-.052 1.827-.747 2.084-1.468.257-.72.257-1.338.18-1.468-.077-.13-.283-.206-.591-.36z"/></svg>
+              Check Available Oak Units
+            </a>
+          </div>
+        </div>
+        <div class="pj-layout-panel" role="tabpanel" data-panel="birch">
+          <div class="pj-plan-media">
+            <div class="pj-plan-slide active">
+              <img src="../photos/the-kews/kew-green-birch-floor-plan.jpg" data-full="../photos/the-kews/kew-green-birch-floor-plan.jpg" alt="Birch at The Kews Kew Green floor plan, developer brochure" loading="lazy" decoding="async">
+              <div class="pj-plan-slide-caption">Birch</div>
+            </div>
+            <div class="pj-plan-nav">
+              <div class="pj-plan-nav-btns">
+                <button type="button" class="pj-plan-arrow pj-plan-prev" aria-label="Previous plan">&#8249;</button>
+                <span class="pj-plan-counter">1 / 1</span>
+                <button type="button" class="pj-plan-arrow pj-plan-next" aria-label="Next plan">&#8250;</button>
+              </div>
+              <button type="button" class="pj-plan-zoom-link">Zoom floor plan &#x2922;</button>
+            </div>
+          </div>
+          <div class="pj-plan-info">
+            <div>
+              <span class="pj-plan-tag">Kew Green 2</span>
+              <h3 class="pj-plan-title">7. Birch</h3>
+              <div class="pj-plan-specs">
+                <div class="pj-plan-spec"><span>Land Size</span><strong>39' &times; 90' or 120'</strong></div>
+                <div class="pj-plan-spec"><span>Built-up</span><strong>3,660 &ndash; 4,091 sq ft</strong></div>
+                <div class="pj-plan-spec"><span>Bed / Bath</span><strong>5 / 6 + powder</strong></div>
+                <div class="pj-plan-spec"><span>Units</span><strong>12</strong></div>
+              </div>
+              <ul class="pj-plan-points">
+                <li>Semi-D on a 90 ft or 120 ft deep lot, with Bedroom 5 downstairs.</li>
+              </ul>
+            </div>
+            <a class="pj-wa-btn" href="https://wa.me/601156348518?text=Hi%20Sam%2C%20I%27m%20interested%20in%20The%20Kews%20Kew%20Green%20(Birch).%20Could%20you%20share%20available%20units%20and%20the%20latest%20price%3F" target="_blank" rel="noopener">
+              <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.001 3C9.108 3 3.5 8.609 3.5 15.502c0 2.61.788 5.038 2.131 7.066L4 29l6.61-1.598a12.39 12.39 0 0 0 5.39 1.245h.001c6.892 0 12.499-5.609 12.499-12.502C28.5 9.252 22.892 3 16.001 3zm0 22.7h-.001a10.18 10.18 0 0 1-5.196-1.43l-.373-.222-3.892.942.97-3.83-.243-.394a10.16 10.16 0 0 1-1.567-5.464c0-5.628 4.587-10.205 10.305-10.205 2.752 0 5.34 1.073 7.286 3.021a10.235 10.235 0 0 1 3.014 7.287c0 5.627-4.692 10.295-10.303 10.295zm5.633-7.713c-.309-.155-1.827-.901-2.11-1.005-.282-.103-.488-.155-.694.155-.205.31-.797 1.005-.977 1.211-.18.206-.36.232-.668.078-.309-.155-1.302-.48-2.481-1.532-.917-.817-1.536-1.826-1.716-2.134-.18-.31-.02-.477.16-.633.155-.155.36-.41.539-.617.18-.206.232-.36.36-.6.13-.232.065-.438-.04-.617-.103-.18-.694-1.677-.952-2.296-.258-.617-.523-.51-.719-.52-.18-.012-.388-.012-.594-.012-.205 0-.539.077-.822.387-.283.31-1.077 1.057-1.077 2.58s1.103 2.992 1.257 3.198c.155.206 2.146 3.278 5.2 4.466 3.054 1.188 3.054.793 3.606.742.553-.052 1.827-.747 2.084-1.468.257-.72.257-1.338.18-1.468-.077-.13-.283-.206-.591-.36z"/></svg>
+              Check Available Birch Units
+            </a>
+          </div>
         </div>
       </div>
     </section>
-
-    <dialog class="kt-modal" aria-label="Floor plan and details">
-      <div class="kt-modal-bar"><div class="kt-tabs" role="tablist" aria-label="House types"><button class="pj-tab" type="button" role="tab" data-type="pine" aria-selected="false">1 &middot; Pine</button><button class="pj-tab" type="button" role="tab" data-type="fir" aria-selected="false">2 &middot; Fir</button><button class="pj-tab" type="button" role="tab" data-type="elm" aria-selected="false">3 &middot; Elm</button><button class="pj-tab" type="button" role="tab" data-type="palm" aria-selected="false">4 &middot; Palm</button><button class="pj-tab" type="button" role="tab" data-type="cassia" aria-selected="false">5 &middot; Cassia</button><button class="pj-tab" type="button" role="tab" data-type="oak" aria-selected="false">6 &middot; Oak</button><button class="pj-tab" type="button" role="tab" data-type="birch" aria-selected="false">7 &middot; Birch</button></div><button class="kt-close" type="button" aria-label="Close">&times;</button></div>
-      <div class="kt-modal-body"></div>
-      <div class="kt-modal-nav"><button class="kt-prev" type="button">&larr; Previous type</button><button class="kt-next" type="button">Next type &rarr;</button></div>
-    </dialog>
 
     <!-- 5. KEY FEATURES & FACILITIES -->
     <section class="pj-section" id="features">
@@ -527,7 +576,6 @@
               <li>Families who often drive through the Second Link to Tuas.</li>
               <li>Multi-generation families who need a ground-floor bedroom.</li>
               <li>First landed-home buyers looking at a freehold link from about RM 1.06M.</li>
-              <li>Buyers who prefer a quieter setting away from busier commercial areas.</li>
             </ul>
           </div>
           <div class="pj-fit-card">
@@ -572,7 +620,7 @@
             <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.001 3C9.108 3 3.5 8.609 3.5 15.502c0 2.61.788 5.038 2.131 7.066L4 29l6.61-1.598a12.39 12.39 0 0 0 5.39 1.245h.001c6.892 0 12.499-5.609 12.499-12.502C28.5 9.252 22.892 3 16.001 3zm0 22.7h-.001a10.18 10.18 0 0 1-5.196-1.43l-.373-.222-3.892.942.97-3.83-.243-.394a10.16 10.16 0 0 1-1.567-5.464c0-5.628 4.587-10.205 10.305-10.205 2.752 0 5.34 1.073 7.286 3.021a10.235 10.235 0 0 1 3.014 7.287c0 5.627-4.692 10.295-10.303 10.295zm5.633-7.713c-.309-.155-1.827-.901-2.11-1.005-.282-.103-.488-.155-.694.155-.205.31-.797 1.005-.977 1.211-.18.206-.36.232-.668.078-.309-.155-1.302-.48-2.481-1.532-.917-.817-1.536-1.826-1.716-2.134-.18-.31-.02-.477.16-.633.155-.155.36-.41.539-.617.18-.206.232-.36.36-.6.13-.232.065-.438-.04-.617-.103-.18-.694-1.677-.952-2.296-.258-.617-.523-.51-.719-.52-.18-.012-.388-.012-.594-.012-.205 0-.539.077-.822.387-.283.31-1.077 1.057-1.077 2.58s1.103 2.992 1.257 3.198c.155.206 2.146 3.278 5.2 4.466 3.054 1.188 3.054.793 3.606.742.553-.052 1.827-.747 2.084-1.468.257-.72.257-1.338.18-1.468-.077-.13-.283-.206-.591-.36z"/></svg>
             WhatsApp Sam for Kew Green Unit List &amp; Prices
           </a>
-          <p class="pj-cta-fine">Prices, sizes, unit counts and completion dates are indicative and subject to the developer&rsquo;s latest price list and final confirmation before booking. Developer: WM Senibong (Kews Senibong Sdn Bhd). Advertising &amp; sales permits: 30871-1/12-2027/1107(N)-(S) and 30871-2/10-2028/0822(N)-(S). Images and plans are for illustration only.</p>
+          <p class="pj-cta-fine">Prices, sizes and dates are indicative and subject to the developer&rsquo;s latest price list. Permits: 30871-1/12-2027/1107(N)-(S) and 30871-2/10-2028/0822(N)-(S). Images are for illustration only.</p>
         </div>
       </div>
     </section>
@@ -620,63 +668,14 @@
   <script src="../js/main.js?v=4.40"></script>
   <script src="../project-page.js?v=1.0"></script>
   <script>
-  (function () {
-    var dlg = document.querySelector('.kt-modal');
-    if (!dlg) return;
-    var body = dlg.querySelector('.kt-modal-body');
-    var tabs = dlg.querySelector('.kt-tabs');
-    var order = Array.prototype.map.call(document.querySelectorAll('.kt-detail'), function (d) { return d.getAttribute('data-type'); });
-    var current = null, opener = null;
-    function hot(type, on) {
-      document.querySelectorAll('.kt-pin[data-type="' + type + '"], .kt-open[data-type="' + type + '"]').forEach(function (el) { el.classList.toggle('is-hot', on); });
-    }
-    function show(type) {
-      var src = document.getElementById('type-' + type);
-      if (!src) return;
-      current = type;
-      var copy = src.cloneNode(true);
-      copy.removeAttribute('id');
-      body.innerHTML = '';
-      body.appendChild(copy);
-      body.scrollTop = 0;
-      tabs.querySelectorAll('.pj-tab').forEach(function (t) {
-        var sel = t.getAttribute('data-type') === type;
-        t.classList.toggle('active', sel);
-        t.setAttribute('aria-selected', sel ? 'true' : 'false');
-        if (sel && t.scrollIntoView) t.scrollIntoView({ block: 'nearest', inline: 'center' });
-      });
-      dlg.setAttribute('aria-label', src.getAttribute('data-title') + ' floor plan and details');
-      if (history.replaceState) history.replaceState(null, '', '#type-' + type);
-    }
-    function open(type, from) {
-      opener = from || null;
-      show(type);
-      if (!dlg.open) { if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); }
-      document.documentElement.classList.add('kt-lock');
-    }
-    function close() { if (dlg.close) dlg.close(); else { dlg.removeAttribute('open'); onClose(); } }
-    function step(n) { var i = order.indexOf(current); show(order[(i + n + order.length) % order.length]); }
-    document.querySelectorAll('.kt-pin, .kt-open').forEach(function (el) {
-      var t = el.getAttribute('data-type');
-      el.addEventListener('click', function () { open(t, el); });
-      ['mouseenter', 'focus'].forEach(function (ev) { el.addEventListener(ev, function () { hot(t, true); }); });
-      ['mouseleave', 'blur'].forEach(function (ev) { el.addEventListener(ev, function () { hot(t, false); }); });
+  document.querySelectorAll('.kt-pin').forEach(function (pin) {
+    pin.addEventListener('click', function () {
+      var tab = document.querySelector('[data-pj-layouts] .pj-tab[data-tab="' + pin.getAttribute('data-type') + '"]');
+      if (!tab) return;
+      tab.click();
+      window.scrollTo({ top: tab.closest('.pj-tab-bar').getBoundingClientRect().top + window.pageYOffset - 90, behavior: 'smooth' });
     });
-    tabs.addEventListener('click', function (ev) { var t = ev.target.closest('.pj-tab'); if (t) show(t.getAttribute('data-type')); });
-    dlg.querySelector('.kt-prev').addEventListener('click', function () { step(-1); });
-    dlg.querySelector('.kt-next').addEventListener('click', function () { step(1); });
-    dlg.querySelector('.kt-close').addEventListener('click', close);
-    dlg.addEventListener('click', function (ev) { if (ev.target === dlg) close(); });
-    dlg.addEventListener('keydown', function (ev) { if (ev.key === 'ArrowRight') step(1); else if (ev.key === 'ArrowLeft') step(-1); });
-    function onClose() {
-      document.documentElement.classList.remove('kt-lock');
-      if (history.replaceState) history.replaceState(null, '', location.pathname + location.search);
-      if (opener && opener.focus) opener.focus();
-    }
-    dlg.addEventListener('close', onClose);
-    var m = location.hash.match(/^#type-([a-z0-9-]+)$/);
-    if (m && order.indexOf(m[1]) > -1) open(m[1]);
-  })();
+  });
   </script>
 </body>
 </html>

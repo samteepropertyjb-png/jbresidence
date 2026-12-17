@@ -63,45 +63,13 @@
   }
   </script>
   <style>
-    /* The Kews only: interactive site plan + single-window floor-plan modal (not in shared project-page.css) */
-    .kt-map-scroll { overflow-x: auto; border: 1px solid var(--pj-line); border-radius: var(--pj-radius); background: #F6F3EC; box-shadow: var(--pj-shadow); -webkit-overflow-scrolling: touch; }
-    .kt-map { position: relative; min-width: 100%; }
+    /* The Kews only: site-plan pin positions (pins switch the standard layout tabs below) */
+    .kt-map-scroll { overflow-x: auto; border-radius: var(--pj-radius); -webkit-overflow-scrolling: touch; }
+    .kt-map { position: relative; }
     .kt-map > img { display: block; width: 100%; height: auto; }
-    .kt-pin { position: absolute; transform: translate(-50%, -50%); width: 36px; height: 36px; padding: 0; border: 3px solid #fff; border-radius: 50%; background: var(--pj-navy); color: #fff; font: 700 .92rem/1 var(--font-body, 'Jost', sans-serif); cursor: pointer; box-shadow: 0 6px 16px rgba(10,27,46,.35); transition: transform .15s ease, background .15s ease; }
-    .kt-pin:hover, .kt-pin:focus-visible, .kt-pin.is-hot { background: var(--pj-gold); transform: translate(-50%, -50%) scale(1.15); outline: none; }
-    .kt-pin span { position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%); padding: 5px 10px; border-radius: 6px; background: var(--pj-navy); color: #fff; font-size: .74rem; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .15s ease; }
-    .kt-pin:hover span, .kt-pin:focus-visible span, .kt-pin.is-hot span { opacity: 1; }
-    .kt-map-cap { margin: 10px 2px 0; color: var(--pj-muted); font-size: .84rem; }
-    .kt-swipe { display: none; }
-    .kt-phase { margin: 30px 0 4px; }
-    .kt-phase + .pj-sub { margin: 0 0 14px; }
-    .kt-open.is-hot { border-color: var(--pj-gold); }
-    .kt-details { display: none; }
-    html.kt-lock { overflow: hidden; }
-    .kt-modal { position: fixed; inset: 0; margin: auto; width: min(1180px, 96vw); max-width: none; height: min(860px, 94vh); max-height: none; padding: 0; border: 0; border-radius: var(--pj-radius); background: #fff; color: var(--pj-ink); box-shadow: 0 30px 80px rgba(0,0,0,.35); overflow: hidden; }
-    .kt-modal[open] { display: flex; flex-direction: column; }
-    .kt-modal::backdrop { background: rgba(10,27,46,.75); }
-    .kt-modal-bar { display: flex; align-items: center; gap: 12px; padding: 10px 12px 10px 16px; border-bottom: 1px solid var(--pj-line); }
-    .kt-tabs { display: flex; gap: 6px; flex: 1; overflow-x: auto; padding: 2px; }
-    .kt-tabs .pj-tab { flex: none; margin: 0; }
-    .kt-close { flex: none; width: 40px; height: 40px; border: 0; border-radius: 50%; background: var(--pj-bg); color: var(--pj-navy); font-size: 1.5rem; line-height: 1; cursor: pointer; }
-    .kt-modal-body { flex: 1; min-height: 0; overflow: auto; }
-    .kt-detail { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(300px, 1fr); min-height: 100%; }
-    .kt-d-plan { display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 18px; background: #fff; border-right: 1px solid var(--pj-line); }
-    .kt-d-plan a { display: block; cursor: zoom-in; }
-    .kt-d-plan img { display: block; width: 100%; height: auto; max-height: calc(min(860px, 94vh) - 170px); object-fit: contain; }
-    .kt-d-hint { margin: 0; color: var(--pj-muted); font-size: .78rem; text-align: center; }
-    .kt-modal-nav { display: flex; justify-content: space-between; gap: 12px; padding: 10px 12px; border-top: 1px solid var(--pj-line); }
-    .kt-modal-nav button { padding: 9px 16px; border: 1px solid var(--pj-line); border-radius: 999px; background: #fff; color: var(--pj-navy); font: 700 .82rem/1 var(--font-body, 'Jost', sans-serif); cursor: pointer; }
-    @media (max-width: 760px) {
-      .kt-map { width: 780px; }
-      .kt-swipe { display: inline; }
-      .kt-pin { width: 30px; height: 30px; font-size: .82rem; }
-      .kt-modal { width: 100vw; height: 100dvh; max-height: 100dvh; border-radius: 0; }
-      .kt-detail { grid-template-columns: 1fr; }
-      .kt-d-plan { border-right: 0; border-bottom: 1px solid var(--pj-line); }
-      .kt-d-plan img { max-height: none; }
-    }
+    .kt-pin { position: absolute; transform: translate(-50%, -50%); width: 34px; height: 34px; padding: 0; border: 3px solid #fff; border-radius: 50%; background: var(--pj-navy); color: #fff; font-weight: 700; cursor: pointer; box-shadow: 0 6px 16px rgba(10,27,46,.35); }
+    .kt-pin:hover, .kt-pin:focus-visible { background: var(--pj-gold); outline: none; }
+    @media (max-width: 760px) { .kt-map { width: 780px; } .kt-pin { width: 30px; height: 30px; } }
   </style>
 </head>
 <body class="pj-page">
@@ -242,247 +210,337 @@
       </div>
     </section>
 
-    <!-- 4. INTERACTIVE SITE PLAN & FLOOR PLANS (The Kews) -->
+    <!-- 4. SITE PLAN & FLOOR PLANS (The Kews: pins switch the layout tabs) -->
     <section class="pj-section pj-section-white" id="layouts">
-      <div class="pj-wrap">
+      <div class="pj-wrap" data-pj-layouts>
         <div class="pj-head">
           <span class="pj-eyebrow">Site Plan &amp; Floor Plans</span>
           <h2 class="pj-h2">Tap a number on the site plan to see the layout</h2>
-          <p class="pj-sub">Every house type opens in one window with its floor plan, size and room count. Use the tabs or arrows to move between types.</p>
+          <p class="pj-sub"><strong>Kew Woods 1:</strong> Maple &amp; Cedar terrace homes &middot; 163 units &middot; RM 1.222M &ndash; 2.538M &middot; expected completion January 2029<br><strong>Kew Woods 2:</strong> Cedar, Acacia, Banyan &amp; Redwood &middot; 97 units &middot; RM 1.922M &ndash; 3.39M &middot; expected completion April 2029</p>
         </div>
         <div class="kt-map-scroll">
           <div class="kt-map">
             <img src="/img-r/photos/the-kews/kew-woods-site-plan-map-1200.webp" srcset="/img-r/photos/the-kews/kew-woods-site-plan-map-720.webp 720w, /img-r/photos/the-kews/kew-woods-site-plan-map-1200.webp 1200w, ../photos/the-kews/kew-woods-site-plan-map.jpg 2200w" sizes="(max-width: 760px) 780px, 1120px" data-full="../photos/the-kews/kew-woods-site-plan-map.jpg" alt="Kew Woods site plan with Phase 1 and Phase 2 house types" loading="lazy" decoding="async">
-            <button class="kt-pin" type="button" data-type="maple-a5" style="left:88.5%;top:45%" aria-label="Maple (Type A5): open the floor plan">1<span>Maple (Type A5)</span></button>
-            <button class="kt-pin" type="button" data-type="maple-a4" style="left:77%;top:40%" aria-label="Maple (Type A4): open the floor plan">2<span>Maple (Type A4)</span></button>
-            <button class="kt-pin" type="button" data-type="cedar-a3" style="left:65%;top:72%" aria-label="Cedar (Type A3): open the floor plan">3<span>Cedar (Type A3)</span></button>
-            <button class="kt-pin" type="button" data-type="cedar-a1" style="left:57.5%;top:40%" aria-label="Cedar (Type A1): open the floor plan">4<span>Cedar (Type A1)</span></button>
-            <button class="kt-pin" type="button" data-type="cedar-a1" style="left:44.5%;top:45%" aria-label="Cedar (Type A1): open the floor plan">4<span>Cedar (Type A1)</span></button>
-            <button class="kt-pin" type="button" data-type="cedar-a2" style="left:5%;top:68%" aria-label="Cedar (Type A2): open the floor plan">5<span>Cedar (Type A2)</span></button>
-            <button class="kt-pin" type="button" data-type="acacia" style="left:26.5%;top:68%" aria-label="Acacia: open the floor plan">6<span>Acacia</span></button>
-            <button class="kt-pin" type="button" data-type="banyan" style="left:22.5%;top:49%" aria-label="Banyan: open the floor plan">7<span>Banyan</span></button>
-            <button class="kt-pin" type="button" data-type="redwood" style="left:24.5%;top:38.5%" aria-label="Redwood: open the floor plan">8<span>Redwood</span></button>
+            <button class="kt-pin" type="button" data-type="maple-a5" style="left:88.5%;top:45%" aria-label="Maple (Type A5): show the floor plan">1</button>
+            <button class="kt-pin" type="button" data-type="maple-a4" style="left:77%;top:40%" aria-label="Maple (Type A4): show the floor plan">2</button>
+            <button class="kt-pin" type="button" data-type="cedar-a3" style="left:65%;top:72%" aria-label="Cedar (Type A3): show the floor plan">3</button>
+            <button class="kt-pin" type="button" data-type="cedar-a1" style="left:57.5%;top:40%" aria-label="Cedar (Type A1): show the floor plan">4</button>
+            <button class="kt-pin" type="button" data-type="cedar-a1" style="left:44.5%;top:45%" aria-label="Cedar (Type A1): show the floor plan">4</button>
+            <button class="kt-pin" type="button" data-type="cedar-a2" style="left:5%;top:68%" aria-label="Cedar (Type A2): show the floor plan">5</button>
+            <button class="kt-pin" type="button" data-type="acacia" style="left:26.5%;top:68%" aria-label="Acacia: show the floor plan">6</button>
+            <button class="kt-pin" type="button" data-type="banyan" style="left:22.5%;top:49%" aria-label="Banyan: show the floor plan">7</button>
+            <button class="kt-pin" type="button" data-type="redwood" style="left:24.5%;top:38.5%" aria-label="Redwood: show the floor plan">8</button>
           </div>
         </div>
-        <p class="kt-map-cap">Kew Woods site plan from the developer's brochure. Phase 2 is on the left, Phase 1 on the right, with the clubhouse in the middle. <span class="kt-swipe">Swipe sideways to see the whole plan.</span></p>
-        <h3 class="pj-plan-title kt-phase">Kew Woods 1</h3>
-        <p class="pj-sub">Maple &amp; Cedar terrace homes &middot; 163 units &middot; RM 1.222M &ndash; 2.538M &middot; expected completion January 2029</p>
-        <div class="pj-tab-bar" aria-label="Kew Woods 1 house types">
-          <button type="button" class="pj-tab kt-open" data-type="maple-a5">
-            1 &middot; Maple (Type A5) <small>20' &times; 70' &middot; 2,137 sq ft</small>
+        <p class="pj-sub">Kew Woods site plan from the developer. Phase 1 is on the right, Phase 2 on the left. On a phone, swipe sideways to see the whole plan.</p>
+        <div class="pj-tab-bar" role="tablist" aria-label="House types">
+          <button type="button" class="pj-tab active" role="tab" aria-selected="true" data-tab="maple-a5">
+            1 &middot; Maple (Type A5) <small>2,137 sq ft</small>
           </button>
-          <button type="button" class="pj-tab kt-open" data-type="maple-a4">
-            2 &middot; Maple (Type A4) <small>22' &times; 70' &middot; 2,350 sq ft</small>
+          <button type="button" class="pj-tab" role="tab" aria-selected="false" data-tab="maple-a4">
+            2 &middot; Maple (Type A4) <small>2,350 sq ft</small>
           </button>
-          <button type="button" class="pj-tab kt-open" data-type="cedar-a3">
-            3 &middot; Cedar (Type A3) <small>22' &times; 70' &middot; 3,156&ndash;3,183 sq ft</small>
+          <button type="button" class="pj-tab" role="tab" aria-selected="false" data-tab="cedar-a3">
+            3 &middot; Cedar (Type A3) <small>3,156&ndash;3,183 sq ft</small>
           </button>
-          <button type="button" class="pj-tab kt-open" data-type="cedar-a1">
-            4 &middot; Cedar (Type A1) <small>22' &times; 100' &middot; 4,256&ndash;4,311 sq ft</small>
+          <button type="button" class="pj-tab" role="tab" aria-selected="false" data-tab="cedar-a1">
+            4 &middot; Cedar (Type A1) <small>4,256&ndash;4,311 sq ft</small>
           </button>
-        </div>
-        <h3 class="pj-plan-title kt-phase">Kew Woods 2</h3>
-        <p class="pj-sub">Cedar, Acacia, Banyan &amp; Redwood &middot; 97 units &middot; RM 1.922M &ndash; 3.39M &middot; expected completion April 2029</p>
-        <div class="pj-tab-bar" aria-label="Kew Woods 2 house types">
-          <button type="button" class="pj-tab kt-open" data-type="cedar-a2">
-            5 &middot; Cedar (Type A2) <small>22' &times; 80' &middot; 3,659&ndash;3,702 sq ft</small>
+          <button type="button" class="pj-tab" role="tab" aria-selected="false" data-tab="cedar-a2">
+            5 &middot; Cedar (Type A2) <small>3,659&ndash;3,702 sq ft</small>
           </button>
-          <button type="button" class="pj-tab kt-open" data-type="acacia">
-            6 &middot; Acacia <small>34' &times; 70' &middot; 2,895 sq ft</small>
+          <button type="button" class="pj-tab" role="tab" aria-selected="false" data-tab="acacia">
+            6 &middot; Acacia <small>2,895 sq ft</small>
           </button>
-          <button type="button" class="pj-tab kt-open" data-type="banyan">
-            7 &middot; Banyan <small>34' &times; 70' &middot; 3,868 sq ft</small>
+          <button type="button" class="pj-tab" role="tab" aria-selected="false" data-tab="banyan">
+            7 &middot; Banyan <small>3,868 sq ft</small>
           </button>
-          <button type="button" class="pj-tab kt-open" data-type="redwood">
-            8 &middot; Redwood <small>45' &times; 70' &middot; 4,574 sq ft</small>
+          <button type="button" class="pj-tab" role="tab" aria-selected="false" data-tab="redwood">
+            8 &middot; Redwood <small>4,574 sq ft</small>
           </button>
         </div>
-        <div class="kt-details">
-          <article class="kt-detail" id="type-maple-a5" data-type="maple-a5" data-title="Maple (Type A5)">
-            <div class="kt-d-plan"><a href="../photos/the-kews/kew-woods-maple-a5-floor-plan.jpg" target="_blank" rel="noopener"><img src="../photos/the-kews/kew-woods-maple-a5-floor-plan.jpg" alt="Maple (Type A5) at The Kews Kew Woods floor plan, developer brochure" loading="lazy" decoding="async"></a><p class="kt-d-hint">Tap the plan to open it full size.</p></div>
-            <div class="pj-plan-info">
-              <div>
-                <span class="pj-plan-tag">Kew Woods 1 &middot; Double-storey terrace</span>
-                <h3 class="pj-plan-title">1. Maple (Type A5)</h3>
-                <div class="pj-plan-specs">
-                  <div class="pj-plan-spec"><span>Land Size</span><strong>20' &times; 70'</strong></div>
-                  <div class="pj-plan-spec"><span>Built-up</span><strong>2,137 sq ft</strong></div>
-                  <div class="pj-plan-spec"><span>Bed / Bath</span><strong>4 / 4</strong></div>
-                  <div class="pj-plan-spec"><span>Units</span><strong>62</strong></div>
-                </div>
-                <ul class="pj-plan-points">
-                  <li>Entry point to Kew Woods: ground-floor bedroom with bath, three bedrooms upstairs.</li>
-                </ul>
-              </div>
-              <a class="pj-wa-btn" href="https://wa.me/601156348518?text=Hi%20Sam%2C%20I%27m%20interested%20in%20The%20Kews%20Kew%20Woods%20(Maple%20(Type%20A5)).%20Could%20you%20share%20available%20units%20and%20the%20latest%20price%3F" target="_blank" rel="noopener">
-                <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.001 3C9.108 3 3.5 8.609 3.5 15.502c0 2.61.788 5.038 2.131 7.066L4 29l6.61-1.598a12.39 12.39 0 0 0 5.39 1.245h.001c6.892 0 12.499-5.609 12.499-12.502C28.5 9.252 22.892 3 16.001 3zm0 22.7h-.001a10.18 10.18 0 0 1-5.196-1.43l-.373-.222-3.892.942.97-3.83-.243-.394a10.16 10.16 0 0 1-1.567-5.464c0-5.628 4.587-10.205 10.305-10.205 2.752 0 5.34 1.073 7.286 3.021a10.235 10.235 0 0 1 3.014 7.287c0 5.627-4.692 10.295-10.303 10.295zm5.633-7.713c-.309-.155-1.827-.901-2.11-1.005-.282-.103-.488-.155-.694.155-.205.31-.797 1.005-.977 1.211-.18.206-.36.232-.668.078-.309-.155-1.302-.48-2.481-1.532-.917-.817-1.536-1.826-1.716-2.134-.18-.31-.02-.477.16-.633.155-.155.36-.41.539-.617.18-.206.232-.36.36-.6.13-.232.065-.438-.04-.617-.103-.18-.694-1.677-.952-2.296-.258-.617-.523-.51-.719-.52-.18-.012-.388-.012-.594-.012-.205 0-.539.077-.822.387-.283.31-1.077 1.057-1.077 2.58s1.103 2.992 1.257 3.198c.155.206 2.146 3.278 5.2 4.466 3.054 1.188 3.054.793 3.606.742.553-.052 1.827-.747 2.084-1.468.257-.72.257-1.338.18-1.468-.077-.13-.283-.206-.591-.36z"/></svg>
-                Check Available Maple (Type A5) Units
-              </a>
+        <div class="pj-layout-panel active" role="tabpanel" data-panel="maple-a5">
+          <div class="pj-plan-media">
+            <div class="pj-plan-slide active">
+              <img src="../photos/the-kews/kew-woods-maple-a5-floor-plan.jpg" data-full="../photos/the-kews/kew-woods-maple-a5-floor-plan.jpg" alt="Maple (Type A5) at The Kews Kew Woods floor plan, developer brochure" loading="lazy" decoding="async">
+              <div class="pj-plan-slide-caption">Maple (Type A5)</div>
             </div>
-          </article>
-          <article class="kt-detail" id="type-maple-a4" data-type="maple-a4" data-title="Maple (Type A4)">
-            <div class="kt-d-plan"><a href="../photos/the-kews/kew-woods-maple-a4-floor-plan.jpg" target="_blank" rel="noopener"><img src="../photos/the-kews/kew-woods-maple-a4-floor-plan.jpg" alt="Maple (Type A4) at The Kews Kew Woods floor plan, developer brochure" loading="lazy" decoding="async"></a><p class="kt-d-hint">Tap the plan to open it full size.</p></div>
-            <div class="pj-plan-info">
-              <div>
-                <span class="pj-plan-tag">Kew Woods 1 &middot; Double-storey terrace</span>
-                <h3 class="pj-plan-title">2. Maple (Type A4)</h3>
-                <div class="pj-plan-specs">
-                  <div class="pj-plan-spec"><span>Land Size</span><strong>22' &times; 70'</strong></div>
-                  <div class="pj-plan-spec"><span>Built-up</span><strong>2,350 sq ft</strong></div>
-                  <div class="pj-plan-spec"><span>Bed / Bath</span><strong>4 / 4</strong></div>
-                  <div class="pj-plan-spec"><span>Units</span><strong>28</strong></div>
-                </div>
-                <ul class="pj-plan-points">
-                  <li>Wider Maple with more built-up space and a rear garden terrace.</li>
-                </ul>
+            <div class="pj-plan-nav">
+              <div class="pj-plan-nav-btns">
+                <button type="button" class="pj-plan-arrow pj-plan-prev" aria-label="Previous plan">&#8249;</button>
+                <span class="pj-plan-counter">1 / 1</span>
+                <button type="button" class="pj-plan-arrow pj-plan-next" aria-label="Next plan">&#8250;</button>
               </div>
-              <a class="pj-wa-btn" href="https://wa.me/601156348518?text=Hi%20Sam%2C%20I%27m%20interested%20in%20The%20Kews%20Kew%20Woods%20(Maple%20(Type%20A4)).%20Could%20you%20share%20available%20units%20and%20the%20latest%20price%3F" target="_blank" rel="noopener">
-                <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.001 3C9.108 3 3.5 8.609 3.5 15.502c0 2.61.788 5.038 2.131 7.066L4 29l6.61-1.598a12.39 12.39 0 0 0 5.39 1.245h.001c6.892 0 12.499-5.609 12.499-12.502C28.5 9.252 22.892 3 16.001 3zm0 22.7h-.001a10.18 10.18 0 0 1-5.196-1.43l-.373-.222-3.892.942.97-3.83-.243-.394a10.16 10.16 0 0 1-1.567-5.464c0-5.628 4.587-10.205 10.305-10.205 2.752 0 5.34 1.073 7.286 3.021a10.235 10.235 0 0 1 3.014 7.287c0 5.627-4.692 10.295-10.303 10.295zm5.633-7.713c-.309-.155-1.827-.901-2.11-1.005-.282-.103-.488-.155-.694.155-.205.31-.797 1.005-.977 1.211-.18.206-.36.232-.668.078-.309-.155-1.302-.48-2.481-1.532-.917-.817-1.536-1.826-1.716-2.134-.18-.31-.02-.477.16-.633.155-.155.36-.41.539-.617.18-.206.232-.36.36-.6.13-.232.065-.438-.04-.617-.103-.18-.694-1.677-.952-2.296-.258-.617-.523-.51-.719-.52-.18-.012-.388-.012-.594-.012-.205 0-.539.077-.822.387-.283.31-1.077 1.057-1.077 2.58s1.103 2.992 1.257 3.198c.155.206 2.146 3.278 5.2 4.466 3.054 1.188 3.054.793 3.606.742.553-.052 1.827-.747 2.084-1.468.257-.72.257-1.338.18-1.468-.077-.13-.283-.206-.591-.36z"/></svg>
-                Check Available Maple (Type A4) Units
-              </a>
+              <button type="button" class="pj-plan-zoom-link">Zoom floor plan &#x2922;</button>
             </div>
-          </article>
-          <article class="kt-detail" id="type-cedar-a3" data-type="cedar-a3" data-title="Cedar (Type A3)">
-            <div class="kt-d-plan"><a href="../photos/the-kews/kew-woods-cedar-a3-floor-plan.jpg" target="_blank" rel="noopener"><img src="../photos/the-kews/kew-woods-cedar-a3-floor-plan.jpg" alt="Cedar (Type A3) at The Kews Kew Woods floor plan, developer brochure" loading="lazy" decoding="async"></a><p class="kt-d-hint">Tap the plan to open it full size.</p></div>
-            <div class="pj-plan-info">
-              <div>
-                <span class="pj-plan-tag">Kew Woods 1 &middot; Three-storey terrace</span>
-                <h3 class="pj-plan-title">3. Cedar (Type A3)</h3>
-                <div class="pj-plan-specs">
-                  <div class="pj-plan-spec"><span>Land Size</span><strong>22' &times; 70'</strong></div>
-                  <div class="pj-plan-spec"><span>Built-up</span><strong>3,156 &ndash; 3,183 sq ft</strong></div>
-                  <div class="pj-plan-spec"><span>Bed / Bath</span><strong>5 / 5</strong></div>
-                  <div class="pj-plan-spec"><span>Units</span><strong>53</strong></div>
-                </div>
-                <ul class="pj-plan-points">
-                  <li>Three floors on a 22-foot lot, with a second-floor junior master suite.</li>
-                </ul>
+          </div>
+          <div class="pj-plan-info">
+            <div>
+              <span class="pj-plan-tag">Kew Woods 1</span>
+              <h3 class="pj-plan-title">1. Maple (Type A5)</h3>
+              <div class="pj-plan-specs">
+                <div class="pj-plan-spec"><span>Land Size</span><strong>20' &times; 70'</strong></div>
+                <div class="pj-plan-spec"><span>Built-up</span><strong>2,137 sq ft</strong></div>
+                <div class="pj-plan-spec"><span>Bed / Bath</span><strong>4 / 4</strong></div>
+                <div class="pj-plan-spec"><span>Units</span><strong>62</strong></div>
               </div>
-              <a class="pj-wa-btn" href="https://wa.me/601156348518?text=Hi%20Sam%2C%20I%27m%20interested%20in%20The%20Kews%20Kew%20Woods%20(Cedar%20(Type%20A3)).%20Could%20you%20share%20available%20units%20and%20the%20latest%20price%3F" target="_blank" rel="noopener">
-                <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.001 3C9.108 3 3.5 8.609 3.5 15.502c0 2.61.788 5.038 2.131 7.066L4 29l6.61-1.598a12.39 12.39 0 0 0 5.39 1.245h.001c6.892 0 12.499-5.609 12.499-12.502C28.5 9.252 22.892 3 16.001 3zm0 22.7h-.001a10.18 10.18 0 0 1-5.196-1.43l-.373-.222-3.892.942.97-3.83-.243-.394a10.16 10.16 0 0 1-1.567-5.464c0-5.628 4.587-10.205 10.305-10.205 2.752 0 5.34 1.073 7.286 3.021a10.235 10.235 0 0 1 3.014 7.287c0 5.627-4.692 10.295-10.303 10.295zm5.633-7.713c-.309-.155-1.827-.901-2.11-1.005-.282-.103-.488-.155-.694.155-.205.31-.797 1.005-.977 1.211-.18.206-.36.232-.668.078-.309-.155-1.302-.48-2.481-1.532-.917-.817-1.536-1.826-1.716-2.134-.18-.31-.02-.477.16-.633.155-.155.36-.41.539-.617.18-.206.232-.36.36-.6.13-.232.065-.438-.04-.617-.103-.18-.694-1.677-.952-2.296-.258-.617-.523-.51-.719-.52-.18-.012-.388-.012-.594-.012-.205 0-.539.077-.822.387-.283.31-1.077 1.057-1.077 2.58s1.103 2.992 1.257 3.198c.155.206 2.146 3.278 5.2 4.466 3.054 1.188 3.054.793 3.606.742.553-.052 1.827-.747 2.084-1.468.257-.72.257-1.338.18-1.468-.077-.13-.283-.206-.591-.36z"/></svg>
-                Check Available Cedar (Type A3) Units
-              </a>
+              <ul class="pj-plan-points">
+                <li>Entry point to Kew Woods: ground-floor bedroom with bath, three bedrooms upstairs.</li>
+              </ul>
             </div>
-          </article>
-          <article class="kt-detail" id="type-cedar-a1" data-type="cedar-a1" data-title="Cedar (Type A1)">
-            <div class="kt-d-plan"><a href="../photos/the-kews/kew-woods-cedar-a1-floor-plan.jpg" target="_blank" rel="noopener"><img src="../photos/the-kews/kew-woods-cedar-a1-floor-plan.jpg" alt="Cedar (Type A1) at The Kews Kew Woods floor plan, developer brochure" loading="lazy" decoding="async"></a><p class="kt-d-hint">Tap the plan to open it full size.</p></div>
-            <div class="pj-plan-info">
-              <div>
-                <span class="pj-plan-tag">Kew Woods 1 &middot; Three-storey terrace</span>
-                <h3 class="pj-plan-title">4. Cedar (Type A1)</h3>
-                <div class="pj-plan-specs">
-                  <div class="pj-plan-spec"><span>Land Size</span><strong>22' &times; 100'</strong></div>
-                  <div class="pj-plan-spec"><span>Built-up</span><strong>4,256 &ndash; 4,311 sq ft</strong></div>
-                  <div class="pj-plan-spec"><span>Bed / Bath</span><strong>5 / 5</strong></div>
-                  <div class="pj-plan-spec"><span>Units</span><strong>37 (20 + 17 in Phase 2)</strong></div>
-                </div>
-                <ul class="pj-plan-points">
-                  <li>Largest Cedar on a 100 ft lot, with a courtyard; built in both phases.</li>
-                </ul>
+            <a class="pj-wa-btn" href="https://wa.me/601156348518?text=Hi%20Sam%2C%20I%27m%20interested%20in%20The%20Kews%20Kew%20Woods%20(Maple%20(Type%20A5)).%20Could%20you%20share%20available%20units%20and%20the%20latest%20price%3F" target="_blank" rel="noopener">
+              <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.001 3C9.108 3 3.5 8.609 3.5 15.502c0 2.61.788 5.038 2.131 7.066L4 29l6.61-1.598a12.39 12.39 0 0 0 5.39 1.245h.001c6.892 0 12.499-5.609 12.499-12.502C28.5 9.252 22.892 3 16.001 3zm0 22.7h-.001a10.18 10.18 0 0 1-5.196-1.43l-.373-.222-3.892.942.97-3.83-.243-.394a10.16 10.16 0 0 1-1.567-5.464c0-5.628 4.587-10.205 10.305-10.205 2.752 0 5.34 1.073 7.286 3.021a10.235 10.235 0 0 1 3.014 7.287c0 5.627-4.692 10.295-10.303 10.295zm5.633-7.713c-.309-.155-1.827-.901-2.11-1.005-.282-.103-.488-.155-.694.155-.205.31-.797 1.005-.977 1.211-.18.206-.36.232-.668.078-.309-.155-1.302-.48-2.481-1.532-.917-.817-1.536-1.826-1.716-2.134-.18-.31-.02-.477.16-.633.155-.155.36-.41.539-.617.18-.206.232-.36.36-.6.13-.232.065-.438-.04-.617-.103-.18-.694-1.677-.952-2.296-.258-.617-.523-.51-.719-.52-.18-.012-.388-.012-.594-.012-.205 0-.539.077-.822.387-.283.31-1.077 1.057-1.077 2.58s1.103 2.992 1.257 3.198c.155.206 2.146 3.278 5.2 4.466 3.054 1.188 3.054.793 3.606.742.553-.052 1.827-.747 2.084-1.468.257-.72.257-1.338.18-1.468-.077-.13-.283-.206-.591-.36z"/></svg>
+              Check Available Maple (Type A5) Units
+            </a>
+          </div>
+        </div>
+        <div class="pj-layout-panel" role="tabpanel" data-panel="maple-a4">
+          <div class="pj-plan-media">
+            <div class="pj-plan-slide active">
+              <img src="../photos/the-kews/kew-woods-maple-a4-floor-plan.jpg" data-full="../photos/the-kews/kew-woods-maple-a4-floor-plan.jpg" alt="Maple (Type A4) at The Kews Kew Woods floor plan, developer brochure" loading="lazy" decoding="async">
+              <div class="pj-plan-slide-caption">Maple (Type A4)</div>
+            </div>
+            <div class="pj-plan-nav">
+              <div class="pj-plan-nav-btns">
+                <button type="button" class="pj-plan-arrow pj-plan-prev" aria-label="Previous plan">&#8249;</button>
+                <span class="pj-plan-counter">1 / 1</span>
+                <button type="button" class="pj-plan-arrow pj-plan-next" aria-label="Next plan">&#8250;</button>
               </div>
-              <a class="pj-wa-btn" href="https://wa.me/601156348518?text=Hi%20Sam%2C%20I%27m%20interested%20in%20The%20Kews%20Kew%20Woods%20(Cedar%20(Type%20A1)).%20Could%20you%20share%20available%20units%20and%20the%20latest%20price%3F" target="_blank" rel="noopener">
-                <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.001 3C9.108 3 3.5 8.609 3.5 15.502c0 2.61.788 5.038 2.131 7.066L4 29l6.61-1.598a12.39 12.39 0 0 0 5.39 1.245h.001c6.892 0 12.499-5.609 12.499-12.502C28.5 9.252 22.892 3 16.001 3zm0 22.7h-.001a10.18 10.18 0 0 1-5.196-1.43l-.373-.222-3.892.942.97-3.83-.243-.394a10.16 10.16 0 0 1-1.567-5.464c0-5.628 4.587-10.205 10.305-10.205 2.752 0 5.34 1.073 7.286 3.021a10.235 10.235 0 0 1 3.014 7.287c0 5.627-4.692 10.295-10.303 10.295zm5.633-7.713c-.309-.155-1.827-.901-2.11-1.005-.282-.103-.488-.155-.694.155-.205.31-.797 1.005-.977 1.211-.18.206-.36.232-.668.078-.309-.155-1.302-.48-2.481-1.532-.917-.817-1.536-1.826-1.716-2.134-.18-.31-.02-.477.16-.633.155-.155.36-.41.539-.617.18-.206.232-.36.36-.6.13-.232.065-.438-.04-.617-.103-.18-.694-1.677-.952-2.296-.258-.617-.523-.51-.719-.52-.18-.012-.388-.012-.594-.012-.205 0-.539.077-.822.387-.283.31-1.077 1.057-1.077 2.58s1.103 2.992 1.257 3.198c.155.206 2.146 3.278 5.2 4.466 3.054 1.188 3.054.793 3.606.742.553-.052 1.827-.747 2.084-1.468.257-.72.257-1.338.18-1.468-.077-.13-.283-.206-.591-.36z"/></svg>
-                Check Available Cedar (Type A1) Units
-              </a>
+              <button type="button" class="pj-plan-zoom-link">Zoom floor plan &#x2922;</button>
             </div>
-          </article>
-          <article class="kt-detail" id="type-cedar-a2" data-type="cedar-a2" data-title="Cedar (Type A2)">
-            <div class="kt-d-plan"><a href="../photos/the-kews/kew-woods-cedar-a2-floor-plan.jpg" target="_blank" rel="noopener"><img src="../photos/the-kews/kew-woods-cedar-a2-floor-plan.jpg" alt="Cedar (Type A2) at The Kews Kew Woods floor plan, developer brochure" loading="lazy" decoding="async"></a><p class="kt-d-hint">Tap the plan to open it full size.</p></div>
-            <div class="pj-plan-info">
-              <div>
-                <span class="pj-plan-tag">Kew Woods 2 &middot; Three-storey terrace</span>
-                <h3 class="pj-plan-title">5. Cedar (Type A2)</h3>
-                <div class="pj-plan-specs">
-                  <div class="pj-plan-spec"><span>Land Size</span><strong>22' &times; 80'</strong></div>
-                  <div class="pj-plan-spec"><span>Built-up</span><strong>3,659 &ndash; 3,702 sq ft</strong></div>
-                  <div class="pj-plan-spec"><span>Bed / Bath</span><strong>5 / 5</strong></div>
-                  <div class="pj-plan-spec"><span>Units</span><strong>14</strong></div>
-                </div>
-                <ul class="pj-plan-points">
-                  <li>Courtyard, wet and dry kitchen and a second-floor junior master suite.</li>
-                </ul>
+          </div>
+          <div class="pj-plan-info">
+            <div>
+              <span class="pj-plan-tag">Kew Woods 1</span>
+              <h3 class="pj-plan-title">2. Maple (Type A4)</h3>
+              <div class="pj-plan-specs">
+                <div class="pj-plan-spec"><span>Land Size</span><strong>22' &times; 70'</strong></div>
+                <div class="pj-plan-spec"><span>Built-up</span><strong>2,350 sq ft</strong></div>
+                <div class="pj-plan-spec"><span>Bed / Bath</span><strong>4 / 4</strong></div>
+                <div class="pj-plan-spec"><span>Units</span><strong>28</strong></div>
               </div>
-              <a class="pj-wa-btn" href="https://wa.me/601156348518?text=Hi%20Sam%2C%20I%27m%20interested%20in%20The%20Kews%20Kew%20Woods%20(Cedar%20(Type%20A2)).%20Could%20you%20share%20available%20units%20and%20the%20latest%20price%3F" target="_blank" rel="noopener">
-                <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.001 3C9.108 3 3.5 8.609 3.5 15.502c0 2.61.788 5.038 2.131 7.066L4 29l6.61-1.598a12.39 12.39 0 0 0 5.39 1.245h.001c6.892 0 12.499-5.609 12.499-12.502C28.5 9.252 22.892 3 16.001 3zm0 22.7h-.001a10.18 10.18 0 0 1-5.196-1.43l-.373-.222-3.892.942.97-3.83-.243-.394a10.16 10.16 0 0 1-1.567-5.464c0-5.628 4.587-10.205 10.305-10.205 2.752 0 5.34 1.073 7.286 3.021a10.235 10.235 0 0 1 3.014 7.287c0 5.627-4.692 10.295-10.303 10.295zm5.633-7.713c-.309-.155-1.827-.901-2.11-1.005-.282-.103-.488-.155-.694.155-.205.31-.797 1.005-.977 1.211-.18.206-.36.232-.668.078-.309-.155-1.302-.48-2.481-1.532-.917-.817-1.536-1.826-1.716-2.134-.18-.31-.02-.477.16-.633.155-.155.36-.41.539-.617.18-.206.232-.36.36-.6.13-.232.065-.438-.04-.617-.103-.18-.694-1.677-.952-2.296-.258-.617-.523-.51-.719-.52-.18-.012-.388-.012-.594-.012-.205 0-.539.077-.822.387-.283.31-1.077 1.057-1.077 2.58s1.103 2.992 1.257 3.198c.155.206 2.146 3.278 5.2 4.466 3.054 1.188 3.054.793 3.606.742.553-.052 1.827-.747 2.084-1.468.257-.72.257-1.338.18-1.468-.077-.13-.283-.206-.591-.36z"/></svg>
-                Check Available Cedar (Type A2) Units
-              </a>
+              <ul class="pj-plan-points">
+                <li>Wider Maple with more built-up space and a rear garden terrace.</li>
+              </ul>
             </div>
-          </article>
-          <article class="kt-detail" id="type-acacia" data-type="acacia" data-title="Acacia">
-            <div class="kt-d-plan"><a href="../photos/the-kews/kew-woods-acacia-floor-plan.jpg" target="_blank" rel="noopener"><img src="../photos/the-kews/kew-woods-acacia-floor-plan.jpg" alt="Acacia at The Kews Kew Woods floor plan, developer brochure" loading="lazy" decoding="async"></a><p class="kt-d-hint">Tap the plan to open it full size.</p></div>
-            <div class="pj-plan-info">
-              <div>
-                <span class="pj-plan-tag">Kew Woods 2 &middot; Double-storey cluster</span>
-                <h3 class="pj-plan-title">6. Acacia</h3>
-                <div class="pj-plan-specs">
-                  <div class="pj-plan-spec"><span>Land Size</span><strong>34' &times; 70'</strong></div>
-                  <div class="pj-plan-spec"><span>Built-up</span><strong>2,895 sq ft</strong></div>
-                  <div class="pj-plan-spec"><span>Bed / Bath</span><strong>4 / 5</strong></div>
-                  <div class="pj-plan-spec"><span>Units</span><strong>32</strong></div>
-                </div>
-                <ul class="pj-plan-points">
-                  <li>Wide cluster home with a side garden and two upstairs balconies.</li>
-                </ul>
+            <a class="pj-wa-btn" href="https://wa.me/601156348518?text=Hi%20Sam%2C%20I%27m%20interested%20in%20The%20Kews%20Kew%20Woods%20(Maple%20(Type%20A4)).%20Could%20you%20share%20available%20units%20and%20the%20latest%20price%3F" target="_blank" rel="noopener">
+              <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.001 3C9.108 3 3.5 8.609 3.5 15.502c0 2.61.788 5.038 2.131 7.066L4 29l6.61-1.598a12.39 12.39 0 0 0 5.39 1.245h.001c6.892 0 12.499-5.609 12.499-12.502C28.5 9.252 22.892 3 16.001 3zm0 22.7h-.001a10.18 10.18 0 0 1-5.196-1.43l-.373-.222-3.892.942.97-3.83-.243-.394a10.16 10.16 0 0 1-1.567-5.464c0-5.628 4.587-10.205 10.305-10.205 2.752 0 5.34 1.073 7.286 3.021a10.235 10.235 0 0 1 3.014 7.287c0 5.627-4.692 10.295-10.303 10.295zm5.633-7.713c-.309-.155-1.827-.901-2.11-1.005-.282-.103-.488-.155-.694.155-.205.31-.797 1.005-.977 1.211-.18.206-.36.232-.668.078-.309-.155-1.302-.48-2.481-1.532-.917-.817-1.536-1.826-1.716-2.134-.18-.31-.02-.477.16-.633.155-.155.36-.41.539-.617.18-.206.232-.36.36-.6.13-.232.065-.438-.04-.617-.103-.18-.694-1.677-.952-2.296-.258-.617-.523-.51-.719-.52-.18-.012-.388-.012-.594-.012-.205 0-.539.077-.822.387-.283.31-1.077 1.057-1.077 2.58s1.103 2.992 1.257 3.198c.155.206 2.146 3.278 5.2 4.466 3.054 1.188 3.054.793 3.606.742.553-.052 1.827-.747 2.084-1.468.257-.72.257-1.338.18-1.468-.077-.13-.283-.206-.591-.36z"/></svg>
+              Check Available Maple (Type A4) Units
+            </a>
+          </div>
+        </div>
+        <div class="pj-layout-panel" role="tabpanel" data-panel="cedar-a3">
+          <div class="pj-plan-media">
+            <div class="pj-plan-slide active">
+              <img src="../photos/the-kews/kew-woods-cedar-a3-floor-plan.jpg" data-full="../photos/the-kews/kew-woods-cedar-a3-floor-plan.jpg" alt="Cedar (Type A3) at The Kews Kew Woods floor plan, developer brochure" loading="lazy" decoding="async">
+              <div class="pj-plan-slide-caption">Cedar (Type A3)</div>
+            </div>
+            <div class="pj-plan-nav">
+              <div class="pj-plan-nav-btns">
+                <button type="button" class="pj-plan-arrow pj-plan-prev" aria-label="Previous plan">&#8249;</button>
+                <span class="pj-plan-counter">1 / 1</span>
+                <button type="button" class="pj-plan-arrow pj-plan-next" aria-label="Next plan">&#8250;</button>
               </div>
-              <a class="pj-wa-btn" href="https://wa.me/601156348518?text=Hi%20Sam%2C%20I%27m%20interested%20in%20The%20Kews%20Kew%20Woods%20(Acacia).%20Could%20you%20share%20available%20units%20and%20the%20latest%20price%3F" target="_blank" rel="noopener">
-                <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.001 3C9.108 3 3.5 8.609 3.5 15.502c0 2.61.788 5.038 2.131 7.066L4 29l6.61-1.598a12.39 12.39 0 0 0 5.39 1.245h.001c6.892 0 12.499-5.609 12.499-12.502C28.5 9.252 22.892 3 16.001 3zm0 22.7h-.001a10.18 10.18 0 0 1-5.196-1.43l-.373-.222-3.892.942.97-3.83-.243-.394a10.16 10.16 0 0 1-1.567-5.464c0-5.628 4.587-10.205 10.305-10.205 2.752 0 5.34 1.073 7.286 3.021a10.235 10.235 0 0 1 3.014 7.287c0 5.627-4.692 10.295-10.303 10.295zm5.633-7.713c-.309-.155-1.827-.901-2.11-1.005-.282-.103-.488-.155-.694.155-.205.31-.797 1.005-.977 1.211-.18.206-.36.232-.668.078-.309-.155-1.302-.48-2.481-1.532-.917-.817-1.536-1.826-1.716-2.134-.18-.31-.02-.477.16-.633.155-.155.36-.41.539-.617.18-.206.232-.36.36-.6.13-.232.065-.438-.04-.617-.103-.18-.694-1.677-.952-2.296-.258-.617-.523-.51-.719-.52-.18-.012-.388-.012-.594-.012-.205 0-.539.077-.822.387-.283.31-1.077 1.057-1.077 2.58s1.103 2.992 1.257 3.198c.155.206 2.146 3.278 5.2 4.466 3.054 1.188 3.054.793 3.606.742.553-.052 1.827-.747 2.084-1.468.257-.72.257-1.338.18-1.468-.077-.13-.283-.206-.591-.36z"/></svg>
-                Check Available Acacia Units
-              </a>
+              <button type="button" class="pj-plan-zoom-link">Zoom floor plan &#x2922;</button>
             </div>
-          </article>
-          <article class="kt-detail" id="type-banyan" data-type="banyan" data-title="Banyan">
-            <div class="kt-d-plan"><a href="../photos/the-kews/kew-woods-banyan-floor-plan.jpg" target="_blank" rel="noopener"><img src="../photos/the-kews/kew-woods-banyan-floor-plan.jpg" alt="Banyan at The Kews Kew Woods floor plan, developer brochure" loading="lazy" decoding="async"></a><p class="kt-d-hint">Tap the plan to open it full size.</p></div>
-            <div class="pj-plan-info">
-              <div>
-                <span class="pj-plan-tag">Kew Woods 2 &middot; Three-storey cluster</span>
-                <h3 class="pj-plan-title">7. Banyan</h3>
-                <div class="pj-plan-specs">
-                  <div class="pj-plan-spec"><span>Land Size</span><strong>34' &times; 70'</strong></div>
-                  <div class="pj-plan-spec"><span>Built-up</span><strong>3,868 sq ft</strong></div>
-                  <div class="pj-plan-spec"><span>Bed / Bath</span><strong>5 / 6</strong></div>
-                  <div class="pj-plan-spec"><span>Units</span><strong>32</strong></div>
-                </div>
-                <ul class="pj-plan-points">
-                  <li>Three-storey cluster with a private second-floor junior master suite.</li>
-                </ul>
+          </div>
+          <div class="pj-plan-info">
+            <div>
+              <span class="pj-plan-tag">Kew Woods 1</span>
+              <h3 class="pj-plan-title">3. Cedar (Type A3)</h3>
+              <div class="pj-plan-specs">
+                <div class="pj-plan-spec"><span>Land Size</span><strong>22' &times; 70'</strong></div>
+                <div class="pj-plan-spec"><span>Built-up</span><strong>3,156 &ndash; 3,183 sq ft</strong></div>
+                <div class="pj-plan-spec"><span>Bed / Bath</span><strong>5 / 5</strong></div>
+                <div class="pj-plan-spec"><span>Units</span><strong>53</strong></div>
               </div>
-              <a class="pj-wa-btn" href="https://wa.me/601156348518?text=Hi%20Sam%2C%20I%27m%20interested%20in%20The%20Kews%20Kew%20Woods%20(Banyan).%20Could%20you%20share%20available%20units%20and%20the%20latest%20price%3F" target="_blank" rel="noopener">
-                <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.001 3C9.108 3 3.5 8.609 3.5 15.502c0 2.61.788 5.038 2.131 7.066L4 29l6.61-1.598a12.39 12.39 0 0 0 5.39 1.245h.001c6.892 0 12.499-5.609 12.499-12.502C28.5 9.252 22.892 3 16.001 3zm0 22.7h-.001a10.18 10.18 0 0 1-5.196-1.43l-.373-.222-3.892.942.97-3.83-.243-.394a10.16 10.16 0 0 1-1.567-5.464c0-5.628 4.587-10.205 10.305-10.205 2.752 0 5.34 1.073 7.286 3.021a10.235 10.235 0 0 1 3.014 7.287c0 5.627-4.692 10.295-10.303 10.295zm5.633-7.713c-.309-.155-1.827-.901-2.11-1.005-.282-.103-.488-.155-.694.155-.205.31-.797 1.005-.977 1.211-.18.206-.36.232-.668.078-.309-.155-1.302-.48-2.481-1.532-.917-.817-1.536-1.826-1.716-2.134-.18-.31-.02-.477.16-.633.155-.155.36-.41.539-.617.18-.206.232-.36.36-.6.13-.232.065-.438-.04-.617-.103-.18-.694-1.677-.952-2.296-.258-.617-.523-.51-.719-.52-.18-.012-.388-.012-.594-.012-.205 0-.539.077-.822.387-.283.31-1.077 1.057-1.077 2.58s1.103 2.992 1.257 3.198c.155.206 2.146 3.278 5.2 4.466 3.054 1.188 3.054.793 3.606.742.553-.052 1.827-.747 2.084-1.468.257-.72.257-1.338.18-1.468-.077-.13-.283-.206-.591-.36z"/></svg>
-                Check Available Banyan Units
-              </a>
+              <ul class="pj-plan-points">
+                <li>Three floors on a 22-foot lot, with a second-floor junior master suite.</li>
+              </ul>
             </div>
-          </article>
-          <article class="kt-detail" id="type-redwood" data-type="redwood" data-title="Redwood">
-            <div class="kt-d-plan"><a href="../photos/the-kews/kew-woods-redwood-floor-plan.jpg" target="_blank" rel="noopener"><img src="../photos/the-kews/kew-woods-redwood-floor-plan.jpg" alt="Redwood at The Kews Kew Woods floor plan, developer brochure" loading="lazy" decoding="async"></a><p class="kt-d-hint">Tap the plan to open it full size.</p></div>
-            <div class="pj-plan-info">
-              <div>
-                <span class="pj-plan-tag">Kew Woods 2 &middot; Three-storey link bungalow</span>
-                <h3 class="pj-plan-title">8. Redwood</h3>
-                <div class="pj-plan-specs">
-                  <div class="pj-plan-spec"><span>Land Size</span><strong>45' &times; 70'</strong></div>
-                  <div class="pj-plan-spec"><span>Built-up</span><strong>4,574 sq ft</strong></div>
-                  <div class="pj-plan-spec"><span>Bed / Bath</span><strong>5 / 7</strong></div>
-                  <div class="pj-plan-spec"><span>Units</span><strong>2 only</strong></div>
-                </div>
-                <ul class="pj-plan-points">
-                  <li>Largest Kew Woods home; the whole second floor is the master suite.</li>
-                </ul>
+            <a class="pj-wa-btn" href="https://wa.me/601156348518?text=Hi%20Sam%2C%20I%27m%20interested%20in%20The%20Kews%20Kew%20Woods%20(Cedar%20(Type%20A3)).%20Could%20you%20share%20available%20units%20and%20the%20latest%20price%3F" target="_blank" rel="noopener">
+              <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.001 3C9.108 3 3.5 8.609 3.5 15.502c0 2.61.788 5.038 2.131 7.066L4 29l6.61-1.598a12.39 12.39 0 0 0 5.39 1.245h.001c6.892 0 12.499-5.609 12.499-12.502C28.5 9.252 22.892 3 16.001 3zm0 22.7h-.001a10.18 10.18 0 0 1-5.196-1.43l-.373-.222-3.892.942.97-3.83-.243-.394a10.16 10.16 0 0 1-1.567-5.464c0-5.628 4.587-10.205 10.305-10.205 2.752 0 5.34 1.073 7.286 3.021a10.235 10.235 0 0 1 3.014 7.287c0 5.627-4.692 10.295-10.303 10.295zm5.633-7.713c-.309-.155-1.827-.901-2.11-1.005-.282-.103-.488-.155-.694.155-.205.31-.797 1.005-.977 1.211-.18.206-.36.232-.668.078-.309-.155-1.302-.48-2.481-1.532-.917-.817-1.536-1.826-1.716-2.134-.18-.31-.02-.477.16-.633.155-.155.36-.41.539-.617.18-.206.232-.36.36-.6.13-.232.065-.438-.04-.617-.103-.18-.694-1.677-.952-2.296-.258-.617-.523-.51-.719-.52-.18-.012-.388-.012-.594-.012-.205 0-.539.077-.822.387-.283.31-1.077 1.057-1.077 2.58s1.103 2.992 1.257 3.198c.155.206 2.146 3.278 5.2 4.466 3.054 1.188 3.054.793 3.606.742.553-.052 1.827-.747 2.084-1.468.257-.72.257-1.338.18-1.468-.077-.13-.283-.206-.591-.36z"/></svg>
+              Check Available Cedar (Type A3) Units
+            </a>
+          </div>
+        </div>
+        <div class="pj-layout-panel" role="tabpanel" data-panel="cedar-a1">
+          <div class="pj-plan-media">
+            <div class="pj-plan-slide active">
+              <img src="../photos/the-kews/kew-woods-cedar-a1-floor-plan.jpg" data-full="../photos/the-kews/kew-woods-cedar-a1-floor-plan.jpg" alt="Cedar (Type A1) at The Kews Kew Woods floor plan, developer brochure" loading="lazy" decoding="async">
+              <div class="pj-plan-slide-caption">Cedar (Type A1)</div>
+            </div>
+            <div class="pj-plan-nav">
+              <div class="pj-plan-nav-btns">
+                <button type="button" class="pj-plan-arrow pj-plan-prev" aria-label="Previous plan">&#8249;</button>
+                <span class="pj-plan-counter">1 / 1</span>
+                <button type="button" class="pj-plan-arrow pj-plan-next" aria-label="Next plan">&#8250;</button>
               </div>
-              <a class="pj-wa-btn" href="https://wa.me/601156348518?text=Hi%20Sam%2C%20I%27m%20interested%20in%20The%20Kews%20Kew%20Woods%20(Redwood).%20Could%20you%20share%20available%20units%20and%20the%20latest%20price%3F" target="_blank" rel="noopener">
-                <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.001 3C9.108 3 3.5 8.609 3.5 15.502c0 2.61.788 5.038 2.131 7.066L4 29l6.61-1.598a12.39 12.39 0 0 0 5.39 1.245h.001c6.892 0 12.499-5.609 12.499-12.502C28.5 9.252 22.892 3 16.001 3zm0 22.7h-.001a10.18 10.18 0 0 1-5.196-1.43l-.373-.222-3.892.942.97-3.83-.243-.394a10.16 10.16 0 0 1-1.567-5.464c0-5.628 4.587-10.205 10.305-10.205 2.752 0 5.34 1.073 7.286 3.021a10.235 10.235 0 0 1 3.014 7.287c0 5.627-4.692 10.295-10.303 10.295zm5.633-7.713c-.309-.155-1.827-.901-2.11-1.005-.282-.103-.488-.155-.694.155-.205.31-.797 1.005-.977 1.211-.18.206-.36.232-.668.078-.309-.155-1.302-.48-2.481-1.532-.917-.817-1.536-1.826-1.716-2.134-.18-.31-.02-.477.16-.633.155-.155.36-.41.539-.617.18-.206.232-.36.36-.6.13-.232.065-.438-.04-.617-.103-.18-.694-1.677-.952-2.296-.258-.617-.523-.51-.719-.52-.18-.012-.388-.012-.594-.012-.205 0-.539.077-.822.387-.283.31-1.077 1.057-1.077 2.58s1.103 2.992 1.257 3.198c.155.206 2.146 3.278 5.2 4.466 3.054 1.188 3.054.793 3.606.742.553-.052 1.827-.747 2.084-1.468.257-.72.257-1.338.18-1.468-.077-.13-.283-.206-.591-.36z"/></svg>
-                Check Available Redwood Units
-              </a>
+              <button type="button" class="pj-plan-zoom-link">Zoom floor plan &#x2922;</button>
             </div>
-          </article>
+          </div>
+          <div class="pj-plan-info">
+            <div>
+              <span class="pj-plan-tag">Kew Woods 1</span>
+              <h3 class="pj-plan-title">4. Cedar (Type A1)</h3>
+              <div class="pj-plan-specs">
+                <div class="pj-plan-spec"><span>Land Size</span><strong>22' &times; 100'</strong></div>
+                <div class="pj-plan-spec"><span>Built-up</span><strong>4,256 &ndash; 4,311 sq ft</strong></div>
+                <div class="pj-plan-spec"><span>Bed / Bath</span><strong>5 / 5</strong></div>
+                <div class="pj-plan-spec"><span>Units</span><strong>37 (20 + 17 in Phase 2)</strong></div>
+              </div>
+              <ul class="pj-plan-points">
+                <li>Largest Cedar on a 100 ft lot, with a courtyard; built in both phases.</li>
+              </ul>
+            </div>
+            <a class="pj-wa-btn" href="https://wa.me/601156348518?text=Hi%20Sam%2C%20I%27m%20interested%20in%20The%20Kews%20Kew%20Woods%20(Cedar%20(Type%20A1)).%20Could%20you%20share%20available%20units%20and%20the%20latest%20price%3F" target="_blank" rel="noopener">
+              <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.001 3C9.108 3 3.5 8.609 3.5 15.502c0 2.61.788 5.038 2.131 7.066L4 29l6.61-1.598a12.39 12.39 0 0 0 5.39 1.245h.001c6.892 0 12.499-5.609 12.499-12.502C28.5 9.252 22.892 3 16.001 3zm0 22.7h-.001a10.18 10.18 0 0 1-5.196-1.43l-.373-.222-3.892.942.97-3.83-.243-.394a10.16 10.16 0 0 1-1.567-5.464c0-5.628 4.587-10.205 10.305-10.205 2.752 0 5.34 1.073 7.286 3.021a10.235 10.235 0 0 1 3.014 7.287c0 5.627-4.692 10.295-10.303 10.295zm5.633-7.713c-.309-.155-1.827-.901-2.11-1.005-.282-.103-.488-.155-.694.155-.205.31-.797 1.005-.977 1.211-.18.206-.36.232-.668.078-.309-.155-1.302-.48-2.481-1.532-.917-.817-1.536-1.826-1.716-2.134-.18-.31-.02-.477.16-.633.155-.155.36-.41.539-.617.18-.206.232-.36.36-.6.13-.232.065-.438-.04-.617-.103-.18-.694-1.677-.952-2.296-.258-.617-.523-.51-.719-.52-.18-.012-.388-.012-.594-.012-.205 0-.539.077-.822.387-.283.31-1.077 1.057-1.077 2.58s1.103 2.992 1.257 3.198c.155.206 2.146 3.278 5.2 4.466 3.054 1.188 3.054.793 3.606.742.553-.052 1.827-.747 2.084-1.468.257-.72.257-1.338.18-1.468-.077-.13-.283-.206-.591-.36z"/></svg>
+              Check Available Cedar (Type A1) Units
+            </a>
+          </div>
+        </div>
+        <div class="pj-layout-panel" role="tabpanel" data-panel="cedar-a2">
+          <div class="pj-plan-media">
+            <div class="pj-plan-slide active">
+              <img src="../photos/the-kews/kew-woods-cedar-a2-floor-plan.jpg" data-full="../photos/the-kews/kew-woods-cedar-a2-floor-plan.jpg" alt="Cedar (Type A2) at The Kews Kew Woods floor plan, developer brochure" loading="lazy" decoding="async">
+              <div class="pj-plan-slide-caption">Cedar (Type A2)</div>
+            </div>
+            <div class="pj-plan-nav">
+              <div class="pj-plan-nav-btns">
+                <button type="button" class="pj-plan-arrow pj-plan-prev" aria-label="Previous plan">&#8249;</button>
+                <span class="pj-plan-counter">1 / 1</span>
+                <button type="button" class="pj-plan-arrow pj-plan-next" aria-label="Next plan">&#8250;</button>
+              </div>
+              <button type="button" class="pj-plan-zoom-link">Zoom floor plan &#x2922;</button>
+            </div>
+          </div>
+          <div class="pj-plan-info">
+            <div>
+              <span class="pj-plan-tag">Kew Woods 2</span>
+              <h3 class="pj-plan-title">5. Cedar (Type A2)</h3>
+              <div class="pj-plan-specs">
+                <div class="pj-plan-spec"><span>Land Size</span><strong>22' &times; 80'</strong></div>
+                <div class="pj-plan-spec"><span>Built-up</span><strong>3,659 &ndash; 3,702 sq ft</strong></div>
+                <div class="pj-plan-spec"><span>Bed / Bath</span><strong>5 / 5</strong></div>
+                <div class="pj-plan-spec"><span>Units</span><strong>14</strong></div>
+              </div>
+              <ul class="pj-plan-points">
+                <li>Courtyard, wet and dry kitchen and a second-floor junior master suite.</li>
+              </ul>
+            </div>
+            <a class="pj-wa-btn" href="https://wa.me/601156348518?text=Hi%20Sam%2C%20I%27m%20interested%20in%20The%20Kews%20Kew%20Woods%20(Cedar%20(Type%20A2)).%20Could%20you%20share%20available%20units%20and%20the%20latest%20price%3F" target="_blank" rel="noopener">
+              <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.001 3C9.108 3 3.5 8.609 3.5 15.502c0 2.61.788 5.038 2.131 7.066L4 29l6.61-1.598a12.39 12.39 0 0 0 5.39 1.245h.001c6.892 0 12.499-5.609 12.499-12.502C28.5 9.252 22.892 3 16.001 3zm0 22.7h-.001a10.18 10.18 0 0 1-5.196-1.43l-.373-.222-3.892.942.97-3.83-.243-.394a10.16 10.16 0 0 1-1.567-5.464c0-5.628 4.587-10.205 10.305-10.205 2.752 0 5.34 1.073 7.286 3.021a10.235 10.235 0 0 1 3.014 7.287c0 5.627-4.692 10.295-10.303 10.295zm5.633-7.713c-.309-.155-1.827-.901-2.11-1.005-.282-.103-.488-.155-.694.155-.205.31-.797 1.005-.977 1.211-.18.206-.36.232-.668.078-.309-.155-1.302-.48-2.481-1.532-.917-.817-1.536-1.826-1.716-2.134-.18-.31-.02-.477.16-.633.155-.155.36-.41.539-.617.18-.206.232-.36.36-.6.13-.232.065-.438-.04-.617-.103-.18-.694-1.677-.952-2.296-.258-.617-.523-.51-.719-.52-.18-.012-.388-.012-.594-.012-.205 0-.539.077-.822.387-.283.31-1.077 1.057-1.077 2.58s1.103 2.992 1.257 3.198c.155.206 2.146 3.278 5.2 4.466 3.054 1.188 3.054.793 3.606.742.553-.052 1.827-.747 2.084-1.468.257-.72.257-1.338.18-1.468-.077-.13-.283-.206-.591-.36z"/></svg>
+              Check Available Cedar (Type A2) Units
+            </a>
+          </div>
+        </div>
+        <div class="pj-layout-panel" role="tabpanel" data-panel="acacia">
+          <div class="pj-plan-media">
+            <div class="pj-plan-slide active">
+              <img src="../photos/the-kews/kew-woods-acacia-floor-plan.jpg" data-full="../photos/the-kews/kew-woods-acacia-floor-plan.jpg" alt="Acacia at The Kews Kew Woods floor plan, developer brochure" loading="lazy" decoding="async">
+              <div class="pj-plan-slide-caption">Acacia</div>
+            </div>
+            <div class="pj-plan-nav">
+              <div class="pj-plan-nav-btns">
+                <button type="button" class="pj-plan-arrow pj-plan-prev" aria-label="Previous plan">&#8249;</button>
+                <span class="pj-plan-counter">1 / 1</span>
+                <button type="button" class="pj-plan-arrow pj-plan-next" aria-label="Next plan">&#8250;</button>
+              </div>
+              <button type="button" class="pj-plan-zoom-link">Zoom floor plan &#x2922;</button>
+            </div>
+          </div>
+          <div class="pj-plan-info">
+            <div>
+              <span class="pj-plan-tag">Kew Woods 2</span>
+              <h3 class="pj-plan-title">6. Acacia</h3>
+              <div class="pj-plan-specs">
+                <div class="pj-plan-spec"><span>Land Size</span><strong>34' &times; 70'</strong></div>
+                <div class="pj-plan-spec"><span>Built-up</span><strong>2,895 sq ft</strong></div>
+                <div class="pj-plan-spec"><span>Bed / Bath</span><strong>4 / 5</strong></div>
+                <div class="pj-plan-spec"><span>Units</span><strong>32</strong></div>
+              </div>
+              <ul class="pj-plan-points">
+                <li>Wide cluster home with a side garden and two upstairs balconies.</li>
+              </ul>
+            </div>
+            <a class="pj-wa-btn" href="https://wa.me/601156348518?text=Hi%20Sam%2C%20I%27m%20interested%20in%20The%20Kews%20Kew%20Woods%20(Acacia).%20Could%20you%20share%20available%20units%20and%20the%20latest%20price%3F" target="_blank" rel="noopener">
+              <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.001 3C9.108 3 3.5 8.609 3.5 15.502c0 2.61.788 5.038 2.131 7.066L4 29l6.61-1.598a12.39 12.39 0 0 0 5.39 1.245h.001c6.892 0 12.499-5.609 12.499-12.502C28.5 9.252 22.892 3 16.001 3zm0 22.7h-.001a10.18 10.18 0 0 1-5.196-1.43l-.373-.222-3.892.942.97-3.83-.243-.394a10.16 10.16 0 0 1-1.567-5.464c0-5.628 4.587-10.205 10.305-10.205 2.752 0 5.34 1.073 7.286 3.021a10.235 10.235 0 0 1 3.014 7.287c0 5.627-4.692 10.295-10.303 10.295zm5.633-7.713c-.309-.155-1.827-.901-2.11-1.005-.282-.103-.488-.155-.694.155-.205.31-.797 1.005-.977 1.211-.18.206-.36.232-.668.078-.309-.155-1.302-.48-2.481-1.532-.917-.817-1.536-1.826-1.716-2.134-.18-.31-.02-.477.16-.633.155-.155.36-.41.539-.617.18-.206.232-.36.36-.6.13-.232.065-.438-.04-.617-.103-.18-.694-1.677-.952-2.296-.258-.617-.523-.51-.719-.52-.18-.012-.388-.012-.594-.012-.205 0-.539.077-.822.387-.283.31-1.077 1.057-1.077 2.58s1.103 2.992 1.257 3.198c.155.206 2.146 3.278 5.2 4.466 3.054 1.188 3.054.793 3.606.742.553-.052 1.827-.747 2.084-1.468.257-.72.257-1.338.18-1.468-.077-.13-.283-.206-.591-.36z"/></svg>
+              Check Available Acacia Units
+            </a>
+          </div>
+        </div>
+        <div class="pj-layout-panel" role="tabpanel" data-panel="banyan">
+          <div class="pj-plan-media">
+            <div class="pj-plan-slide active">
+              <img src="../photos/the-kews/kew-woods-banyan-floor-plan.jpg" data-full="../photos/the-kews/kew-woods-banyan-floor-plan.jpg" alt="Banyan at The Kews Kew Woods floor plan, developer brochure" loading="lazy" decoding="async">
+              <div class="pj-plan-slide-caption">Banyan</div>
+            </div>
+            <div class="pj-plan-nav">
+              <div class="pj-plan-nav-btns">
+                <button type="button" class="pj-plan-arrow pj-plan-prev" aria-label="Previous plan">&#8249;</button>
+                <span class="pj-plan-counter">1 / 1</span>
+                <button type="button" class="pj-plan-arrow pj-plan-next" aria-label="Next plan">&#8250;</button>
+              </div>
+              <button type="button" class="pj-plan-zoom-link">Zoom floor plan &#x2922;</button>
+            </div>
+          </div>
+          <div class="pj-plan-info">
+            <div>
+              <span class="pj-plan-tag">Kew Woods 2</span>
+              <h3 class="pj-plan-title">7. Banyan</h3>
+              <div class="pj-plan-specs">
+                <div class="pj-plan-spec"><span>Land Size</span><strong>34' &times; 70'</strong></div>
+                <div class="pj-plan-spec"><span>Built-up</span><strong>3,868 sq ft</strong></div>
+                <div class="pj-plan-spec"><span>Bed / Bath</span><strong>5 / 6</strong></div>
+                <div class="pj-plan-spec"><span>Units</span><strong>32</strong></div>
+              </div>
+              <ul class="pj-plan-points">
+                <li>Three-storey cluster with a private second-floor junior master suite.</li>
+              </ul>
+            </div>
+            <a class="pj-wa-btn" href="https://wa.me/601156348518?text=Hi%20Sam%2C%20I%27m%20interested%20in%20The%20Kews%20Kew%20Woods%20(Banyan).%20Could%20you%20share%20available%20units%20and%20the%20latest%20price%3F" target="_blank" rel="noopener">
+              <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.001 3C9.108 3 3.5 8.609 3.5 15.502c0 2.61.788 5.038 2.131 7.066L4 29l6.61-1.598a12.39 12.39 0 0 0 5.39 1.245h.001c6.892 0 12.499-5.609 12.499-12.502C28.5 9.252 22.892 3 16.001 3zm0 22.7h-.001a10.18 10.18 0 0 1-5.196-1.43l-.373-.222-3.892.942.97-3.83-.243-.394a10.16 10.16 0 0 1-1.567-5.464c0-5.628 4.587-10.205 10.305-10.205 2.752 0 5.34 1.073 7.286 3.021a10.235 10.235 0 0 1 3.014 7.287c0 5.627-4.692 10.295-10.303 10.295zm5.633-7.713c-.309-.155-1.827-.901-2.11-1.005-.282-.103-.488-.155-.694.155-.205.31-.797 1.005-.977 1.211-.18.206-.36.232-.668.078-.309-.155-1.302-.48-2.481-1.532-.917-.817-1.536-1.826-1.716-2.134-.18-.31-.02-.477.16-.633.155-.155.36-.41.539-.617.18-.206.232-.36.36-.6.13-.232.065-.438-.04-.617-.103-.18-.694-1.677-.952-2.296-.258-.617-.523-.51-.719-.52-.18-.012-.388-.012-.594-.012-.205 0-.539.077-.822.387-.283.31-1.077 1.057-1.077 2.58s1.103 2.992 1.257 3.198c.155.206 2.146 3.278 5.2 4.466 3.054 1.188 3.054.793 3.606.742.553-.052 1.827-.747 2.084-1.468.257-.72.257-1.338.18-1.468-.077-.13-.283-.206-.591-.36z"/></svg>
+              Check Available Banyan Units
+            </a>
+          </div>
+        </div>
+        <div class="pj-layout-panel" role="tabpanel" data-panel="redwood">
+          <div class="pj-plan-media">
+            <div class="pj-plan-slide active">
+              <img src="../photos/the-kews/kew-woods-redwood-floor-plan.jpg" data-full="../photos/the-kews/kew-woods-redwood-floor-plan.jpg" alt="Redwood at The Kews Kew Woods floor plan, developer brochure" loading="lazy" decoding="async">
+              <div class="pj-plan-slide-caption">Redwood</div>
+            </div>
+            <div class="pj-plan-nav">
+              <div class="pj-plan-nav-btns">
+                <button type="button" class="pj-plan-arrow pj-plan-prev" aria-label="Previous plan">&#8249;</button>
+                <span class="pj-plan-counter">1 / 1</span>
+                <button type="button" class="pj-plan-arrow pj-plan-next" aria-label="Next plan">&#8250;</button>
+              </div>
+              <button type="button" class="pj-plan-zoom-link">Zoom floor plan &#x2922;</button>
+            </div>
+          </div>
+          <div class="pj-plan-info">
+            <div>
+              <span class="pj-plan-tag">Kew Woods 2</span>
+              <h3 class="pj-plan-title">8. Redwood</h3>
+              <div class="pj-plan-specs">
+                <div class="pj-plan-spec"><span>Land Size</span><strong>45' &times; 70'</strong></div>
+                <div class="pj-plan-spec"><span>Built-up</span><strong>4,574 sq ft</strong></div>
+                <div class="pj-plan-spec"><span>Bed / Bath</span><strong>5 / 7</strong></div>
+                <div class="pj-plan-spec"><span>Units</span><strong>2 only</strong></div>
+              </div>
+              <ul class="pj-plan-points">
+                <li>Largest Kew Woods home; the whole second floor is the master suite.</li>
+              </ul>
+            </div>
+            <a class="pj-wa-btn" href="https://wa.me/601156348518?text=Hi%20Sam%2C%20I%27m%20interested%20in%20The%20Kews%20Kew%20Woods%20(Redwood).%20Could%20you%20share%20available%20units%20and%20the%20latest%20price%3F" target="_blank" rel="noopener">
+              <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.001 3C9.108 3 3.5 8.609 3.5 15.502c0 2.61.788 5.038 2.131 7.066L4 29l6.61-1.598a12.39 12.39 0 0 0 5.39 1.245h.001c6.892 0 12.499-5.609 12.499-12.502C28.5 9.252 22.892 3 16.001 3zm0 22.7h-.001a10.18 10.18 0 0 1-5.196-1.43l-.373-.222-3.892.942.97-3.83-.243-.394a10.16 10.16 0 0 1-1.567-5.464c0-5.628 4.587-10.205 10.305-10.205 2.752 0 5.34 1.073 7.286 3.021a10.235 10.235 0 0 1 3.014 7.287c0 5.627-4.692 10.295-10.303 10.295zm5.633-7.713c-.309-.155-1.827-.901-2.11-1.005-.282-.103-.488-.155-.694.155-.205.31-.797 1.005-.977 1.211-.18.206-.36.232-.668.078-.309-.155-1.302-.48-2.481-1.532-.917-.817-1.536-1.826-1.716-2.134-.18-.31-.02-.477.16-.633.155-.155.36-.41.539-.617.18-.206.232-.36.36-.6.13-.232.065-.438-.04-.617-.103-.18-.694-1.677-.952-2.296-.258-.617-.523-.51-.719-.52-.18-.012-.388-.012-.594-.012-.205 0-.539.077-.822.387-.283.31-1.077 1.057-1.077 2.58s1.103 2.992 1.257 3.198c.155.206 2.146 3.278 5.2 4.466 3.054 1.188 3.054.793 3.606.742.553-.052 1.827-.747 2.084-1.468.257-.72.257-1.338.18-1.468-.077-.13-.283-.206-.591-.36z"/></svg>
+              Check Available Redwood Units
+            </a>
+          </div>
         </div>
       </div>
     </section>
-
-    <dialog class="kt-modal" aria-label="Floor plan and details">
-      <div class="kt-modal-bar"><div class="kt-tabs" role="tablist" aria-label="House types"><button class="pj-tab" type="button" role="tab" data-type="maple-a5" aria-selected="false">1 &middot; Maple (Type A5)</button><button class="pj-tab" type="button" role="tab" data-type="maple-a4" aria-selected="false">2 &middot; Maple (Type A4)</button><button class="pj-tab" type="button" role="tab" data-type="cedar-a3" aria-selected="false">3 &middot; Cedar (Type A3)</button><button class="pj-tab" type="button" role="tab" data-type="cedar-a1" aria-selected="false">4 &middot; Cedar (Type A1)</button><button class="pj-tab" type="button" role="tab" data-type="cedar-a2" aria-selected="false">5 &middot; Cedar (Type A2)</button><button class="pj-tab" type="button" role="tab" data-type="acacia" aria-selected="false">6 &middot; Acacia</button><button class="pj-tab" type="button" role="tab" data-type="banyan" aria-selected="false">7 &middot; Banyan</button><button class="pj-tab" type="button" role="tab" data-type="redwood" aria-selected="false">8 &middot; Redwood</button></div><button class="kt-close" type="button" aria-label="Close">&times;</button></div>
-      <div class="kt-modal-body"></div>
-      <div class="kt-modal-nav"><button class="kt-prev" type="button">&larr; Previous type</button><button class="kt-next" type="button">Next type &rarr;</button></div>
-    </dialog>
 
     <!-- 5. KEY FEATURES & FACILITIES -->
     <section class="pj-section" id="features">
@@ -561,7 +619,6 @@
               <li>Bigger families who want five bedrooms and more floors.</li>
               <li>Households who want a private top floor for older children or parents.</li>
               <li>Families who drive through the Second Link to Tuas.</li>
-              <li>Buyers who want a large new freehold home in a quieter part of Iskandar Puteri.</li>
             </ul>
           </div>
           <div class="pj-fit-card">
@@ -606,7 +663,7 @@
             <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.001 3C9.108 3 3.5 8.609 3.5 15.502c0 2.61.788 5.038 2.131 7.066L4 29l6.61-1.598a12.39 12.39 0 0 0 5.39 1.245h.001c6.892 0 12.499-5.609 12.499-12.502C28.5 9.252 22.892 3 16.001 3zm0 22.7h-.001a10.18 10.18 0 0 1-5.196-1.43l-.373-.222-3.892.942.97-3.83-.243-.394a10.16 10.16 0 0 1-1.567-5.464c0-5.628 4.587-10.205 10.305-10.205 2.752 0 5.34 1.073 7.286 3.021a10.235 10.235 0 0 1 3.014 7.287c0 5.627-4.692 10.295-10.303 10.295zm5.633-7.713c-.309-.155-1.827-.901-2.11-1.005-.282-.103-.488-.155-.694.155-.205.31-.797 1.005-.977 1.211-.18.206-.36.232-.668.078-.309-.155-1.302-.48-2.481-1.532-.917-.817-1.536-1.826-1.716-2.134-.18-.31-.02-.477.16-.633.155-.155.36-.41.539-.617.18-.206.232-.36.36-.6.13-.232.065-.438-.04-.617-.103-.18-.694-1.677-.952-2.296-.258-.617-.523-.51-.719-.52-.18-.012-.388-.012-.594-.012-.205 0-.539.077-.822.387-.283.31-1.077 1.057-1.077 2.58s1.103 2.992 1.257 3.198c.155.206 2.146 3.278 5.2 4.466 3.054 1.188 3.054.793 3.606.742.553-.052 1.827-.747 2.084-1.468.257-.72.257-1.338.18-1.468-.077-.13-.283-.206-.591-.36z"/></svg>
             WhatsApp Sam for Kew Woods Unit List &amp; Prices
           </a>
-          <p class="pj-cta-fine">Prices, sizes, unit counts and completion dates are indicative and subject to the developer&rsquo;s latest price list and final confirmation before booking. Developer: WM Senibong (Kews Senibong Sdn Bhd). Advertising &amp; sales permits: 30871-3/02-2029/0144(N)-(S) and 30871-4/06-2029/0395(N)-(S). Images and plans are for illustration only.</p>
+          <p class="pj-cta-fine">Prices, sizes and dates are indicative and subject to the developer&rsquo;s latest price list. Permits: 30871-3/02-2029/0144(N)-(S) and 30871-4/06-2029/0395(N)-(S). Images are for illustration only.</p>
         </div>
       </div>
     </section>
@@ -654,63 +711,14 @@
   <script src="../js/main.js?v=4.40"></script>
   <script src="../project-page.js?v=1.0"></script>
   <script>
-  (function () {
-    var dlg = document.querySelector('.kt-modal');
-    if (!dlg) return;
-    var body = dlg.querySelector('.kt-modal-body');
-    var tabs = dlg.querySelector('.kt-tabs');
-    var order = Array.prototype.map.call(document.querySelectorAll('.kt-detail'), function (d) { return d.getAttribute('data-type'); });
-    var current = null, opener = null;
-    function hot(type, on) {
-      document.querySelectorAll('.kt-pin[data-type="' + type + '"], .kt-open[data-type="' + type + '"]').forEach(function (el) { el.classList.toggle('is-hot', on); });
-    }
-    function show(type) {
-      var src = document.getElementById('type-' + type);
-      if (!src) return;
-      current = type;
-      var copy = src.cloneNode(true);
-      copy.removeAttribute('id');
-      body.innerHTML = '';
-      body.appendChild(copy);
-      body.scrollTop = 0;
-      tabs.querySelectorAll('.pj-tab').forEach(function (t) {
-        var sel = t.getAttribute('data-type') === type;
-        t.classList.toggle('active', sel);
-        t.setAttribute('aria-selected', sel ? 'true' : 'false');
-        if (sel && t.scrollIntoView) t.scrollIntoView({ block: 'nearest', inline: 'center' });
-      });
-      dlg.setAttribute('aria-label', src.getAttribute('data-title') + ' floor plan and details');
-      if (history.replaceState) history.replaceState(null, '', '#type-' + type);
-    }
-    function open(type, from) {
-      opener = from || null;
-      show(type);
-      if (!dlg.open) { if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); }
-      document.documentElement.classList.add('kt-lock');
-    }
-    function close() { if (dlg.close) dlg.close(); else { dlg.removeAttribute('open'); onClose(); } }
-    function step(n) { var i = order.indexOf(current); show(order[(i + n + order.length) % order.length]); }
-    document.querySelectorAll('.kt-pin, .kt-open').forEach(function (el) {
-      var t = el.getAttribute('data-type');
-      el.addEventListener('click', function () { open(t, el); });
-      ['mouseenter', 'focus'].forEach(function (ev) { el.addEventListener(ev, function () { hot(t, true); }); });
-      ['mouseleave', 'blur'].forEach(function (ev) { el.addEventListener(ev, function () { hot(t, false); }); });
+  document.querySelectorAll('.kt-pin').forEach(function (pin) {
+    pin.addEventListener('click', function () {
+      var tab = document.querySelector('[data-pj-layouts] .pj-tab[data-tab="' + pin.getAttribute('data-type') + '"]');
+      if (!tab) return;
+      tab.click();
+      window.scrollTo({ top: tab.closest('.pj-tab-bar').getBoundingClientRect().top + window.pageYOffset - 90, behavior: 'smooth' });
     });
-    tabs.addEventListener('click', function (ev) { var t = ev.target.closest('.pj-tab'); if (t) show(t.getAttribute('data-type')); });
-    dlg.querySelector('.kt-prev').addEventListener('click', function () { step(-1); });
-    dlg.querySelector('.kt-next').addEventListener('click', function () { step(1); });
-    dlg.querySelector('.kt-close').addEventListener('click', close);
-    dlg.addEventListener('click', function (ev) { if (ev.target === dlg) close(); });
-    dlg.addEventListener('keydown', function (ev) { if (ev.key === 'ArrowRight') step(1); else if (ev.key === 'ArrowLeft') step(-1); });
-    function onClose() {
-      document.documentElement.classList.remove('kt-lock');
-      if (history.replaceState) history.replaceState(null, '', location.pathname + location.search);
-      if (opener && opener.focus) opener.focus();
-    }
-    dlg.addEventListener('close', onClose);
-    var m = location.hash.match(/^#type-([a-z0-9-]+)$/);
-    if (m && order.indexOf(m[1]) > -1) open(m[1]);
-  })();
+  });
   </script>
 </body>
 </html>
