@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <!-- Google Tag Manager -->
-  <script>/* GTM loads on first interaction or 3s after page load, to keep the page fast */(function(w,d,i){w.dataLayer=w.dataLayer||[];w.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});var done=0,ev=['scroll','pointerdown','keydown','touchstart'];function load(){if(done)return;done=1;ev.forEach(function(e){w.removeEventListener(e,load,true)});var j=d.createElement('script');j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;d.head.appendChild(j)}ev.forEach(function(e){w.addEventListener(e,load,{capture:true,passive:true})});if(d.readyState==='complete')setTimeout(load,3000);else w.addEventListener('load',function(){setTimeout(load,3000)})})(window,document,'GTM-MZJ9L88');</script>
+  <script>(function(w,d,i){w.dataLayer=w.dataLayer||[];w.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});var done=0,ev=['scroll','pointerdown','keydown','touchstart'];function load(){if(done)return;done=1;ev.forEach(function(e){w.removeEventListener(e,load,true)});var j=d.createElement('script');j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;d.head.appendChild(j)}ev.forEach(function(e){w.addEventListener(e,load,{capture:true,passive:true})});if(d.readyState==='complete')setTimeout(load,3000);else w.addEventListener('load',function(){setTimeout(load,3000)})})(window,document,'GTM-MZJ9L88');</script>
   <!-- End Google Tag Manager -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Riveria Garden @ Wawari - Terrace & Cluster Homes | Sam Tee</title>
@@ -12,7 +12,8 @@
   <meta property="og:title" content="Riveria Garden @ Wawari - Freehold Terrace & Cluster Homes">
   <meta property="og:description" content="Compare Riveria Garden Terrace and Cluster homes. Get current prices, floor plans and available units from Sam Tee.">
   <meta property="og:image" content="https://thejbresidence.com/photos/riveria-garden/township-lifestyle.jpg">
-  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../style.css?v=4.37">
+  <link rel="stylesheet" href="../project-page.css?v=1.0">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -20,200 +21,397 @@
     "name": "Riveria Garden @ Wawari",
     "description": "Freehold landed homes in Iskandar Puteri with 20 x 70 ft Terrace and 32 x 70 ft Cluster options.",
     "url": "https://thejbresidence.com/projects/riveria-garden-wawari",
-    "address": { "@type": "PostalAddress", "addressLocality": "Iskandar Puteri", "addressRegion": "Johor", "addressCountry": "MY" },
-    "broker": { "@type": "Person", "name": "Sam Tee", "jobTitle": "Property Advisor", "identifier": "REN 80322" }
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Iskandar Puteri",
+      "addressRegion": "Johor",
+      "addressCountry": "MY"
+    },
+    "broker": {
+      "@type": "Person",
+      "name": "Sam Tee",
+      "jobTitle": "Property Advisor",
+      "identifier": "REN 80322"
+    }
   }
   </script>
-  <style>
-    :root {
-      --rg-navy: #10283f;
-      --rg-blue: #2d79a3;
-      --rg-blue-soft: #e9f3f8;
-      --rg-sky: #8fc7df;
-      --rg-warm: #d19b55;
-      --rg-canvas: #f4f8fa;
-      --rg-ink: #17232d;
-      --rg-muted: #5f6e79;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body { margin: 0; background: var(--rg-canvas); color: var(--rg-ink); font-family: 'DM Sans', sans-serif; }
-    .rg-wrap { width: min(1160px, calc(100% - 40px)); margin: 0 auto; }
-    .rg-eyebrow { margin: 0 0 12px; color: var(--rg-blue); font-size: .72rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
-    .rg-title { margin: 0; font-family: 'Libre Baskerville', serif; font-size: clamp(2.15rem, 5vw, 4.35rem); font-weight: 700; line-height: 1.08; letter-spacing: -.035em; }
-    .rg-section-title { max-width: 780px; margin: 0; font-family: 'Libre Baskerville', serif; font-size: clamp(1.85rem, 3.6vw, 3.05rem); line-height: 1.18; letter-spacing: -.025em; }
-    .rg-intro { max-width: 720px; margin: 18px 0 0; color: var(--rg-muted); font-size: 1rem; line-height: 1.75; }
-    .rg-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 14px 24px; border-radius: 999px; background: #25d366; color: #082b18; font-size: .86rem; font-weight: 700; letter-spacing: .03em; text-decoration: none; box-shadow: 0 12px 28px rgba(0,0,0,.18); transition: transform .2s ease, box-shadow .2s ease; }
-    .rg-btn:hover { transform: translateY(-2px); box-shadow: 0 16px 34px rgba(0,0,0,.24); }
-    .rg-btn-dark { background: var(--rg-navy); color: #fff; }
-    .rg-hero { position: relative; min-height: 760px; display: flex; align-items: flex-end; overflow: hidden; background: var(--rg-navy); }
-    .rg-hero-media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
-    .rg-hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8,27,45,.94) 0%, rgba(8,27,45,.72) 45%, rgba(8,27,45,.16) 78%), linear-gradient(0deg, rgba(8,27,45,.88) 0%, transparent 55%); }
-    .rg-hero-content { position: relative; z-index: 1; max-width: 750px; padding: 170px 0 84px; color: #fff; }
-    .rg-hero .rg-eyebrow, .rg-lifestyle .rg-eyebrow, .rg-location .rg-eyebrow { color: var(--rg-sky); }
-    .rg-hero .rg-title { max-width: 720px; text-shadow: 0 6px 30px rgba(0,0,0,.25); }
-    .rg-hero-copy { max-width: 620px; margin: 22px 0 28px; color: rgba(255,255,255,.82); font-size: 1.08rem; line-height: 1.7; }
-    .rg-hero-pills { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 30px; }
-    .rg-pill { padding: 8px 13px; border: 1px solid rgba(255,255,255,.3); border-radius: 999px; background: rgba(255,255,255,.1); color: #fff; font-size: .78rem; backdrop-filter: blur(8px); }
-    .rg-stats { position: relative; z-index: 2; margin-top: -34px; }
-    .rg-stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); border-radius: 14px; overflow: hidden; background: #fff; box-shadow: 0 20px 50px rgba(16,40,63,.14); }
-    .rg-stat { padding: 26px; border-right: 1px solid #e6e9e6; }
-    .rg-stat:last-child { border-right: 0; }
-    .rg-stat strong { display: block; color: var(--rg-navy); font-family: 'Libre Baskerville', serif; font-size: 1.5rem; line-height: 1.2; }
-    .rg-stat span { display: block; margin-top: 5px; color: var(--rg-muted); font-size: .76rem; letter-spacing: .05em; text-transform: uppercase; }
-    .rg-section { padding: 110px 0; }
-    .rg-products { display: grid; gap: 26px; margin-top: 48px; }
-    .rg-product { display: grid; grid-template-columns: .88fr 1.12fr; overflow: hidden; border: 1px solid #d8e5ec; border-radius: 16px; background: #fff; box-shadow: 0 18px 48px rgba(16,40,63,.08); }
-    .rg-product-image { grid-column: 2; width: 100%; height: 100%; min-height: 440px; object-fit: cover; display: block; }
-    .rg-product-body { grid-column: 1; grid-row: 1; padding: 42px; align-self: center; }
-    .rg-product-label { color: var(--rg-blue); font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
-    .rg-product h3 { margin: 8px 0 18px; color: var(--rg-navy); font-family: 'Libre Baskerville', serif; font-size: 1.75rem; }
-    .rg-product-specs { display: grid; margin: 0 0 24px; border-top: 1px solid #c8d8e0; }
-    .rg-product-spec { display: flex; justify-content: space-between; gap: 20px; padding: 12px 0; border-bottom: 1px solid #c8d8e0; }
-    .rg-product-spec small { color: var(--rg-muted); font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; }
-    .rg-product-spec strong { color: var(--rg-navy); font-size: .95rem; text-align: right; }
-    .rg-product-note { min-height: 48px; margin: 0 0 24px; color: var(--rg-muted); font-size: .9rem; line-height: 1.65; }
-    .rg-lifestyle { position: relative; min-height: 620px; display: flex; align-items: flex-end; overflow: hidden; background: var(--rg-navy); color: #fff; }
-    .rg-lifestyle img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-    .rg-lifestyle::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(8,27,45,.94), rgba(8,27,45,.06) 72%); }
-    .rg-lifestyle-content { position: relative; z-index: 1; max-width: 760px; padding: 80px 0; }
-    .rg-lifestyle .rg-intro { color: rgba(255,255,255,.78); }
-    .rg-split { display: grid; grid-template-columns: 1.15fr .85fr; gap: 64px; align-items: center; }
-    .rg-split-media img { width: 100%; display: block; border-radius: 16px; box-shadow: 0 20px 54px rgba(16,40,63,.16); }
-    .rg-list { display: grid; gap: 14px; margin: 28px 0 0; padding: 0; list-style: none; }
-    .rg-list li { position: relative; padding-left: 30px; color: var(--rg-muted); font-size: .94rem; line-height: 1.55; }
-    .rg-list li::before { content: '✓'; position: absolute; left: 0; top: 0; color: var(--rg-blue); font-weight: 800; }
-    .rg-closer { padding-top: 12px; }
-    .rg-closer-head { max-width: 820px; margin: 0 auto; text-align: center; }
-    .rg-closer-head .rg-section-title { margin: 0 auto; }
-    .rg-closer-head .rg-intro { margin: 18px auto 0; }
-    .rg-ecosystem { display: grid; grid-template-columns: repeat(3,1fr); margin-top: 42px; overflow: hidden; border-radius: 16px; background: #fff; box-shadow: 0 18px 48px rgba(16,40,63,.08); }
-    .rg-ecosystem figure { margin: 0; border-right: 1px solid #d8e5ec; }
-    .rg-ecosystem figure:last-child { border-right: 0; }
-    .rg-ecosystem img { width: 100%; aspect-ratio: 1.28/1; object-fit: cover; display: block; }
-    .rg-ecosystem figcaption { min-height: 108px; padding: 20px 22px 22px; text-align: center; }
-    .rg-ecosystem strong { display: block; color: var(--rg-navy); font-family: 'Libre Baskerville', serif; font-size: 1rem; }
-    .rg-ecosystem span { display: block; margin-top: 7px; color: var(--rg-muted); font-size: .79rem; line-height: 1.55; }
-    .rg-sam-take { display: grid; grid-template-columns: 230px 1fr; margin-top: 24px; overflow: hidden; border: 1px solid #d3e3ec; border-radius: 16px; background: #fff; box-shadow: 0 18px 48px rgba(16,40,63,.08); }
-    .rg-sam-mark { display: flex; flex-direction: column; justify-content: space-between; padding: 30px; background: var(--rg-blue); color: #fff; }
-    .rg-sam-mark span { font-size: .72rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
-    .rg-sam-mark strong { font-family: 'Libre Baskerville', serif; font-size: 2rem; line-height: 1.15; }
-    .rg-sam-copy { padding: 34px 38px; }
-    .rg-sam-copy h3 { margin: 0 0 14px; color: var(--rg-navy); font-family: 'Libre Baskerville', serif; font-size: 1.55rem; line-height: 1.35; }
-    .rg-sam-copy p { margin: 0 0 14px; color: var(--rg-muted); line-height: 1.72; }
-    .rg-sam-copy .rg-tradeoff { padding-left: 14px; border-left: 3px solid var(--rg-sky); color: #435664; font-size: .88rem; }
-    .rg-sam-copy .rg-btn { margin-top: 8px; }
-    .rg-location { background: var(--rg-navy); color: #fff; }
-    .rg-location .rg-intro, .rg-location .rg-list li { color: rgba(255,255,255,.72); }
-    .rg-location .rg-split-media img { max-height: 590px; object-fit: cover; object-position: center; }
-    .rg-cta { padding: 96px 0; background: #e3f0f6; text-align: center; }
-    .rg-cta-inner { max-width: 760px; margin: 0 auto; }
-    .rg-cta p { margin: 18px auto 30px; max-width: 650px; color: var(--rg-muted); line-height: 1.7; }
-    .rg-fineprint { max-width: 920px; margin: 24px auto 0; color: #7b827e; font-size: .7rem; line-height: 1.6; }
-    .rg-float { position: fixed; right: 22px; bottom: 22px; z-index: 100; width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; background: #25d366; color: #08351d; font-weight: 900; text-decoration: none; box-shadow: 0 12px 30px rgba(0,0,0,.26); }
-    @media (max-width: 900px) {
-      .rg-hero { min-height: 700px; }
-      .rg-stats-grid { grid-template-columns: repeat(2,1fr); }
-      .rg-stat:nth-child(2) { border-right: 0; }
-      .rg-stat:nth-child(-n+2) { border-bottom: 1px solid #e6e9e6; }
-      .rg-products, .rg-split { grid-template-columns: 1fr; }
-      .rg-product { grid-template-columns: 1fr; }
-      .rg-product-image { grid-column: 1; grid-row: 1; min-height: 360px; }
-      .rg-product-body { grid-column: 1; grid-row: 2; }
-      .rg-split { gap: 38px; }
-      .rg-ecosystem { grid-template-columns: 1fr; }
-      .rg-ecosystem figure { display: grid; grid-template-columns: 1fr 1fr; border-right: 0; border-bottom: 1px solid #d8e5ec; }
-      .rg-ecosystem figure:last-child { border-bottom: 0; }
-      .rg-ecosystem img { height: 100%; aspect-ratio: 1.2/1; }
-      .rg-ecosystem figcaption { align-self: center; min-height: 0; text-align: left; }
-      .rg-sam-take { grid-template-columns: 190px 1fr; }
-      .rg-section { padding: 82px 0; }
-    }
-    @media (max-width: 640px) {
-      .rg-wrap { width: min(100% - 28px, 1160px); }
-      .rg-hero { min-height: 680px; }
-      .rg-hero-content { padding: 130px 0 70px; }
-      .rg-hero::after { background: linear-gradient(0deg, rgba(8,27,45,.97), rgba(8,27,45,.3) 85%); }
-      .rg-hero-copy { font-size: .96rem; }
-      .rg-btn { width: 100%; }
-      .rg-stat { padding: 20px 16px; }
-      .rg-stat strong { font-size: 1.3rem; }
-      .rg-section { padding: 68px 0; }
-      .rg-products { grid-template-columns: 1fr; margin-top: 32px; }
-      .rg-product-body { padding: 24px; }
-      .rg-lifestyle { min-height: 560px; }
-      .rg-product-image { min-height: 260px; }
-      .rg-product-body { padding: 28px 24px; }
-      .rg-ecosystem figure { grid-template-columns: 1fr; }
-      .rg-ecosystem img { aspect-ratio: 16/10; }
-      .rg-ecosystem figcaption { padding: 18px 20px 20px; text-align: center; }
-      .rg-sam-take { grid-template-columns: 1fr; }
-      .rg-sam-mark { min-height: 145px; }
-      .rg-sam-copy { padding: 28px 24px; }
-      .rg-float { display: none; }
-    }
-  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://thejbresidence.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Projects",
+        "item": "https://thejbresidence.com/projects"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Riveria Garden @ Wawari",
+        "item": "https://thejbresidence.com/projects/riveria-garden-wawari"
+      }
+    ]
+  }
+  </script>
 </head>
-<body>
+<body class="pj-page">
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MZJ9L88" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
   <nav class="nav">
     <a href="/" class="nav-brand">THE JB RESIDENCE <span>| Property Guide</span></a>
-    <ul class="nav-links"><li><a href="/">Home</a></li><li><a href="/projects" class="active">Projects</a></li><li><a href="/articles">Guides</a></li><li><a href="/about-sam-tee">About Sam</a></li></ul>
-    <button class="nav-toggle" aria-label="Open menu">☰</button>
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li class="nav-dropdown">
+        <a href="#" class="nav-dropdown-toggle">Areas &#9660;</a>
+        <div class="nav-mega-panel">
+          <div class="nav-mega-col">
+            <div class="nav-mega-heading">Areas</div>
+            <a href="/jb-town">Johor Bahru Town</a>
+            <a href="/iskandar-puteri">Iskandar Puteri</a>
+            <a href="/forest-city">Forest City</a>
+          </div>
+        </div>
+      </li>
+      <li><a href="/projects" class="active">Projects</a></li>
+      <li><a href="/articles">Guides</a></li>
+      <li><a href="/about-sam-tee">About Sam</a></li>
+    </ul>
+    <button class="nav-toggle" aria-label="Open menu">&#9776;</button>
   </nav>
-  <header class="rg-hero">
-    <img class="rg-hero-media" src="../photos/riveria-garden/township-lifestyle.jpg" srcset="/img-r/photos/riveria-garden/township-lifestyle-720.webp 720w, /img-r/photos/riveria-garden/township-lifestyle-1200.webp 1200w, ../photos/riveria-garden/township-lifestyle.jpg 2280w" sizes="100vw" alt="Riveria Garden freehold township, landed home and clubhouse artist impressions">
-    <div class="rg-wrap"><div class="rg-hero-content">
-      <p class="rg-eyebrow">KSL Riveria Garden @ Wawari · Iskandar Puteri</p>
-      <h1 class="rg-title">More space for the way your family lives.</h1>
-      <p class="rg-hero-copy">Freehold landed homes in a 627-acre riverside township, with a practical 20' × 70' Terrace and a wider 32' × 70' Cluster to choose from.</p>
-      <div class="rg-hero-pills"><span class="rg-pill">Freehold · Individual Title</span><span class="rg-pill">4 Bedrooms · 4 Bathrooms</span><span class="rg-pill">Terrace & Cluster Homes</span></div>
-      <a class="rg-btn" href="https://wa.me/601156348518?text=Hi%20Sam%2C%20I%27m%20interested%20in%20Riveria%20Garden.%20Please%20send%20me%20the%20latest%20available%20units%20and%20sales%20package." target="_blank" rel="noopener">Ask for available units &amp; sales package</a>
-    </div></div>
+
+  <!-- 1. HERO -->
+  <header class="pj-hero">
+    <img class="pj-hero-bg" src="/img-r/photos/riveria-garden/township-lifestyle-1200.webp" srcset="/img-r/photos/riveria-garden/township-lifestyle-720.webp 720w, /img-r/photos/riveria-garden/township-lifestyle-1200.webp 1200w, ../photos/riveria-garden/township-lifestyle.jpg 2280w" sizes="100vw" data-full="../photos/riveria-garden/township-lifestyle.jpg" alt="Riveria Garden freehold township, landed home and clubhouse artist impressions" loading="eager" fetchpriority="high" decoding="async">
+    <div class="pj-wrap">
+      <div class="pj-hero-inner">
+        <div class="pj-breadcrumb">
+          <a href="/">Home</a> <span>/</span>
+          <a href="/projects">Projects</a> <span>/</span>
+          <span>Riveria Garden @ Wawari</span>
+        </div>
+        <span class="pj-badge">Iskandar Puteri &middot; Riverside Township</span>
+        <h1>Riveria Garden @ Wawari</h1>
+        <p class="pj-hero-lead">Freehold landed homes in a 627-acre riverside township in Wawari, with a practical 20' &times; 70' Terrace and a wider 32' &times; 70' Cluster &mdash; plus a proper clubhouse close to home.</p>
+        <div class="pj-hero-actions">
+          <a class="pj-wa-btn" href="https://wa.me/601156348518?text=Hi%20Sam%2C%20I%27m%20looking%20at%20Riveria%20Garden%20%40%20Wawari%20on%20The%20JB%20Residence.%20Please%20share%20the%20latest%20price%20list%20and%20available%20units." target="_blank" rel="noopener">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.001 3C9.108 3 3.5 8.609 3.5 15.502c0 2.61.788 5.038 2.131 7.066L4 29l6.61-1.598a12.39 12.39 0 0 0 5.39 1.245h.001c6.892 0 12.499-5.609 12.499-12.502C28.5 9.252 22.892 3 16.001 3zm0 22.7h-.001a10.18 10.18 0 0 1-5.196-1.43l-.373-.222-3.892.942.97-3.83-.243-.394a10.16 10.16 0 0 1-1.567-5.464c0-5.628 4.587-10.205 10.305-10.205 2.752 0 5.34 1.073 7.286 3.021a10.235 10.235 0 0 1 3.014 7.287c0 5.627-4.692 10.295-10.303 10.295zm5.633-7.713c-.309-.155-1.827-.901-2.11-1.005-.282-.103-.488-.155-.694.155-.205.31-.797 1.005-.977 1.211-.18.206-.36.232-.668.078-.309-.155-1.302-.48-2.481-1.532-.917-.817-1.536-1.826-1.716-2.134-.18-.31-.02-.477.16-.633.155-.155.36-.41.539-.617.18-.206.232-.36.36-.6.13-.232.065-.438-.04-.617-.103-.18-.694-1.677-.952-2.296-.258-.617-.523-.51-.719-.52-.18-.012-.388-.012-.594-.012-.205 0-.539.077-.822.387-.283.31-1.077 1.057-1.077 2.58s1.103 2.992 1.257 3.198c.155.206 2.146 3.278 5.2 4.466 3.054 1.188 3.054.793 3.606.742.553-.052 1.827-.747 2.084-1.468.257-.72.257-1.338.18-1.468-.077-.13-.283-.206-.591-.36z"/></svg>
+            Get Latest Unit List &amp; Prices
+          </a>
+          <a class="pj-sec-btn" href="#layouts">View Floor Plans &darr;</a>
+        </div>
+      </div>
+    </div>
   </header>
-  <section class="rg-stats" aria-label="Riveria Garden project highlights"><div class="rg-wrap rg-stats-grid">
-    <div class="rg-stat"><strong>627 acres</strong><span>Master-planned township</span></div><div class="rg-stat"><strong>Freehold</strong><span>Individual land title</span></div><div class="rg-stat"><strong>4 + 4</strong><span>Bedrooms + bathrooms</span></div><div class="rg-stat"><strong>2 choices</strong><span>Terrace or Cluster</span></div>
-  </div></section>
+
   <main>
-    <section class="rg-section" id="homes"><div class="rg-wrap">
-      <p class="rg-eyebrow">Choose your home</p><h2 class="rg-section-title">Two landed-home options. One riverside township.</h2><p class="rg-intro">Start with the space your family actually needs. Both choices have four bedrooms, four bathrooms, a two-car porch and freehold individual title.</p>
-      <div class="rg-products">
-        <article class="rg-product"><img class="rg-product-image" src="../photos/riveria-garden/terrace-exterior.jpg" srcset="/img-r/photos/riveria-garden/terrace-exterior-720.webp 720w, /img-r/photos/riveria-garden/terrace-exterior-1200.webp 1200w, ../photos/riveria-garden/terrace-exterior.jpg 1250w" sizes="(max-width: 860px) 100vw, 860px" alt="Riveria Garden Terrace 20 by 70 feet exterior artist impression" loading="lazy" decoding="async"><div class="rg-product-body">
-          <span class="rg-product-label">20' × 70' · Double-storey</span><h3>Riveria Garden Terrace</h3>
-          <div class="rg-product-specs"><div class="rg-product-spec"><small>Starting price</small><strong>From RM1 million</strong></div><div class="rg-product-spec"><small>Land size</small><strong>20' × 70'</strong></div><div class="rg-product-spec"><small>Built-up</small><strong>2,219 sq ft</strong></div><div class="rg-product-spec"><small>Bedrooms</small><strong>4</strong></div><div class="rg-product-spec"><small>Bathrooms</small><strong>4</strong></div></div>
-          <p class="rg-product-note">A practical entry into the township for families who want generous indoor space without moving up to a wider lot.</p>
-          <a class="rg-btn rg-btn-dark" href="https://wa.me/601156348518?text=Hi%20Sam%2C%20please%20send%20me%20the%20latest%20available%20units%20and%20sales%20package%20for%20Riveria%20Garden%20Terrace%2020x70." target="_blank" rel="noopener">Ask about the Terrace</a>
-        </div></article>
-        <article class="rg-product"><img class="rg-product-image" src="../photos/riveria-garden/cluster-exterior.jpg" srcset="/img-r/photos/riveria-garden/cluster-exterior-720.webp 720w, ../photos/riveria-garden/cluster-exterior.jpg 1010w" sizes="(max-width: 860px) 100vw, 860px" alt="Riveria Garden Cluster 32 by 70 feet exterior artist impression" loading="lazy" decoding="async"><div class="rg-product-body">
-          <span class="rg-product-label">32' × 70' · Double-storey</span><h3>Riveria Garden Cluster</h3>
-          <div class="rg-product-specs"><div class="rg-product-spec"><small>Starting price</small><strong>From RM1.5 million</strong></div><div class="rg-product-spec"><small>Land size</small><strong>32' × 70'</strong></div><div class="rg-product-spec"><small>Built-up</small><strong>2,592 sq ft</strong></div><div class="rg-product-spec"><small>Bedrooms</small><strong>4</strong></div><div class="rg-product-spec"><small>Bathrooms</small><strong>4</strong></div></div>
-          <p class="rg-product-note">A wider-frontage home for buyers who value a larger living area, more separation and additional outdoor breathing room.</p>
-          <a class="rg-btn rg-btn-dark" href="https://wa.me/601156348518?text=Hi%20Sam%2C%20please%20send%20me%20the%20latest%20available%20units%20and%20sales%20package%20for%20Riveria%20Garden%20Cluster%2032x70." target="_blank" rel="noopener">Ask about the Cluster</a>
-        </div></article>
+    <!-- 2. QUICK FACTS -->
+    <section class="pj-facts-section" id="facts" aria-label="Project quick facts">
+      <div class="pj-wrap">
+        <div class="pj-facts-grid">
+          <div class="pj-fact-card"><span class="pj-fact-label">Developer</span><strong class="pj-fact-value">KSL</strong></div>
+          <div class="pj-fact-card"><span class="pj-fact-label">Tenure &amp; Title</span><strong class="pj-fact-value">Freehold &middot; Individual Title</strong></div>
+          <div class="pj-fact-card"><span class="pj-fact-label">Property Type</span><strong class="pj-fact-value">2-Storey Terrace &amp; Cluster</strong></div>
+          <div class="pj-fact-card"><span class="pj-fact-label">Land Size</span><strong class="pj-fact-value">20' &times; 70' / 32' &times; 70'</strong></div>
+          <div class="pj-fact-card"><span class="pj-fact-label">Built-up</span><strong class="pj-fact-value">2,219 &ndash; 2,592 sq ft</strong></div>
+          <div class="pj-fact-card"><span class="pj-fact-label">Guide Price</span><strong class="pj-fact-value">From RM 1M</strong></div>
+          <div class="pj-fact-card"><span class="pj-fact-label">Rooms</span><strong class="pj-fact-value">4 Bed &middot; 4 Bath</strong></div>
+          <div class="pj-fact-card"><span class="pj-fact-label">Township</span><strong class="pj-fact-value">627 acres &middot; Wawari</strong></div>
+        </div>
       </div>
-    </div></section>
-    <section class="rg-lifestyle"><img src="../photos/riveria-garden/riverside.jpg" srcset="/img-r/photos/riveria-garden/riverside-720.webp 720w, /img-r/photos/riveria-garden/riverside-1200.webp 1200w, ../photos/riveria-garden/riverside.jpg 2140w" sizes="(max-width: 860px) 100vw, 860px" alt="Landscaped riverside park and cycling paths at Riveria Garden artist impression" loading="lazy" decoding="async"><div class="rg-wrap"><div class="rg-lifestyle-content"><p class="rg-eyebrow">A life by the river</p><h2 class="rg-section-title">Room to slow down, walk, cycle and come home.</h2><p class="rg-intro">The township is planned around greenery, landscaped riverside spaces and routes for an active family lifestyle.</p></div></div></section>
-    <section class="rg-section"><div class="rg-wrap rg-split">
-      <div class="rg-split-media"><img src="../photos/riveria-garden/wawari-club.jpg" srcset="/img-r/photos/riveria-garden/wawari-club-720.webp 720w, /img-r/photos/riveria-garden/wawari-club-1200.webp 1200w, ../photos/riveria-garden/wawari-club.jpg 1260w" sizes="(max-width: 860px) 100vw, 860px" alt="The Wawari Club clubhouse, pool and surrounding commercial area artist impression" loading="lazy" decoding="async"></div>
-      <div><p class="rg-eyebrow">The Wawari Club</p><h2 class="rg-section-title">Lifestyle facilities close to home.</h2><ul class="rg-list"><li>Swimming pool, gym and fitness lounge</li><li>Badminton and pickleball courts</li><li>Rock-climbing wall and recreational spaces</li><li>Co-working lounge and event hall</li><li>Planned F&amp;B and commercial convenience nearby</li></ul></div>
-    </div></section>
-    <section class="rg-section rg-closer"><div class="rg-wrap">
-      <div class="rg-closer-head"><p class="rg-eyebrow">The bigger picture</p><h2 class="rg-section-title">A more complete landed-home lifestyle.</h2><p class="rg-intro">Riveria Garden brings together township scale, landed space and clubhouse facilities—three parts of daily life that are not always offered together in Iskandar Puteri.</p></div>
-      <div class="rg-ecosystem">
-        <figure><img src="../photos/riveria-garden/riverside.jpg" srcset="/img-r/photos/riveria-garden/riverside-720.webp 720w, /img-r/photos/riveria-garden/riverside-1200.webp 1200w, ../photos/riveria-garden/riverside.jpg 2140w" sizes="(max-width: 860px) 100vw, 860px" alt="Riveria Garden landscaped riverside and township greenery artist impression" loading="lazy" decoding="async"><figcaption><strong>627-acre township</strong><span>More room for landscaped spaces, walking and a riverside setting.</span></figcaption></figure>
-        <figure><img src="../photos/riveria-garden/terrace-exterior.jpg" srcset="/img-r/photos/riveria-garden/terrace-exterior-720.webp 720w, /img-r/photos/riveria-garden/terrace-exterior-1200.webp 1200w, ../photos/riveria-garden/terrace-exterior.jpg 1250w" sizes="(max-width: 860px) 100vw, 860px" alt="Riveria Garden Terrace landed home exterior artist impression" loading="lazy" decoding="async"><figcaption><strong>Terrace or Cluster</strong><span>Choose the lot width and indoor space that fit your family.</span></figcaption></figure>
-        <figure><img src="../photos/riveria-garden/wawari-club.jpg" srcset="/img-r/photos/riveria-garden/wawari-club-720.webp 720w, /img-r/photos/riveria-garden/wawari-club-1200.webp 1200w, ../photos/riveria-garden/wawari-club.jpg 1260w" sizes="(max-width: 860px) 100vw, 860px" alt="The Wawari Club clubhouse and swimming pool artist impression" loading="lazy" decoding="async"><figcaption><strong>Clubhouse living</strong><span>Pool, gym, sports courts and shared spaces close to home.</span></figcaption></figure>
+    </section>
+
+    <!-- 3. PHOTO GALLERY -->
+    <section class="pj-section" id="gallery">
+      <div class="pj-wrap" data-pj-gallery>
+        <div class="pj-head">
+          <span class="pj-eyebrow">Project Visuals</span>
+          <h2 class="pj-h2">Browse the exterior, interiors &amp; surroundings</h2>
+        </div>
+        <div class="pj-slider">
+          <div class="pj-slider-stage">
+            <figure class="pj-slide active" data-cat="exterior" data-caption="Township overview (artist impression)">
+              <img src="/img-r/photos/riveria-garden/township-lifestyle-1200.webp" srcset="/img-r/photos/riveria-garden/township-lifestyle-720.webp 720w, /img-r/photos/riveria-garden/township-lifestyle-1200.webp 1200w, ../photos/riveria-garden/township-lifestyle.jpg 2280w" sizes="(max-width: 1120px) 100vw, 1120px" data-full="../photos/riveria-garden/township-lifestyle.jpg" alt="Riveria Garden township, landed homes and clubhouse artist impression" loading="eager" decoding="async">
+            </figure>
+            <figure class="pj-slide" data-cat="exterior" data-caption="20&#x27; × 70&#x27; Terrace exterior (artist impression)">
+              <img src="/img-r/photos/riveria-garden/terrace-exterior-1200.webp" srcset="/img-r/photos/riveria-garden/terrace-exterior-720.webp 720w, /img-r/photos/riveria-garden/terrace-exterior-1200.webp 1200w, ../photos/riveria-garden/terrace-exterior.jpg 1250w" sizes="(max-width: 1120px) 100vw, 1120px" data-full="../photos/riveria-garden/terrace-exterior.jpg" alt="Riveria Garden Terrace 20 by 70 feet exterior artist impression" loading="lazy" decoding="async">
+            </figure>
+            <figure class="pj-slide" data-cat="exterior" data-caption="32&#x27; × 70&#x27; Cluster exterior (artist impression)">
+              <img src="/img-r/photos/riveria-garden/cluster-exterior-720.webp" srcset="/img-r/photos/riveria-garden/cluster-exterior-720.webp 720w, ../photos/riveria-garden/cluster-exterior.jpg 1010w" sizes="(max-width: 1120px) 100vw, 1120px" data-full="../photos/riveria-garden/cluster-exterior.jpg" alt="Riveria Garden Cluster 32 by 70 feet exterior artist impression" loading="lazy" decoding="async">
+            </figure>
+            <figure class="pj-slide" data-cat="facilities" data-caption="Riverside parks and cycling paths (artist impression)">
+              <img src="/img-r/photos/riveria-garden/riverside-1200.webp" srcset="/img-r/photos/riveria-garden/riverside-720.webp 720w, /img-r/photos/riveria-garden/riverside-1200.webp 1200w, ../photos/riveria-garden/riverside.jpg 2140w" sizes="(max-width: 1120px) 100vw, 1120px" data-full="../photos/riveria-garden/riverside.jpg" alt="Landscaped riverside park and cycling paths at Riveria Garden artist impression" loading="lazy" decoding="async">
+            </figure>
+            <figure class="pj-slide" data-cat="facilities" data-caption="The Wawari Club clubhouse and pool (artist impression)">
+              <img src="/img-r/photos/riveria-garden/wawari-club-1200.webp" srcset="/img-r/photos/riveria-garden/wawari-club-720.webp 720w, /img-r/photos/riveria-garden/wawari-club-1200.webp 1200w, ../photos/riveria-garden/wawari-club.jpg 1260w" sizes="(max-width: 1120px) 100vw, 1120px" data-full="../photos/riveria-garden/wawari-club.jpg" alt="The Wawari Club clubhouse, pool and surrounding commercial area artist impression" loading="lazy" decoding="async">
+            </figure>
+            <button type="button" class="pj-slide-btn pj-slide-prev" aria-label="Previous photo">&#8249;</button>
+            <button type="button" class="pj-slide-btn pj-slide-next" aria-label="Next photo">&#8250;</button>
+          </div>
+          <div class="pj-slider-bar">
+            <span class="pj-slider-caption"></span>
+            <div class="pj-slider-meta">
+              <span class="pj-slider-count">1 / 5</span>
+              <button type="button" class="pj-zoom-btn">Enlarge &#x2922;</button>
+            </div>
+          </div>
+          <div class="pj-thumbs" aria-label="Photo thumbnails"></div>
+        </div>
       </div>
-      <aside class="rg-sam-take" aria-label="Sam's take on Riveria Garden"><div class="rg-sam-mark"><span>Sam's take</span><strong>Why put this on your shortlist?</strong></div><div class="rg-sam-copy"><h3>For buyers who want a landed home without giving up clubhouse living.</h3><p>In Iskandar Puteri, many landed homes offer space, but fewer combine that landed lifestyle with a proper clubhouse. Riveria Garden also gives drivers practical route choices towards both the First Link and Second Link corridors.</p><p>If you like the privacy and space of a landed home, but still want a pool, gym, sports courts and shared community facilities, this is one project worth viewing and comparing.</p><p class="rg-tradeoff"><strong>The trade-off:</strong> Wawari is a newer township, so buyers should be comfortable with an area whose surrounding commercial conveniences are still developing.</p><a class="rg-btn rg-btn-dark" href="https://wa.me/601156348518?text=Hi%20Sam%2C%20I%20like%20landed%20living%20with%20clubhouse%20facilities.%20Can%20you%20help%20me%20compare%20the%20Riveria%20Garden%20Terrace%20and%20Cluster%3F" target="_blank" rel="noopener">Ask Sam which layout fits me</a></div></aside>
-    </div></section>
-    <section class="rg-section rg-location"><div class="rg-wrap rg-split">
-      <div><p class="rg-eyebrow">Iskandar Puteri connectivity</p><h2 class="rg-section-title">Route choices towards both Singapore links.</h2><p class="rg-intro">Riveria Garden connects into the main road network serving Iskandar Puteri, giving drivers practical options towards the First Link and Second Link corridors.</p><ul class="rg-list"><li>Iskandar Coastal Highway</li><li>Second Link Expressway</li><li>Pasir Gudang-Perling Highway</li><li>Skudai Highway and North-South Expressway</li></ul></div>
-      <div class="rg-split-media"><img src="../photos/riveria-garden/location-map.jpg" srcset="/img-r/photos/riveria-garden/location-map-720.webp 720w, ../photos/riveria-garden/location-map.jpg 1000w" sizes="(max-width: 860px) 100vw, 860px" alt="Riveria Garden connectivity map towards Tuas Checkpoint and major highways" loading="lazy" decoding="async"></div>
-    </div></section>
-    <section class="rg-cta"><div class="rg-wrap rg-cta-inner"><p class="rg-eyebrow">Latest project information</p><h2 class="rg-section-title">Which fits you better: Terrace or Cluster?</h2><p>Tell me your budget, family size and daily travel needs. I will send you the latest available units and sales package, then help you compare both choices clearly.</p><a class="rg-btn" href="https://wa.me/601156348518?text=Hi%20Sam%2C%20I%27m%20comparing%20Riveria%20Garden%20Terrace%20and%20Cluster.%20Please%20send%20me%20the%20latest%20available%20units%20and%20sales%20package." target="_blank" rel="noopener">Ask for available units &amp; sales package</a><p class="rg-fineprint">Starting prices are indicative and may change. Project details, plans, facilities, availability and pricing should be confirmed against the latest developer information. Images shown are artist impressions reproduced from the supplied project overview and are for illustration only.</p></div></section>
+    </section>
+
+    <!-- 4. LAYOUTS & FLOOR PLANS -->
+    <section class="pj-section pj-section-white" id="layouts">
+      <div class="pj-wrap" data-pj-layouts>
+        <div class="pj-head">
+          <span class="pj-eyebrow">Layouts &amp; Floor Plans</span>
+          <h2 class="pj-h2">Switch tabs to compare each layout</h2>
+          <p class="pj-sub">Both homes have four bedrooms, four bathrooms, a two-car porch and freehold individual title. Message me for the official brochure floor plan.</p>
+        </div>
+        <div class="pj-tab-bar" role="tablist" aria-label="Floor plan types">
+          <button type="button" class="pj-tab active" role="tab" aria-selected="true" data-tab="terrace">
+            20' &times; 70' Terrace <small>2,219 sq ft &middot; 4 Bed</small>
+          </button>
+          <button type="button" class="pj-tab" role="tab" aria-selected="false" data-tab="cluster">
+            32' &times; 70' Cluster <small>2,592 sq ft &middot; 4 Bed</small>
+          </button>
+        </div>
+        <div class="pj-layout-panel active" role="tabpanel" data-panel="terrace">
+          <div class="pj-plan-media">
+            <div class="pj-plan-placeholder">
+              <strong>Floor plan available on request</strong>
+              <span>Tap the WhatsApp button to receive the official brochure floor plan for this layout.</span>
+            </div>
+          </div>
+          <div class="pj-plan-info">
+            <div>
+              <span class="pj-plan-tag">Option 1</span>
+              <h3 class="pj-plan-title">Riveria Garden Terrace</h3>
+              <div class="pj-plan-specs">
+                <div class="pj-plan-spec"><span>Land Size</span><strong>20' &times; 70'</strong></div>
+                <div class="pj-plan-spec"><span>Built-up</span><strong>2,219 sq ft</strong></div>
+                <div class="pj-plan-spec"><span>Rooms</span><strong>4 Bed &middot; 4 Bath</strong></div>
+                <div class="pj-plan-spec"><span>Guide Price</span><strong>From RM 1M</strong></div>
+              </div>
+              <ul class="pj-plan-points">
+                <li>A practical entry into the township with generous indoor space.</li>
+                <li>Double-storey home with a two-car porch.</li>
+                <li>Freehold individual title.</li>
+              </ul>
+            </div>
+            <a class="pj-wa-btn" href="https://wa.me/601156348518?text=Hi%20Sam%2C%20I%27m%20interested%20in%20Riveria%20Garden%20%40%20Wawari%20(20%27%20x%2070%27%20Terrace).%20Could%20you%20share%20available%20units%20and%20the%20latest%20price%3F" target="_blank" rel="noopener">
+              <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.001 3C9.108 3 3.5 8.609 3.5 15.502c0 2.61.788 5.038 2.131 7.066L4 29l6.61-1.598a12.39 12.39 0 0 0 5.39 1.245h.001c6.892 0 12.499-5.609 12.499-12.502C28.5 9.252 22.892 3 16.001 3zm0 22.7h-.001a10.18 10.18 0 0 1-5.196-1.43l-.373-.222-3.892.942.97-3.83-.243-.394a10.16 10.16 0 0 1-1.567-5.464c0-5.628 4.587-10.205 10.305-10.205 2.752 0 5.34 1.073 7.286 3.021a10.235 10.235 0 0 1 3.014 7.287c0 5.627-4.692 10.295-10.303 10.295zm5.633-7.713c-.309-.155-1.827-.901-2.11-1.005-.282-.103-.488-.155-.694.155-.205.31-.797 1.005-.977 1.211-.18.206-.36.232-.668.078-.309-.155-1.302-.48-2.481-1.532-.917-.817-1.536-1.826-1.716-2.134-.18-.31-.02-.477.16-.633.155-.155.36-.41.539-.617.18-.206.232-.36.36-.6.13-.232.065-.438-.04-.617-.103-.18-.694-1.677-.952-2.296-.258-.617-.523-.51-.719-.52-.18-.012-.388-.012-.594-.012-.205 0-.539.077-.822.387-.283.31-1.077 1.057-1.077 2.58s1.103 2.992 1.257 3.198c.155.206 2.146 3.278 5.2 4.466 3.054 1.188 3.054.793 3.606.742.553-.052 1.827-.747 2.084-1.468.257-.72.257-1.338.18-1.468-.077-.13-.283-.206-.591-.36z"/></svg>
+              Check Available Terrace Units
+            </a>
+          </div>
+        </div>
+        <div class="pj-layout-panel" role="tabpanel" data-panel="cluster">
+          <div class="pj-plan-media">
+            <div class="pj-plan-placeholder">
+              <strong>Floor plan available on request</strong>
+              <span>Tap the WhatsApp button to receive the official brochure floor plan for this layout.</span>
+            </div>
+          </div>
+          <div class="pj-plan-info">
+            <div>
+              <span class="pj-plan-tag">Option 2</span>
+              <h3 class="pj-plan-title">Riveria Garden Cluster</h3>
+              <div class="pj-plan-specs">
+                <div class="pj-plan-spec"><span>Land Size</span><strong>32' &times; 70'</strong></div>
+                <div class="pj-plan-spec"><span>Built-up</span><strong>2,592 sq ft</strong></div>
+                <div class="pj-plan-spec"><span>Rooms</span><strong>4 Bed &middot; 4 Bath</strong></div>
+                <div class="pj-plan-spec"><span>Guide Price</span><strong>From RM 1.5M</strong></div>
+              </div>
+              <ul class="pj-plan-points">
+                <li>Wider frontage for a larger living area and more separation.</li>
+                <li>Extra outdoor breathing room around the home.</li>
+                <li>Freehold individual title.</li>
+              </ul>
+            </div>
+            <a class="pj-wa-btn" href="https://wa.me/601156348518?text=Hi%20Sam%2C%20I%27m%20interested%20in%20Riveria%20Garden%20%40%20Wawari%20(32%27%20x%2070%27%20Cluster).%20Could%20you%20share%20available%20units%20and%20the%20latest%20price%3F" target="_blank" rel="noopener">
+              <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.001 3C9.108 3 3.5 8.609 3.5 15.502c0 2.61.788 5.038 2.131 7.066L4 29l6.61-1.598a12.39 12.39 0 0 0 5.39 1.245h.001c6.892 0 12.499-5.609 12.499-12.502C28.5 9.252 22.892 3 16.001 3zm0 22.7h-.001a10.18 10.18 0 0 1-5.196-1.43l-.373-.222-3.892.942.97-3.83-.243-.394a10.16 10.16 0 0 1-1.567-5.464c0-5.628 4.587-10.205 10.305-10.205 2.752 0 5.34 1.073 7.286 3.021a10.235 10.235 0 0 1 3.014 7.287c0 5.627-4.692 10.295-10.303 10.295zm5.633-7.713c-.309-.155-1.827-.901-2.11-1.005-.282-.103-.488-.155-.694.155-.205.31-.797 1.005-.977 1.211-.18.206-.36.232-.668.078-.309-.155-1.302-.48-2.481-1.532-.917-.817-1.536-1.826-1.716-2.134-.18-.31-.02-.477.16-.633.155-.155.36-.41.539-.617.18-.206.232-.36.36-.6.13-.232.065-.438-.04-.617-.103-.18-.694-1.677-.952-2.296-.258-.617-.523-.51-.719-.52-.18-.012-.388-.012-.594-.012-.205 0-.539.077-.822.387-.283.31-1.077 1.057-1.077 2.58s1.103 2.992 1.257 3.198c.155.206 2.146 3.278 5.2 4.466 3.054 1.188 3.054.793 3.606.742.553-.052 1.827-.747 2.084-1.468.257-.72.257-1.338.18-1.468-.077-.13-.283-.206-.591-.36z"/></svg>
+              Check Available Cluster Units
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. KEY FEATURES & FACILITIES -->
+    <section class="pj-section" id="features">
+      <div class="pj-wrap">
+        <div class="pj-head">
+          <span class="pj-eyebrow">What Stands Out</span>
+          <h2 class="pj-h2">Key highlights of Riveria Garden</h2>
+        </div>
+        <div class="pj-features-grid">
+          <div class="pj-feature-card"><span class="pj-feature-num">01</span><h3>627-acre riverside township</h3><p>A large master-planned township built around greenery and landscaped riverside spaces.</p></div>
+          <div class="pj-feature-card"><span class="pj-feature-num">02</span><h3>Landed home with clubhouse living</h3><p>Fewer landed homes in Iskandar Puteri pair private space with a full clubhouse. Riveria Garden does both.</p></div>
+          <div class="pj-feature-card"><span class="pj-feature-num">03</span><h3>Freehold individual title</h3><p>Both the Terrace and the Cluster come with freehold individual land title.</p></div>
+          <div class="pj-feature-card"><span class="pj-feature-num">04</span><h3>Four bedrooms, four bathrooms</h3><p>Each layout gives a growing family room for children, guests or parents.</p></div>
+          <div class="pj-feature-card"><span class="pj-feature-num">05</span><h3>Walk, cycle and slow down</h3><p>Riverside parks and cycling routes are planned for an active family lifestyle.</p></div>
+          <div class="pj-feature-card"><span class="pj-feature-num">06</span><h3>Route choices to both links</h3><p>Drivers can head towards either the First Link or the Second Link corridor.</p></div>
+        </div>
+        <div class="pj-facilities-box">
+          <h3>The Wawari Club &mdash; Facilities Close to Home</h3>
+          <ul class="pj-facilities-list">
+            <li>Swimming pool, gym and fitness lounge</li>
+            <li>Badminton and pickleball courts</li>
+            <li>Rock-climbing wall and recreational spaces</li>
+            <li>Co-working lounge and event hall</li>
+            <li>Planned F&amp;B and commercial convenience nearby</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. LOCATION -->
+    <section class="pj-section pj-section-dark" id="location">
+      <div class="pj-wrap">
+        <div class="pj-head">
+          <span class="pj-eyebrow">Location &amp; Connectivity</span>
+          <h2 class="pj-h2">Route choices towards both Singapore links</h2>
+          <p class="pj-sub">Riveria Garden connects into the main road network serving Iskandar Puteri, with practical options towards the First Link and Second Link corridors.</p>
+        </div>
+        <div class="pj-loc-grid">
+          <figure class="pj-loc-map">
+            <img src="/img-r/photos/riveria-garden/location-map-720.webp" srcset="/img-r/photos/riveria-garden/location-map-720.webp 720w, ../photos/riveria-garden/location-map.jpg 1000w" sizes="(max-width: 960px) 100vw, 600px" data-full="../photos/riveria-garden/location-map.jpg" data-pj-zoom data-caption="Riveria Garden connectivity map towards Tuas Checkpoint and major highways" alt="Riveria Garden connectivity map towards Tuas Checkpoint and major highways" loading="lazy" decoding="async">
+            <figcaption>Tap map to enlarge. Test the actual drive at the times you usually travel.</figcaption>
+          </figure>
+          <div class="pj-dist-groups">
+            <div class="pj-dist-group">
+              <h3>Highways &amp; Singapore Links</h3>
+              <ul class="pj-dist-list">
+                <li>Iskandar Coastal Highway</li>
+                <li>Second Link Expressway</li>
+                <li>Pasir Gudang&ndash;Perling Highway</li>
+                <li>Skudai Highway &amp; North&ndash;South Expressway</li>
+              </ul>
+            </div>
+            <div class="pj-dist-group">
+              <h3>Township Life</h3>
+              <ul class="pj-dist-list">
+                <li>The Wawari Club clubhouse <span>In the township</span></li>
+                <li>Riverside parks &amp; cycling paths <span>In the township</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. BUYER FIT -->
+    <section class="pj-section" id="fit">
+      <div class="pj-wrap">
+        <div class="pj-head">
+          <span class="pj-eyebrow">Quick Fit Check</span>
+          <h2 class="pj-h2">Is Riveria Garden a match for your plans?</h2>
+        </div>
+        <div class="pj-fit-grid">
+          <div class="pj-fit-card">
+            <h3>Who this project suits</h3>
+            <ul class="pj-fit-list">
+              <li>Families who want a landed home and still enjoy a pool, gym and sports courts.</li>
+              <li>Households that need four bedrooms and four bathrooms.</li>
+              <li>Drivers who use both the First Link and Second Link sides.</li>
+              <li>Buyers who prefer freehold individual title.</li>
+            </ul>
+          </div>
+          <div class="pj-fit-card">
+            <h3>Who may consider other projects</h3>
+            <ul class="pj-fit-list">
+              <li>If you want a wider 25-foot terrace frontage, compare <a href="/projects/ascent-park">Ascent Park</a>.</li>
+              <li>If you prefer a mature township on the east side of JB, compare <a href="/projects/sanubari">Sanubari @ Bandar Dato' Onn</a>.</li>
+              <li>Still comparing terraces? Read <a href="/articles/riveria-garden-vs-estuari-vs-the-kews-terrace">Riveria Garden vs Estuari vs The Kews</a>.</li>
+            </ul>
+            <div class="pj-related-pills">
+              <a class="pj-pill-link" href="/articles/riveria-garden-wawari-ksl-worth-buying">Riveria Garden Guide</a>
+              <a class="pj-pill-link" href="/iskandar-puteri">Iskandar Puteri Hub</a>
+              <a class="pj-pill-link" href="/projects">All Projects</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. CONVERSION CTA -->
+    <section class="pj-cta-section" id="contact">
+      <div class="pj-wrap">
+        <div class="pj-cta-box">
+          <span class="pj-eyebrow">Direct Guidance &middot; Sam Tee (REN 80322)</span>
+          <h2>Get the Latest Riveria Garden Price List &amp; Available Units</h2>
+          <p>I keep live unit availability and current developer packages updated privately on WhatsApp.</p>
+          <div class="pj-cta-reasons">
+            <div class="pj-cta-reason">
+              <strong>1. Live Unit List &amp; Prices</strong>
+              <span>See which stacks, floors, and units are currently open.</span>
+            </div>
+            <div class="pj-cta-reason">
+              <strong>2. Layout &amp; Budget Match</strong>
+              <span>Get the exact floor plan and facing that fits your family or budget.</span>
+            </div>
+            <div class="pj-cta-reason">
+              <strong>3. Eligibility &amp; Viewing</strong>
+              <span>Check foreign-buyer / loan rules and book a private gallery or unit visit.</span>
+            </div>
+          </div>
+          <a class="pj-wa-btn" href="https://wa.me/601156348518?text=Hi%20Sam%2C%20I%27m%20looking%20at%20Riveria%20Garden%20%40%20Wawari%20on%20The%20JB%20Residence.%20Please%20share%20the%20latest%20price%20list%20and%20available%20units." target="_blank" rel="noopener">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.001 3C9.108 3 3.5 8.609 3.5 15.502c0 2.61.788 5.038 2.131 7.066L4 29l6.61-1.598a12.39 12.39 0 0 0 5.39 1.245h.001c6.892 0 12.499-5.609 12.499-12.502C28.5 9.252 22.892 3 16.001 3zm0 22.7h-.001a10.18 10.18 0 0 1-5.196-1.43l-.373-.222-3.892.942.97-3.83-.243-.394a10.16 10.16 0 0 1-1.567-5.464c0-5.628 4.587-10.205 10.305-10.205 2.752 0 5.34 1.073 7.286 3.021a10.235 10.235 0 0 1 3.014 7.287c0 5.627-4.692 10.295-10.303 10.295zm5.633-7.713c-.309-.155-1.827-.901-2.11-1.005-.282-.103-.488-.155-.694.155-.205.31-.797 1.005-.977 1.211-.18.206-.36.232-.668.078-.309-.155-1.302-.48-2.481-1.532-.917-.817-1.536-1.826-1.716-2.134-.18-.31-.02-.477.16-.633.155-.155.36-.41.539-.617.18-.206.232-.36.36-.6.13-.232.065-.438-.04-.617-.103-.18-.694-1.677-.952-2.296-.258-.617-.523-.51-.719-.52-.18-.012-.388-.012-.594-.012-.205 0-.539.077-.822.387-.283.31-1.077 1.057-1.077 2.58s1.103 2.992 1.257 3.198c.155.206 2.146 3.278 5.2 4.466 3.054 1.188 3.054.793 3.606.742.553-.052 1.827-.747 2.084-1.468.257-.72.257-1.338.18-1.468-.077-.13-.283-.206-.591-.36z"/></svg>
+            WhatsApp Sam for Riveria Garden Unit List &amp; Prices
+          </a>
+          <p class="pj-cta-fine">Starting prices are indicative and may change. Project details, plans, facilities, availability and pricing are subject to current developer documents and final confirmation before booking. Images are artist impressions for illustration only.</p>
+        </div>
+      </div>
+    </section>
   </main>
-  <footer class="footer"><div class="wrap"><div class="footer-top"><div><div class="footer-brand">THE JB RESIDENCE <span>| Property Guide</span></div><p class="footer-tagline">Helping families choose a Johor home that fits the way they actually live.</p></div><div class="footer-cols"><div class="footer-col"><div class="footer-col-head">Areas</div><a href="/jb-town">JB Town</a><a href="/iskandar-puteri">Iskandar Puteri</a><a href="/forest-city">Forest City</a></div><div class="footer-col"><div class="footer-col-head">Explore</div><a href="/projects">Projects</a><a href="/articles">Buyer Guides</a><a href="/about-sam-tee">About Sam</a></div><div class="footer-col"><div class="footer-col-head">Contact</div><a href="https://wa.me/601156348518?text=Hi%20Sam%2C%20I%27m%20interested%20in%20Riveria%20Garden%20Wawari.%20Can%20we%20have%20a%20chat%3F" target="_blank" rel="noopener">WhatsApp Sam</a><a href="https://www.youtube.com/@SamTeeJBProperty" target="_blank" rel="noopener">YouTube</a><a href="https://www.facebook.com/samteejb/" target="_blank" rel="noopener">Facebook</a></div></div></div><div class="footer-bottom"><span>&copy; The JB Residence. Sam Tee, Property Advisor · REN 80322.</span></div></div></footer>
-  <a class="rg-float" href="https://wa.me/601156348518?text=Hi%20Sam%2C%20I%27m%20interested%20in%20Riveria%20Garden." target="_blank" rel="noopener" aria-label="Ask Sam about Riveria Garden on WhatsApp">WA</a>
-  <script src="../js/main.js?v=4.14"></script>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="footer-brand-block">
+          <div class="footer-brand">THE JB RESIDENCE <span>| Property Guide</span></div>
+          <p class="footer-tagline">The independent property knowledge base for Johor Bahru.</p>
+        </div>
+        <div class="footer-cols">
+          <div class="footer-col">
+            <h4>Areas</h4>
+            <a href="/jb-town">Johor Bahru Town</a>
+            <a href="/iskandar-puteri">Iskandar Puteri</a>
+            <a href="/forest-city">Forest City</a>
+          </div>
+          <div class="footer-col">
+            <h4>Guides</h4>
+            <a href="/articles?topic=mm2h">MM2H</a>
+            <a href="/articles?topic=js-sez">JS-SEZ</a>
+            <a href="/articles?topic=golf">Golf Communities</a>
+            <a href="/articles?topic=retirement">Retirement</a>
+          </div>
+          <div class="footer-col">
+            <h4>Contact</h4>
+            <a href="https://wa.me/601156348518?text=Hi%20Sam%2C%20I%20found%20your%20website%20and%20would%20like%20to%20chat%20about%20Johor%20property." target="_blank" rel="noopener">WhatsApp</a>
+            <p>REN 80322</p>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; The JB Residence. Sam Tee, Property Advisor. &middot; v4.42</span>
+        <span>Johor Bahru, Malaysia</span>
+      </div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/601156348518?text=Hi%20Sam%2C%20I%27m%20looking%20at%20Riveria%20Garden%20%40%20Wawari%20on%20The%20JB%20Residence.%20Please%20share%20the%20latest%20price%20list%20and%20available%20units." target="_blank" rel="noopener" class="wa-float" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 32 32" fill="white"><path d="M16.001 3C9.108 3 3.5 8.609 3.5 15.502c0 2.61.788 5.038 2.131 7.066L4 29l6.61-1.598a12.39 12.39 0 0 0 5.39 1.245h.001c6.892 0 12.499-5.609 12.499-12.502C28.5 9.252 22.892 3 16.001 3zm0 22.7h-.001a10.18 10.18 0 0 1-5.196-1.43l-.373-.222-3.892.942.97-3.83-.243-.394a10.16 10.16 0 0 1-1.567-5.464c0-5.628 4.587-10.205 10.305-10.205 2.752 0 5.34 1.073 7.286 3.021a10.235 10.235 0 0 1 3.014 7.287c0 5.627-4.692 10.295-10.303 10.295zm5.633-7.713c-.309-.155-1.827-.901-2.11-1.005-.282-.103-.488-.155-.694.155-.205.31-.797 1.005-.977 1.211-.18.206-.36.232-.668.078-.309-.155-1.302-.48-2.481-1.532-.917-.817-1.536-1.826-1.716-2.134-.18-.31-.02-.477.16-.633.155-.155.36-.41.539-.617.18-.206.232-.36.36-.6.13-.232.065-.438-.04-.617-.103-.18-.694-1.677-.952-2.296-.258-.617-.523-.51-.719-.52-.18-.012-.388-.012-.594-.012-.205 0-.539.077-.822.387-.283.31-1.077 1.057-1.077 2.58s1.103 2.992 1.257 3.198c.155.206 2.146 3.278 5.2 4.466 3.054 1.188 3.054.793 3.606.742.553-.052 1.827-.747 2.084-1.468.257-.72.257-1.338.18-1.468-.077-.13-.283-.206-.591-.36z"/></svg>
+  </a>
+
+  <script src="../js/main.js?v=4.40"></script>
+  <script src="../project-page.js?v=1.0"></script>
 </body>
 </html>
