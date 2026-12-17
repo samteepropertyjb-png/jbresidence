@@ -342,6 +342,79 @@
   gap: 12px;
   flex-wrap: wrap;
 }
+
+/* Subsale / Ready-to-Move-In PropertyGuru Card */
+.hf-subsale-box {
+  margin-top: 26px;
+  background: linear-gradient(135deg, #FFFDF9 0%, #FBF5EA 100%);
+  border: 1.5px solid #E5D4B3;
+  border-radius: 16px;
+  padding: 24px 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  flex-wrap: wrap;
+  box-shadow: 0 10px 26px rgba(10, 27, 46, 0.06);
+}
+.hf-subsale-copy {
+  flex: 1;
+  min-width: 260px;
+}
+.hf-subsale-eyebrow {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: #B81E17;
+  background: rgba(224, 60, 49, 0.1);
+  border: 1px solid rgba(224, 60, 49, 0.24);
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+.hf-subsale-copy h3 {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 600;
+  color: #0A1B2E;
+  line-height: 1.2;
+  margin: 0 0 6px;
+}
+.hf-subsale-copy p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: #4D5766;
+  max-width: 620px;
+}
+.hc-pg {
+  background: linear-gradient(135deg, #E03C31 0%, #B81E17 100%);
+  color: #fff;
+  box-shadow: 0 10px 26px rgba(208, 43, 35, 0.34);
+  flex-shrink: 0;
+}
+.hc-pg .hc-icon {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+.hc-pg:hover {
+  box-shadow: 0 14px 32px rgba(208, 43, 35, 0.5);
+  color: #fff;
+}
+.hc-pg::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.32), transparent);
+  transform: skewX(-20deg);
+  animation: hc-shine 3.6s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) { .hc-pg::after { animation: none; display: none; } }
 .hf-empty {
   background: #fff;
   border: 1px dashed #D7CEBE;
@@ -820,8 +893,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <span id="htb-m-guides">Independent Buyer Guides</span>
       </div>
       <div class="htb-metric">
-        <strong>20</strong>
-        <span id="htb-m-projects">JB Project Breakdowns</span>
+        <strong id="htb-proj-count">20+</strong>
+        <span id="htb-m-projects">Hot Selling JB Projects</span>
       </div>
       <div class="htb-metric">
         <strong>3</strong>
@@ -844,17 +917,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="section-title" id="hf-title">Start here: pick your district, home type &amp; budget.</h2>
         <p class="section-sub" id="hf-sub">Narrow down matching Johor Bahru projects and the exact buyer guides worth reading first &mdash; before you spend weeks searching.</p>
       </div>
-      <a href="/projects" class="btn btn-outline-dark" id="hf-all-btn">View all 20 projects</a>
+      <a href="/projects" class="btn btn-outline-dark" id="hf-all-btn">View Hot Selling Projects</a>
     </div>
 
     <div class="hf-console" role="region" aria-label="Interactive JB Property Finder">
       <div class="hf-row">
         <div class="hf-step-label" id="hf-lbl-district">1. District</div>
         <div class="hf-pills" id="hf-district-pills" role="group" aria-label="Choose district">
-          <button type="button" class="hf-pill active" data-district="all">All JB (20)</button>
-          <button type="button" class="hf-pill" data-district="jb-town">JB Town &middot; RTS / CIQ (10)</button>
-          <button type="button" class="hf-pill" data-district="iskandar-puteri">Iskandar Puteri &middot; Landed &amp; Medini (8)</button>
-          <button type="button" class="hf-pill" data-district="forest-city">Forest City &middot; SFZ / MM2H (2)</button>
+          <button type="button" class="hf-pill active" data-district="all">All JB</button>
+          <button type="button" class="hf-pill" data-district="jb-town">JB Town &middot; RTS / CIQ</button>
+          <button type="button" class="hf-pill" data-district="iskandar-puteri">Iskandar Puteri &middot; Landed &amp; Medini</button>
+          <button type="button" class="hf-pill" data-district="forest-city">Forest City &middot; SFZ / MM2H</button>
         </div>
       </div>
 
@@ -886,17 +959,41 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
       <div class="hf-db-actions">
         <button type="button" class="hf-mini-btn secondary" id="hf-jump-district">Compare the 3 Districts &darr;</button>
-        <a href="/projects" class="hf-mini-btn" id="hf-area-link">Browse Full Directory &rarr;</a>
+        <a href="/projects" class="hf-mini-btn" id="hf-area-link">View Hot Selling Projects &rarr;</a>
       </div>
     </div>
 
     <!-- Live Matching Projects -->
     <div class="hf-results-head">
-      <div class="hf-results-count" id="hf-results-count" aria-live="polite">Showing <strong>6</strong> of 20 projects</div>
+      <div class="hf-results-count" id="hf-results-count" aria-live="polite">Showing <strong>6</strong> matching projects</div>
       <div class="hf-por-note" id="hf-por-note" style="display:none;"></div>
     </div>
     <div class="project-grid" id="home-projects"></div>
     <div class="hf-more-wrap" id="hf-more-wrap"></div>
+
+    <!-- Looking for Ready / Subsale Homes (PropertyGuru) -->
+    <div class="hf-subsale-box">
+      <div class="hf-subsale-copy">
+        <span class="hf-subsale-eyebrow" id="hf-sub-eyebrow">Ready to Move In &middot; Subsale Listings</span>
+        <h3 id="hf-sub-title">Looking for a ready-to-move-in or subsale home?</h3>
+        <p id="hf-sub-desc">Besides new developer launches above, browse my active Johor Bahru ready &amp; resale listings across Horizon Hills, Eco Botanic, Iskandar Puteri, and JB Town on PropertyGuru.</p>
+      </div>
+      <a href="https://propertyguru.com.my/property-agents/sam-tee-13965647" target="_blank" rel="noopener" class="hc-btn hc-pg" aria-label="View Sam Tee's ready and subsale listings on PropertyGuru">
+        <span class="hc-icon" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="22" height="22" fill="none">
+            <path d="M4.5 14.8L16 5.2l11.5 9.6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M8 13.8V25a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 24 25V13.8" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M13.2 26.5v-6.3a1.2 1.2 0 0 1 1.2-1.2h3.2a1.2 1.2 0 0 1 1.2 1.2v6.3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="16" cy="12.5" r="1.6" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="hc-text">
+          <strong id="hf-pg-title">PropertyGuru Listings</strong>
+          <small id="hf-pg-sub">Sam Tee &middot; Ready &amp; Subsale Homes</small>
+        </span>
+        <span class="hc-arrow" aria-hidden="true">&rarr;</span>
+      </a>
+    </div>
 
     <!-- Tailored Guides for Current Selection -->
     <div class="hf-guides-box">
@@ -945,7 +1042,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <h3 class="dist-title" id="dist-jbt-title">Johor Bahru Town</h3>
           <p class="dist-desc" id="dist-jbt-desc">City-centre high-rises near Bukit Chagar RTS and CIQ, waterfront towers, and strong cross-border commuter demand.</p>
           <div class="dist-pills">
-            <span>10 Projects</span>
+            <span>RTS &amp; CIQ Corridor</span>
             <span>Condos &amp; Urban</span>
             <span>From RM 522K</span>
           </div>
@@ -965,7 +1062,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <h3 class="dist-title" id="dist-ip-title">Iskandar Puteri</h3>
           <p class="dist-desc" id="dist-ip-desc">Horizon Hills, Eco Botanic, Wawari, Sunway City &amp; Medini &mdash; guarded landed family homes, international schools, and value condos.</p>
           <div class="dist-pills">
-            <span>8 New Projects</span>
+            <span>Guarded Townships</span>
             <span>Landed &amp; Medini</span>
             <span>From RM 299K</span>
           </div>
@@ -985,7 +1082,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <h3 class="dist-title" id="dist-fc-title">Forest City</h3>
           <p class="dist-desc" id="dist-fc-desc">Special Financial Zone with dedicated SFZ MM2H track, two internationally ranked golf courses, and duty-free island living.</p>
           <div class="dist-pills">
-            <span>2 Projects</span>
+            <span>Island Living</span>
             <span>SFZ &middot; MM2H &middot; Golf</span>
             <span>From RM 577K</span>
           </div>
@@ -1083,6 +1180,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <a href="https://www.facebook.com/samteejb/" target="_blank" rel="noopener" class="social-link">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.41 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.95.93-1.95 1.88v2.27h3.32l-.53 3.5h-2.79V24C19.61 23.1 24 18.1 24 12.07z"/></svg>
             Facebook
+          </a>
+          <a href="https://propertyguru.com.my/property-agents/sam-tee-13965647" target="_blank" rel="noopener" class="social-link">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V10"/><path d="M10 21v-6h4v6"/></svg>
+            PropertyGuru
           </a>
         </div>
       </div>
@@ -1192,7 +1293,7 @@ document.addEventListener('DOMContentLoaded', function () {
         title: 'Exploring All 3 Core Johor Bahru Districts',
         desc: 'Pick JB Town for RTS/CIQ high-rises, Iskandar Puteri for guarded landed homes & Medini, or Forest City for SFZ / MM2H resort living.',
         jumpLabel: 'Compare the 3 Districts ↓',
-        linkLabel: 'Browse All 20 Projects →',
+        linkLabel: 'View Hot Selling Projects →',
         linkHref: '/projects',
         targetId: 'explore-districts'
       },
@@ -1200,7 +1301,7 @@ document.addEventListener('DOMContentLoaded', function () {
         title: '正在浏览新山 3 大核心置业区',
         desc: '新山市区主打 RTS / CIQ 高层公寓，依斯干达公主城主打有地洋房与 Medini，森林城市主打 SFZ / MM2H 与高尔夫度假生活。',
         jumpLabel: '对比三大区域板块 ↓',
-        linkLabel: '查看全部 20 个项目 →',
+        linkLabel: '查看热销项目 →',
         linkHref: '/projects',
         targetId: 'explore-districts'
       }
@@ -1587,7 +1688,7 @@ document.addEventListener('DOMContentLoaded', function () {
       if (el) el.textContent = zh ? z : en;
     };
     set('htb-m-guides', 'Independent Buyer Guides', '篇独立置业深度指南');
-    set('htb-m-projects', 'JB Project Breakdowns', '个新山项目完整解析');
+    set('htb-m-projects', 'Hot Selling JB Projects', '个新山热销项目');
     set('htb-m-districts', 'Core Johor Districts', '大核心置业区域');
     set('htb-btn-finder', 'Find My JB Project ↓', '帮我筛选新山项目 ↓');
     set('htb-btn-calc', 'JB Mortgage Calculator →', '新山房贷计算器 →');
@@ -1595,7 +1696,12 @@ document.addEventListener('DOMContentLoaded', function () {
     set('hf-eyebrow', 'Interactive Property & Guide Finder', '互动选房与指南引导');
     set('hf-title', 'Start here: pick your district, home type & budget.', '从这里开始：选地区、房型和预算，立刻看适合你的项目。');
     set('hf-sub', 'Narrow down matching Johor Bahru projects and the exact buyer guides worth reading first — before you spend weeks searching.', '一步筛选匹配的新山项目，并同步推荐最值得先读的置业指南，省下几周摸索时间。');
-    set('hf-all-btn', 'View all 20 projects', '查看全部 20 个项目');
+    set('hf-all-btn', 'View Hot Selling Projects', '查看热销项目');
+    set('hf-sub-eyebrow', 'Ready to Move In · Subsale Listings', '现房与二手精选 · SUBSALE');
+    set('hf-sub-title', 'Looking for a ready-to-move-in or subsale home?', '想找现房或二手（Subsale）单位？');
+    set('hf-sub-desc', 'Besides new developer launches above, browse my active Johor Bahru ready & resale listings across Horizon Hills, Eco Botanic, Iskandar Puteri, and JB Town on PropertyGuru.', '除了上方热销新盘，你也可以直接到我的 PropertyGuru 专属页面，浏览 Horizon Hills、Eco Botanic、依斯干达与新山市区最新在售现房与二手单位。');
+    set('hf-pg-title', 'PropertyGuru Listings', '查看 PropertyGuru 房源');
+    set('hf-pg-sub', 'Sam Tee · Ready & Subsale Homes', 'Sam Tee · 现房与二手精选');
     set('hf-lbl-district', '1. District', '1. 选择地区');
     set('hf-lbl-type', '2. Home Type', '2. 选择房型');
     set('hf-lbl-budget', '3. Starting Price', '3. 预算范围');
@@ -1625,10 +1731,10 @@ document.addEventListener('DOMContentLoaded', function () {
 
     var pillText = {
       district: {
-        all: ['All JB (20)', '全部新山 (20)'],
-        'jb-town': ['JB Town · RTS / CIQ (10)', '新山市区 · RTS / CIQ (10)'],
-        'iskandar-puteri': ['Iskandar Puteri · Landed & Medini (8)', '依斯干达公主城 · 有地与 Medini (8)'],
-        'forest-city': ['Forest City · SFZ / MM2H (2)', '森林城市 · SFZ / MM2H (2)']
+        all: ['All JB', '全部新山'],
+        'jb-town': ['JB Town · RTS / CIQ', '新山市区 · RTS / CIQ'],
+        'iskandar-puteri': ['Iskandar Puteri · Landed & Medini', '依斯干达公主城 · 有地与 Medini'],
+        'forest-city': ['Forest City · SFZ / MM2H', '森林城市 · SFZ / MM2H']
       },
       type: {
         all: ['All Types', '全部房型'],
