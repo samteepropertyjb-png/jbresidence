@@ -1891,7 +1891,7 @@ document.addEventListener('DOMContentLoaded', function () {
         moreWrap.innerHTML = '<button type="button" class="btn btn-outline-dark" id="hf-toggle-more">' +
           (finderState.showAll
             ? (zh ? '收起部分项目 ↑' : 'Show fewer projects ↑')
-            : (zh ? ('展开全部 ' + matched.length + ' 个匹配项目 ↓') : ('Show all ' + matched.length + ' matching projects ↓'))) +
+            : (zh ? '展开全部项目 ↓' : 'Show all projects ↓')) +
           '</button>';
         document.getElementById('hf-toggle-more').addEventListener('click', function () {
           finderState.showAll = !finderState.showAll;
@@ -2056,7 +2056,7 @@ document.addEventListener('DOMContentLoaded', function () {
       return !(typeof PROJECT_LISTING_EXCLUDED_SLUGS !== 'undefined' && PROJECT_LISTING_EXCLUDED_SLUGS.has(p.slug));
     });
     // Put a nice mix of top projects first when showing "All JB"
-    var leadOrder = ['ascent-park', 'rf-princess-cove', 'forest-city-golf-villa', 'estuari-greens-parkhomes', 'summer-suites', 'bodaiju-residences'];
+    var leadOrder = ['ascent-park', 'rf-princess-cove', 'forest-city-golf-villa', 'riveria-garden-wawari', 'summer-suites', 'bodaiju-residences'];
     cachedProjects.sort(function (a, b) {
       var ia = leadOrder.indexOf(a.slug);
       var ib = leadOrder.indexOf(b.slug);
