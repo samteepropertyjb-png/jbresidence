@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,i){w.dataLayer=w.dataLayer||[];w.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});var done=0,ev=['scroll','pointerdown','keydown','touchstart'];function load(){if(done)return;done=1;ev.forEach(function(e){w.removeEventListener(e,load,true)});var j=d.createElement('script');j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;d.head.appendChild(j)}ev.forEach(function(e){w.addEventListener(e,load,{capture:true,passive:true})});if(d.readyState==='complete')setTimeout(load,3000);else w.addEventListener('load',function(){setTimeout(load,3000)})})(window,document,'GTM-MZJ9L88');</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Johor Bahru Mortgage Calculator — Local &amp; Foreign Buyers | Sam Tee</title>
+  <meta name="description" content="Estimate your Johor Bahru home loan amount, down payment, and monthly mortgage payment for Malaysian and foreign buyers. Adjust loan margin, interest rate, and tenure in seconds.">
+  <link rel="canonical" href="https://thejbresidence.com/mortgage-calculator">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Johor Bahru Mortgage Calculator — Local &amp; Foreign Buyers | Sam Tee">
+  <meta property="og:description" content="Quickly estimate loan margin, down payment, and monthly mortgage payments for Malaysian and foreign property buyers in Johor Bahru.">
+  <meta property="og:url" content="https://thejbresidence.com/mortgage-calculator">
+  <meta property="og:image" content="https://thejbresidence.com/photos/horizon-hills/989_HHGCC_-1536x1024.jpeg">
+  <link rel="stylesheet" href="style.css?v=4.37">
+  <link rel="stylesheet" href="project-page.css?v=1.0">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Johor Bahru Property Mortgage Calculator","url":"https://thejbresidence.com/mortgage-calculator","applicationCategory":"FinanceApplication","operatingSystem":"All","description":"Simple home loan and mortgage payment estimator for Malaysian and foreign buyers looking at Johor Bahru property.","offers":{"@type":"Offer","price":"0","priceCurrency":"MYR"},"author":{"@type":"Person","name":"Sam Tee","jobTitle":"Property Advisor","identifier":"REN 80322"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://thejbresidence.com/"},{"@type":"ListItem","position":2,"name":"Mortgage Calculator","item":"https://thejbresidence.com/mortgage-calculator"}]}</script>
+  <style>
+    .mc-hero {
+      background: linear-gradient(135deg, #071428 0%, #0E274D 100%);
+      color: #fff;
+      padding: 112px 0 56px;
+      border-bottom: 1px solid rgba(201, 147, 58, 0.25);
+    }
+    .mc-hero h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2.1rem, 4.4vw, 3.3rem);
+      font-weight: 600;
+      line-height: 1.1;
+      margin: 12px 0 14px;
+      color: #fff;
+    }
+    .mc-hero-lead {
+      font-size: 1.05rem;
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.84);
+      max-width: 680px;
+      margin: 0;
+    }
+    .mc-project-banner {
+      display: none;
+      margin-top: 18px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      background: rgba(201, 147, 58, 0.16);
+      border: 1px solid rgba(201, 147, 58, 0.45);
+      color: #F3D59B;
+      font-size: 0.92rem;
+      max-width: 560px;
+    }
+    .mc-project-banner.show { display: block; }
+
+    .mc-main {
+      background: #FAF8F4;
+      padding: 44px 0 72px;
+    }
+    .mc-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+      gap: 28px;
+      align-items: start;
+    }
+    .mc-card {
+      background: #fff;
+      border: 1px solid #E6E0D4;
+      border-radius: 14px;
+      padding: 28px;
+      box-shadow: 0 10px 30px rgba(11, 30, 61, 0.05);
+    }
+    .mc-section-label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #9E6F20;
+      margin-bottom: 10px;
+    }
+
+    /* Buyer Type Switcher */
+    .mc-buyer-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .mc-buyer-btn {
+      appearance: none;
+      background: #F6F3EC;
+      border: 1.5px solid #DED7C8;
+      border-radius: 10px;
+      padding: 14px 16px;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.12s ease;
+      font-family: inherit;
+    }
+    .mc-buyer-btn strong {
+      display: block;
+      font-size: 1rem;
+      color: #0B1E3D;
+      margin-bottom: 3px;
+    }
+    .mc-buyer-btn span {
+      display: block;
+      font-size: 0.82rem;
+      color: #5C6573;
+      line-height: 1.35;
+    }
+    .mc-buyer-btn:hover {
+      border-color: #C9933A;
+    }
+    .mc-buyer-btn.active {
+      background: #0B1E3D;
+      border-color: #0B1E3D;
+      box-shadow: 0 6px 18px rgba(11, 30, 61, 0.16);
+    }
+    .mc-buyer-btn.active strong { color: #fff; }
+    .mc-buyer-btn.active span { color: rgba(255, 255, 255, 0.78); }
+
+    .mc-buyer-hint {
+      font-size: 0.86rem;
+      line-height: 1.55;
+      color: #4A5568;
+      background: #FAF8F4;
+      border-left: 3px solid #C9933A;
+      padding: 10px 14px;
+      border-radius: 0 8px 8px 0;
+      margin: 0 0 26px;
+    }
+
+    /* Input Controls */
+    .mc-field {
+      margin-bottom: 24px;
+    }
+    .mc-field:last-child { margin-bottom: 0; }
+    .mc-field-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .mc-field-head label {
+      font-weight: 600;
+      font-size: 0.96rem;
+      color: #0B1E3D;
+    }
+    .mc-input-wrap {
+      display: inline-flex;
+      align-items: center;
+      background: #FAF8F4;
+      border: 1.5px solid #D9D1C3;
+      border-radius: 8px;
+      padding: 6px 12px;
+      gap: 6px;
+    }
+    .mc-input-wrap:focus-within {
+      border-color: #0B1E3D;
+      background: #fff;
+    }
+    .mc-prefix, .mc-suffix {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #6B7280;
+    }
+    .mc-num-input {
+      border: 0;
+      background: transparent;
+      font-family: inherit;
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: #0B1E3D;
+      width: 112px;
+      text-align: right;
+      outline: none;
+    }
+    .mc-num-input.sm { width: 64px; }
+
+    .mc-range {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: #E5DFD2;
+      outline: none;
+      cursor: pointer;
+    }
+    .mc-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #0B1E3D;
+      border: 3px solid #C9933A;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(11, 30, 61, 0.25);
+    }
+    .mc-range::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #0B1E3D;
+      border: 3px solid #C9933A;
+      cursor: pointer;
+    }
+
+    .mc-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .mc-chip {
+      appearance: none;
+      border: 1px solid #DDD5C6;
+      background: #FAF8F4;
+      color: #364152;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .mc-chip:hover { border-color: #C9933A; color: #0B1E3D; }
+    .mc-chip.active {
+      background: #0B1E3D;
+      border-color: #0B1E3D;
+      color: #fff;
+    }
+
+    .mc-two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    /* Result Card */
+    .mc-result-card {
+      background: linear-gradient(160deg, #0B1E3D 0%, #08152C 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 28px;
+      border: 1px solid rgba(201, 147, 58, 0.3);
+      box-shadow: 0 18px 40px rgba(8, 21, 44, 0.22);
+      position: sticky;
+      top: 88px;
+    }
+    .mc-res-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #E7BC6A;
+      background: rgba(201, 147, 58, 0.15);
+      border: 1px solid rgba(201, 147, 58, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .mc-monthly-label {
+      font-size: 0.86rem;
+      color: rgba(255, 255, 255, 0.72);
+      margin-bottom: 4px;
+    }
+    .mc-monthly-val {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2.2rem, 4vw, 3rem);
+      font-weight: 700;
+      line-height: 1.05;
+      color: #fff;
+    }
+    .mc-monthly-val small {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.72);
+    }
+    .mc-sgd-line {
+      margin-top: 8px;
+      font-size: 0.9rem;
+      color: #E7BC6A;
+      min-height: 22px;
+    }
+
+    .mc-res-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 22px 0;
+    }
+    .mc-res-box {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 13px 14px;
+    }
+    .mc-res-box span {
+      display: block;
+      font-size: 0.76rem;
+      color: rgba(255, 255, 255, 0.68);
+      margin-bottom: 4px;
+    }
+    .mc-res-box strong {
+      display: block;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #fff;
+    }
+    .mc-res-box small {
+      display: block;
+      font-size: 0.76rem;
+      color: rgba(231, 188, 106, 0.9);
+      margin-top: 2px;
+    }
+
+    /* Visual Split Bar */
+    .mc-split {
+      margin-bottom: 20px;
+    }
+    .mc-split-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.76);
+      margin-bottom: 6px;
+      gap: 8px;
+    }
+    .mc-bar {
+      display: flex;
+      height: 10px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.12);
+    }
+    .mc-bar-a { background: #C9933A; transition: width 0.2s ease; }
+    .mc-bar-b { background: #38BDF8; transition: width 0.2s ease; }
+
+    /* Optional SGD Control */
+    .mc-sgd-ctrl {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 20px;
+      font-size: 0.82rem;
+      color: rgba(255, 255, 255, 0.82);
+    }
+    .mc-sgd-ctrl label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+    .mc-sgd-rate-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: rgba(255, 255, 255, 0.75);
+    }
+    .mc-sgd-rate {
+      width: 56px;
+      padding: 3px 6px;
+      border-radius: 5px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .mc-result-card .pj-wa-btn {
+      width: 100%;
+      justify-content: center;
+      text-align: center;
+      box-sizing: border-box;
+    }
+    .mc-wa-sub {
+      font-size: 0.78rem;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.66);
+      margin: 12px 0 0;
+      text-align: center;
+    }
+
+    /* Info section below */
+    .mc-notes {
+      background: #fff;
+      padding: 64px 0;
+      border-top: 1px solid #EAE4D9;
+    }
+    .mc-notes-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 26px;
+    }
+    .mc-note-card {
+      background: #FAF8F4;
+      border: 1px solid #E6E0D4;
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .mc-note-card h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.45rem;
+      color: #0B1E3D;
+      margin: 0 0 12px;
+    }
+    .mc-note-card ul {
+      margin: 0;
+      padding-left: 18px;
+      color: #3F4A59;
+      line-height: 1.65;
+      font-size: 0.95rem;
+    }
+    .mc-note-card li { margin-bottom: 8px; }
+    .mc-note-card li:last-child { margin-bottom: 0; }
+
+    .mc-links-bar {
+      margin-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    @media (max-width: 920px) {
+      .mc-grid, .mc-notes-grid { grid-template-columns: 1fr; }
+      .mc-result-card { position: static; }
+    }
+    @media (max-width: 560px) {
+      .mc-hero { padding: 96px 0 40px; }
+      .mc-card, .mc-result-card { padding: 20px; }
+      .mc-buyer-toggle, .mc-two-col { grid-template-columns: 1fr; }
+      .mc-res-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .mc-res-box strong { font-size: 0.98rem; }
+    }
+  </style>
+</head>
+<body class="pj-page">
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MZJ9L88" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+  <nav class="nav">
+    <a href="/" class="nav-brand">THE JB RESIDENCE <span>| Property Guide</span></a>
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li class="nav-dropdown">
+        <a href="#" class="nav-dropdown-toggle">Areas &#9660;</a>
+        <div class="nav-mega-panel">
+          <div class="nav-mega-col">
+            <div class="nav-mega-heading">Areas</div>
+            <a href="/jb-town">Johor Bahru Town</a>
+            <a href="/iskandar-puteri">Iskandar Puteri</a>
+            <a href="/forest-city">Forest City</a>
+          </div>
+        </div>
+      </li>
+      <li><a href="/projects">Projects</a></li>
+      <li><a href="/articles">Guides</a></li>
+      <li><a href="/mortgage-calculator" class="active">Calculator</a></li>
+      <li><a href="/about-sam-tee">About Sam</a></li>
+    </ul>
+    <button class="nav-toggle" aria-label="Open menu">&#9776;</button>
+  </nav>
+
+  <header class="mc-hero">
+    <div class="pj-wrap">
+      <div class="pj-breadcrumb">
+        <a href="/">Home</a> <span>/</span>
+        <span>Mortgage Calculator</span>
+      </div>
+      <h1>Johor Bahru Home Loan &amp; Mortgage Calculator</h1>
+      <p class="mc-hero-lead">Choose Malaysian or foreign buyer, adjust your loan margin, interest rate, and tenure to estimate your loan amount, down payment, and monthly repayment in seconds.</p>
+      <div class="mc-project-banner" id="mc-project-banner"></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="mc-main">
+      <div class="pj-wrap">
+        <div class="mc-grid">
+          <!-- LEFT: INPUTS -->
+          <div class="mc-card">
+            <span class="mc-section-label">Step 1 &middot; Buyer Profile</span>
+            <div class="mc-buyer-toggle" role="group" aria-label="Select buyer profile">
+              <button type="button" class="mc-buyer-btn active" id="btn-local" data-buyer="local" aria-pressed="true">
+                <strong>Malaysian Buyer</strong>
+                <span>Default 90% loan margin</span>
+              </button>
+              <button type="button" class="mc-buyer-btn" id="btn-foreign" data-buyer="foreign" aria-pressed="false">
+                <strong>Foreign / Singaporean</strong>
+                <span>Default 70% loan margin</span>
+              </button>
+            </div>
+            <p class="mc-buyer-hint" id="mc-buyer-hint">Malaysian buyers typically apply for up to 90% loan margin on their 1st or 2nd residential property (usually capped at 70% for a 3rd residential loan). Adjust the slider below to match your profile.</p>
+
+            <span class="mc-section-label">Step 2 &middot; Property &amp; Loan Numbers</span>
+
+            <!-- Property Price -->
+            <div class="mc-field">
+              <div class="mc-field-head">
+                <label for="mc-price-input">Property Price</label>
+                <div class="mc-input-wrap">
+                  <span class="mc-prefix">RM</span>
+                  <input type="text" inputmode="numeric" id="mc-price-input" class="mc-num-input" value="800,000" aria-label="Property price in Ringgit Malaysia">
+                </div>
+              </div>
+              <input type="range" id="mc-price-range" class="mc-range" min="250000" max="5000000" step="10000" value="800000" aria-label="Property price slider">
+              <div class="mc-chips" id="mc-price-chips">
+                <button type="button" class="mc-chip" data-price="500000">RM 500K</button>
+                <button type="button" class="mc-chip active" data-price="800000">RM 800K</button>
+                <button type="button" class="mc-chip" data-price="1000000">RM 1.0M</button>
+                <button type="button" class="mc-chip" data-price="1500000">RM 1.5M</button>
+                <button type="button" class="mc-chip" data-price="2000000">RM 2.0M</button>
+                <button type="button" class="mc-chip" data-price="3000000">RM 3.0M</button>
+              </div>
+            </div>
+
+            <!-- Loan Margin -->
+            <div class="mc-field">
+              <div class="mc-field-head">
+                <label for="mc-margin-input">Loan Margin (Financing %)</label>
+                <div class="mc-input-wrap">
+                  <input type="number" id="mc-margin-input" class="mc-num-input sm" min="10" max="90" step="1" value="90" aria-label="Loan margin percentage">
+                  <span class="mc-suffix">%</span>
+                </div>
+              </div>
+              <input type="range" id="mc-margin-range" class="mc-range" min="50" max="90" step="1" value="90" aria-label="Loan margin slider">
+              <div class="mc-chips" id="mc-margin-chips"></div>
+            </div>
+
+            <!-- Interest Rate & Tenure -->
+            <div class="mc-two-col">
+              <div class="mc-field">
+                <div class="mc-field-head">
+                  <label for="mc-rate-input">Interest Rate</label>
+                  <div class="mc-input-wrap">
+                    <input type="number" id="mc-rate-input" class="mc-num-input sm" min="2.0" max="8.0" step="0.05" value="4.00" aria-label="Annual interest rate percentage">
+                    <span class="mc-suffix">% p.a.</span>
+                  </div>
+                </div>
+                <input type="range" id="mc-rate-range" class="mc-range" min="3.0" max="6.0" step="0.05" value="4.00" aria-label="Interest rate slider">
+              </div>
+
+              <div class="mc-field">
+                <div class="mc-field-head">
+                  <label for="mc-tenure-input">Loan Tenure</label>
+                  <div class="mc-input-wrap">
+                    <input type="number" id="mc-tenure-input" class="mc-num-input sm" min="5" max="35" step="1" value="30" aria-label="Loan tenure in years">
+                    <span class="mc-suffix">yrs</span>
+                  </div>
+                </div>
+                <input type="range" id="mc-tenure-range" class="mc-range" min="5" max="35" step="1" value="30" aria-label="Loan tenure slider">
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT: LIVE RESULTS -->
+          <aside class="mc-result-card" aria-live="polite">
+            <span class="mc-res-badge" id="mc-res-badge">Malaysian Buyer &middot; 90% Loan</span>
+            <div class="mc-monthly-label">Estimated Monthly Payment</div>
+            <div class="mc-monthly-val"><span id="mc-out-monthly">RM 3,437</span> <small>/ month</small></div>
+            <div class="mc-sgd-line" id="mc-out-monthly-sgd"></div>
+
+            <div class="mc-res-grid">
+              <div class="mc-res-box">
+                <span>Loan Amount</span>
+                <strong id="mc-out-loan">RM 720,000</strong>
+                <small id="mc-out-loan-pct">90% financed</small>
+              </div>
+              <div class="mc-res-box">
+                <span>Down Payment</span>
+                <strong id="mc-out-down">RM 80,000</strong>
+                <small id="mc-out-down-pct">10% upfront</small>
+              </div>
+              <div class="mc-res-box">
+                <span>Total Interest</span>
+                <strong id="mc-out-interest">RM 517,460</strong>
+                <small id="mc-out-tenure-lbl">Over 30 years</small>
+              </div>
+              <div class="mc-res-box">
+                <span>Total Repayment</span>
+                <strong id="mc-out-total">RM 1,237,460</strong>
+                <small>Principal + interest</small>
+              </div>
+            </div>
+
+            <div class="mc-split">
+              <div class="mc-split-head">
+                <span id="mc-bar-left-lbl">Down Payment: 10%</span>
+                <span id="mc-bar-right-lbl">Bank Loan: 90%</span>
+              </div>
+              <div class="mc-bar" aria-hidden="true">
+                <div class="mc-bar-a" id="mc-bar-a" style="width:10%"></div>
+                <div class="mc-bar-b" id="mc-bar-b" style="width:90%"></div>
+              </div>
+            </div>
+
+            <div class="mc-sgd-ctrl">
+              <label for="mc-sgd-toggle">
+                <input type="checkbox" id="mc-sgd-toggle">
+                <span>Show indicative SGD view</span>
+              </label>
+              <span class="mc-sgd-rate-wrap">
+                <span>1 SGD = RM</span>
+                <input type="number" id="mc-sgd-rate" class="mc-sgd-rate" value="3.25" min="2.0" max="5.0" step="0.05" aria-label="Reference SGD to MYR exchange rate">
+              </span>
+            </div>
+
+            <a class="pj-wa-btn" id="mc-wa-btn" href="https://wa.me/601156348518" target="_blank" rel="noopener">
+              <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.001 3C9.108 3 3.5 8.609 3.5 15.502c0 2.61.788 5.038 2.131 7.066L4 29l6.61-1.598a12.39 12.39 0 0 0 5.39 1.245h.001c6.892 0 12.499-5.609 12.499-12.502C28.5 9.252 22.892 3 16.001 3zm0 22.7h-.001a10.18 10.18 0 0 1-5.196-1.43l-.373-.222-3.892.942.97-3.83-.243-.394a10.16 10.16 0 0 1-1.567-5.464c0-5.628 4.587-10.205 10.305-10.205 2.752 0 5.34 1.073 7.286 3.021a10.235 10.235 0 0 1 3.014 7.287c0 5.627-4.692 10.295-10.303 10.295zm5.633-7.713c-.309-.155-1.827-.901-2.11-1.005-.282-.103-.488-.155-.694.155-.205.31-.797 1.005-.977 1.211-.18.206-.36.232-.668.078-.309-.155-1.302-.48-2.481-1.532-.917-.817-1.536-1.826-1.716-2.134-.18-.31-.02-.477.16-.633.155-.155.36-.41.539-.617.18-.206.232-.36.36-.6.13-.232.065-.438-.04-.617-.103-.18-.694-1.677-.952-2.296-.258-.617-.523-.51-.719-.52-.18-.012-.388-.012-.594-.012-.205 0-.539.077-.822.387-.283.31-1.077 1.057-1.077 2.58s1.103 2.992 1.257 3.198c.155.206 2.146 3.278 5.2 4.466 3.054 1.188 3.054.793 3.606.742.553-.052 1.827-.747 2.084-1.468.257-.72.257-1.338.18-1.468-.077-.13-.283-.206-.591-.36z"/></svg>
+              WhatsApp Sam With This Estimate
+            </a>
+            <p class="mc-wa-sub">Indicative estimate only. Actual loan margin, interest rate, legal fees, stamp duty, and foreign-buyer charges depend on your bank and conveyancing lawyer.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUICK LOAN GUIDE -->
+    <section class="mc-notes">
+      <div class="pj-wrap">
+        <div class="pj-head">
+          <span class="pj-eyebrow">Loan Margin Guide</span>
+          <h2 class="pj-h2">Malaysian vs Foreign Buyer Home Loans in Johor Bahru</h2>
+          <p class="pj-sub">Use these general points as a starting reference before checking with a banker.</p>
+        </div>
+        <div class="mc-notes-grid">
+          <div class="mc-note-card">
+            <h3>Malaysian Buyers (Including SG Income)</h3>
+            <ul>
+              <li><strong>Typical loan margin:</strong> Up to 90% for a 1st or 2nd residential housing loan; a 3rd residential loan is usually capped at 70%.</li>
+              <li><strong>Malaysians working in Singapore:</strong> Most major Malaysian banks accept Singapore employment income with standard payslips, CPF statements, and tax filings.</li>
+              <li><strong>Tenure:</strong> Up to 35 years or up to age 70, whichever comes first, depending on the bank.</li>
+              <li><strong>Extra upfront costs:</strong> Plan separately for transfer stamp duty, loan stamp duty, legal fees, and valuation (where applicable).</li>
+            </ul>
+          </div>
+          <div class="mc-note-card">
+            <h3>Foreign &amp; Singaporean Buyers</h3>
+            <ul>
+              <li><strong>Indicative loan margin:</strong> Commonly around 60%–70%, with higher margins possible for selected MM2H or strong-income profiles depending on the bank.</li>
+              <li><strong>Minimum price rules:</strong> Foreign-buyer minimum purchase rules in Johor depend on the zone (such as standard Johor zones vs Medini or Forest City) and unit type.</li>
+              <li><strong>Additional transaction costs:</strong> Confirm Johor foreign state consent levy, federal transfer stamp duty, and legal fees with your conveyancing lawyer before booking.</li>
+              <li><strong>Pre-check early:</strong> Share your budget and income profile with me and I can point you to matching JB projects and bank contacts.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="mc-links-bar">
+          <a class="pj-pill-link" href="/articles/foreigner-housing-loan-malaysia">Foreigner Housing Loan Guide &rarr;</a>
+          <a class="pj-pill-link" href="/articles/foreign-buyer-costs-johor-property-2026">Foreign Buyer Costs in Johor &rarr;</a>
+          <a class="pj-pill-link" href="/projects">Browse All 20 JB Projects &rarr;</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="footer-brand-block">
+          <div class="footer-brand">THE JB RESIDENCE <span>| Property Guide</span></div>
+          <p class="footer-tagline">The independent property knowledge base for Johor Bahru.</p>
+        </div>
+        <div class="footer-cols">
+          <div class="footer-col">
+            <h4>Areas</h4>
+            <a href="/jb-town">Johor Bahru Town</a>
+            <a href="/iskandar-puteri">Iskandar Puteri</a>
+            <a href="/forest-city">Forest City</a>
+          </div>
+          <div class="footer-col">
+            <h4>Guides</h4>
+            <a href="/articles?topic=mm2h">MM2H</a>
+            <a href="/articles?topic=js-sez">JS-SEZ</a>
+            <a href="/mortgage-calculator">Mortgage Calculator</a>
+            <a href="/projects">All Projects</a>
+          </div>
+          <div class="footer-col">
+            <h4>Contact</h4>
+            <a href="https://wa.me/601156348518?text=Hi%20Sam%2C%20I%20found%20your%20website%20and%20would%20like%20to%20chat%20about%20Johor%20property." target="_blank" rel="noopener">WhatsApp</a>
+            <p>REN 80322</p>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; The JB Residence. Sam Tee, Property Advisor.</span>
+        <span>Johor Bahru, Malaysia</span>
+      </div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/601156348518?text=Hi%20Sam%2C%20I%20was%20using%20your%20JB%20mortgage%20calculator%20and%20would%20like%20to%20check%20suitable%20projects%20for%20my%20budget." target="_blank" rel="noopener" class="wa-float" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 32 32" fill="white"><path d="M16.001 3C9.108 3 3.5 8.609 3.5 15.502c0 2.61.788 5.038 2.131 7.066L4 29l6.61-1.598a12.39 12.39 0 0 0 5.39 1.245h.001c6.892 0 12.499-5.609 12.499-12.502C28.5 9.252 22.892 3 16.001 3zm0 22.7h-.001a10.18 10.18 0 0 1-5.196-1.43l-.373-.222-3.892.942.97-3.83-.243-.394a10.16 10.16 0 0 1-1.567-5.464c0-5.628 4.587-10.205 10.305-10.205 2.752 0 5.34 1.073 7.286 3.021a10.235 10.235 0 0 1 3.014 7.287c0 5.627-4.692 10.295-10.303 10.295zm5.633-7.713c-.309-.155-1.827-.901-2.11-1.005-.282-.103-.488-.155-.694.155-.205.31-.797 1.005-.977 1.211-.18.206-.36.232-.668.078-.309-.155-1.302-.48-2.481-1.532-.917-.817-1.536-1.826-1.716-2.134-.18-.31-.02-.477.16-.633.155-.155.36-.41.539-.617.18-.206.232-.36.36-.6.13-.232.065-.438-.04-.617-.103-.18-.694-1.677-.952-2.296-.258-.617-.523-.51-.719-.52-.18-.012-.388-.012-.594-.012-.205 0-.539.077-.822.387-.283.31-1.077 1.057-1.077 2.58s1.103 2.992 1.257 3.198c.155.206 2.146 3.278 5.2 4.466 3.054 1.188 3.054.793 3.606.742.553-.052 1.827-.747 2.084-1.468.257-.72.257-1.338.18-1.468-.077-.13-.283-.206-.591-.36z"/></svg>
+  </a>
+
+  <script src="js/main.js?v=4.40"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      var PROFILES = {
+        local: {
+          label: 'Malaysian Buyer',
+          defaultMargin: 90,
+          maxMargin: 90,
+          defaultRate: 4.00,
+          chips: [70, 80, 85, 90],
+          hint: 'Malaysian buyers typically apply for up to 90% loan margin on their 1st or 2nd residential property (usually capped at 70% for a 3rd residential loan). Adjust the slider below to match your profile.'
+        },
+        foreign: {
+          label: 'Foreign Buyer',
+          defaultMargin: 70,
+          maxMargin: 80,
+          defaultRate: 4.20,
+          chips: [50, 60, 70, 80],
+          hint: 'Indicative foreign-buyer loan margin is typically 60%\u201370% (higher for selected MM2H or income profiles). Actual margin depends on Malaysian bank policy, income documents, and age/tenure limits.'
+        }
+      };
+
+      var state = {
+        buyer: 'local',
+        price: 800000,
+        margin: 90,
+        rate: 4.00,
+        tenure: 30,
+        showSgd: false,
+        sgdRate: 3.25,
+        project: ''
+      };
+
+      var els = {
+        btnLocal: document.getElementById('btn-local'),
+        btnForeign: document.getElementById('btn-foreign'),
+        hint: document.getElementById('mc-buyer-hint'),
+        priceIn: document.getElementById('mc-price-input'),
+        priceRange: document.getElementById('mc-price-range'),
+        priceChips: document.getElementById('mc-price-chips'),
+        marginIn: document.getElementById('mc-margin-input'),
+        marginRange: document.getElementById('mc-margin-range'),
+        marginChips: document.getElementById('mc-margin-chips'),
+        rateIn: document.getElementById('mc-rate-input'),
+        rateRange: document.getElementById('mc-rate-range'),
+        tenureIn: document.getElementById('mc-tenure-input'),
+        tenureRange: document.getElementById('mc-tenure-range'),
+        sgdToggle: document.getElementById('mc-sgd-toggle'),
+        sgdRate: document.getElementById('mc-sgd-rate'),
+        badge: document.getElementById('mc-res-badge'),
+        outMonthly: document.getElementById('mc-out-monthly'),
+        outMonthlySgd: document.getElementById('mc-out-monthly-sgd'),
+        outLoan: document.getElementById('mc-out-loan'),
+        outLoanPct: document.getElementById('mc-out-loan-pct'),
+        outDown: document.getElementById('mc-out-down'),
+        outDownPct: document.getElementById('mc-out-down-pct'),
+        outInterest: document.getElementById('mc-out-interest'),
+        outTenureLbl: document.getElementById('mc-out-tenure-lbl'),
+        outTotal: document.getElementById('mc-out-total'),
+        barA: document.getElementById('mc-bar-a'),
+        barB: document.getElementById('mc-bar-b'),
+        barLeftLbl: document.getElementById('mc-bar-left-lbl'),
+        barRightLbl: document.getElementById('mc-bar-right-lbl'),
+        waBtn: document.getElementById('mc-wa-btn'),
+        projectBanner: document.getElementById('mc-project-banner')
+      };
+
+      function fmtRM(n) {
+        return 'RM ' + Math.round(n).toLocaleString('en-MY');
+      }
+      function fmtSGD(n) {
+        return 'S$ ' + Math.round(n).toLocaleString('en-SG');
+      }
+      function clamp(v, lo, hi) {
+        return Math.max(lo, Math.min(hi, v));
+      }
+
+      function renderMarginChips() {
+        var prof = PROFILES[state.buyer];
+        els.marginChips.innerHTML = '';
+        prof.chips.forEach(function (pct) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'mc-chip' + (state.margin === pct ? ' active' : '');
+          b.textContent = pct + '% Loan';
+          b.addEventListener('click', function () {
+            state.margin = pct;
+            syncControls();
+            render();
+          });
+          els.marginChips.appendChild(b);
+        });
+      }
+
+      function syncControls() {
+        var prof = PROFILES[state.buyer];
+        els.btnLocal.classList.toggle('active', state.buyer === 'local');
+        els.btnLocal.setAttribute('aria-pressed', state.buyer === 'local' ? 'true' : 'false');
+        els.btnForeign.classList.toggle('active', state.buyer === 'foreign');
+        els.btnForeign.setAttribute('aria-pressed', state.buyer === 'foreign' ? 'true' : 'false');
+        els.hint.textContent = prof.hint;
+
+        els.priceIn.value = Math.round(state.price).toLocaleString('en-MY');
+        els.priceRange.value = clamp(state.price, 250000, 5000000);
+        Array.prototype.forEach.call(els.priceChips.querySelectorAll('.mc-chip'), function (c) {
+          c.classList.toggle('active', Number(c.getAttribute('data-price')) === Math.round(state.price));
+        });
+
+        els.marginRange.max = prof.maxMargin;
+        els.marginIn.max = prof.maxMargin;
+        state.margin = clamp(state.margin, 10, prof.maxMargin);
+        els.marginIn.value = state.margin;
+        els.marginRange.value = clamp(state.margin, 50, prof.maxMargin);
+        renderMarginChips();
+
+        els.rateIn.value = state.rate.toFixed(2);
+        els.rateRange.value = clamp(state.rate, 3.0, 6.0);
+        els.tenureIn.value = state.tenure;
+        els.tenureRange.value = clamp(state.tenure, 5, 35);
+        els.sgdToggle.checked = state.showSgd;
+        els.sgdRate.value = state.sgdRate.toFixed(2);
+      }
+
+      function render() {
+        var prof = PROFILES[state.buyer];
+        var price = Math.max(50000, state.price);
+        var margin = clamp(state.margin, 10, prof.maxMargin);
+        var downPct = 100 - margin;
+        var loan = price * (margin / 100);
+        var down = price - loan;
+        var months = clamp(state.tenure, 5, 35) * 12;
+        var r = (Math.max(0, state.rate) / 100) / 12;
+
+        var monthly = r === 0 ? (loan / months) : (loan * (r * Math.pow(1 + r, months)) / (Math.pow(1 + r, months) - 1));
+        var totalRepay = monthly * months;
+        var totalInt = Math.max(0, totalRepay - loan);
+
+        els.badge.textContent = prof.label + ' \u00b7 ' + margin + '% Loan';
+        els.outMonthly.textContent = fmtRM(monthly);
+        els.outLoan.textContent = fmtRM(loan);
+        els.outLoanPct.textContent = margin + '% financed';
+        els.outDown.textContent = fmtRM(down);
+        els.outDownPct.textContent = downPct + '% upfront';
+        els.outInterest.textContent = fmtRM(totalInt);
+        els.outTenureLbl.textContent = 'Over ' + state.tenure + ' years';
+        els.outTotal.textContent = fmtRM(totalRepay);
+
+        els.barA.style.width = downPct + '%';
+        els.barB.style.width = margin + '%';
+        els.barLeftLbl.textContent = 'Down Payment: ' + downPct + '%';
+        els.barRightLbl.textContent = 'Bank Loan: ' + margin + '%';
+
+        if (state.showSgd && state.sgdRate > 0) {
+          var mSgd = monthly / state.sgdRate;
+          var dSgd = down / state.sgdRate;
+          els.outMonthlySgd.textContent = '\u2248 ' + fmtSGD(mSgd) + ' / mo \u00b7 Down payment \u2248 ' + fmtSGD(dSgd) + ' (at 1 SGD = RM ' + state.sgdRate.toFixed(2) + ')';
+        } else {
+          els.outMonthlySgd.textContent = '';
+        }
+
+        var projText = state.project ? (' for ' + state.project) : '';
+        var msg = 'Hi Sam, I used your mortgage calculator' + projText + ': ' +
+          prof.label + ', ' + fmtRM(price) + ' property, ' + margin + '% loan (' + fmtRM(loan) +
+          '), down payment ' + fmtRM(down) + ', ' + state.tenure + ' yrs at ' + state.rate.toFixed(2) +
+          '% (~' + fmtRM(monthly) + '/month). Could you suggest matching JB projects and bank loan options?';
+        els.waBtn.href = 'https://wa.me/601156348518?text=' + encodeURIComponent(msg);
+      }
+
+      function setBuyer(type) {
+        if (!PROFILES[type]) return;
+        state.buyer = type;
+        state.margin = PROFILES[type].defaultMargin;
+        state.rate = PROFILES[type].defaultRate;
+        state.showSgd = (type === 'foreign');
+        syncControls();
+        render();
+      }
+
+      els.btnLocal.addEventListener('click', function () { setBuyer('local'); });
+      els.btnForeign.addEventListener('click', function () { setBuyer('foreign'); });
+
+      els.priceRange.addEventListener('input', function () {
+        state.price = Number(this.value);
+        syncControls();
+        render();
+      });
+      els.priceIn.addEventListener('change', function () {
+        var raw = Number(this.value.replace(/[^0-9]/g, ''));
+        if (raw >= 50000) {
+          state.price = clamp(raw, 50000, 20000000);
+        }
+        syncControls();
+        render();
+      });
+      Array.prototype.forEach.call(els.priceChips.querySelectorAll('.mc-chip'), function (chip) {
+        chip.addEventListener('click', function () {
+          state.price = Number(this.getAttribute('data-price'));
+          syncControls();
+          render();
+        });
+      });
+
+      els.marginRange.addEventListener('input', function () {
+        state.margin = Number(this.value);
+        syncControls();
+        render();
+      });
+      els.marginIn.addEventListener('change', function () {
+        var prof = PROFILES[state.buyer];
+        var v = Number(this.value);
+        if (!isNaN(v)) state.margin = clamp(Math.round(v), 10, prof.maxMargin);
+        syncControls();
+        render();
+      });
+
+      els.rateRange.addEventListener('input', function () {
+        state.rate = Number(this.value);
+        syncControls();
+        render();
+      });
+      els.rateIn.addEventListener('change', function () {
+        var v = Number(this.value);
+        if (!isNaN(v)) state.rate = clamp(v, 0.5, 12);
+        syncControls();
+        render();
+      });
+
+      els.tenureRange.addEventListener('input', function () {
+        state.tenure = Number(this.value);
+        syncControls();
+        render();
+      });
+      els.tenureIn.addEventListener('change', function () {
+        var v = Number(this.value);
+        if (!isNaN(v)) state.tenure = clamp(Math.round(v), 5, 35);
+        syncControls();
+        render();
+      });
+
+      els.sgdToggle.addEventListener('change', function () {
+        state.showSgd = this.checked;
+        render();
+      });
+      els.sgdRate.addEventListener('change', function () {
+        var v = Number(this.value);
+        if (!isNaN(v) && v >= 1.5 && v <= 6) state.sgdRate = v;
+        els.sgdRate.value = state.sgdRate.toFixed(2);
+        render();
+      });
+
+      // Read optional URL params (?price=800000&buyer=foreign&project=Summer+Suites)
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var bParam = params.get('buyer');
+        if (bParam === 'foreign' || bParam === 'local') {
+          state.buyer = bParam;
+          state.margin = PROFILES[bParam].defaultMargin;
+          state.rate = PROFILES[bParam].defaultRate;
+          state.showSgd = (bParam === 'foreign');
+        }
+        var pParam = Number(params.get('price'));
+        if (pParam >= 50000 && pParam <= 20000000) state.price = pParam;
+        var projParam = params.get('project');
+        if (projParam) {
+          state.project = projParam.slice(0, 80);
+          els.projectBanner.textContent = 'Estimating for: ' + state.project + ' (starting guide price pre-filled — adjust freely below)';
+          els.projectBanner.classList.add('show');
+        }
+      } catch (e) {}
+
+      syncControls();
+      render();
+    })();
+  </script>
+</body>
+</html>
