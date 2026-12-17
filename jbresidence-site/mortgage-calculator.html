@@ -440,16 +440,150 @@
       align-items: center;
     }
 
+    /* Extra Upfront Costs Section */
+    .mc-extra-card {
+      margin-top: 28px;
+      background: #fff;
+      border: 1px solid #E6E0D4;
+      border-radius: 14px;
+      padding: 28px;
+      box-shadow: 0 10px 30px rgba(11, 30, 61, 0.05);
+    }
+    .mc-extra-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #ECE6DA;
+    }
+    .mc-extra-head h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.5rem, 2.8vw, 2rem);
+      color: #0B1E3D;
+      margin: 4px 0 6px;
+      line-height: 1.15;
+    }
+    .mc-extra-head p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: #5C6573;
+    }
+    .mc-extra-pill {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #FAF3E6;
+      border: 1px solid rgba(201, 147, 58, 0.45);
+      color: #8C5E14;
+      font-size: 0.82rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .mc-extra-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+      gap: 24px;
+      align-items: start;
+    }
+    .mc-cost-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .mc-cost-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 13px 0;
+      border-bottom: 1px solid #EFEAE0;
+    }
+    .mc-cost-row:last-child { border-bottom: 0; }
+    .mc-cost-row.hidden { display: none; }
+    .mc-cost-name strong {
+      display: block;
+      font-size: 0.96rem;
+      color: #0B1E3D;
+      margin-bottom: 2px;
+    }
+    .mc-cost-name span {
+      display: block;
+      font-size: 0.82rem;
+      color: #636D7A;
+      line-height: 1.45;
+    }
+    .mc-cost-amt {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #0B1E3D;
+      white-space: nowrap;
+      text-align: right;
+    }
+    .mc-cash-box {
+      background: #FAF8F4;
+      border: 1.5px solid #DFD5C2;
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .mc-cash-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      font-size: 0.9rem;
+      color: #465060;
+      padding: 7px 0;
+    }
+    .mc-cash-row strong { color: #0B1E3D; font-weight: 700; text-align: right; }
+    .mc-cash-total {
+      margin-top: 10px;
+      padding-top: 12px;
+      border-top: 1.5px solid #D9CEB8;
+    }
+    .mc-cash-total span {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #8C5E14;
+      margin-bottom: 4px;
+    }
+    .mc-cash-total strong {
+      display: block;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: #0B1E3D;
+      line-height: 1.15;
+    }
+    .mc-cash-sgd {
+      font-size: 0.84rem;
+      color: #7A5415;
+      margin-top: 5px;
+      min-height: 18px;
+    }
+    .mc-cash-note {
+      font-size: 0.8rem;
+      line-height: 1.5;
+      color: #5E6775;
+      margin: 12px 0 0;
+    }
+
     @media (max-width: 920px) {
-      .mc-grid, .mc-notes-grid { grid-template-columns: 1fr; }
+      .mc-grid, .mc-notes-grid, .mc-extra-grid { grid-template-columns: 1fr; }
       .mc-result-card { position: static; }
     }
     @media (max-width: 560px) {
       .mc-hero { padding: 96px 0 40px; }
-      .mc-card, .mc-result-card { padding: 20px; }
+      .mc-card, .mc-result-card, .mc-extra-card { padding: 20px; }
       .mc-buyer-toggle, .mc-two-col { grid-template-columns: 1fr; }
       .mc-res-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
       .mc-res-box strong { font-size: 0.98rem; }
+      .mc-cost-row { flex-direction: column; gap: 4px; }
     }
   </style>
 </head>
@@ -505,7 +639,7 @@
               </button>
               <button type="button" class="mc-buyer-btn" id="btn-foreign" data-buyer="foreign" aria-pressed="false">
                 <strong>Foreign / Singaporean</strong>
-                <span>Default 70% loan margin</span>
+                <span>Default 75% loan &middot; RM 1M+</span>
               </button>
             </div>
             <p class="mc-buyer-hint" id="mc-buyer-hint">Malaysian buyers typically apply for up to 90% loan margin on their 1st or 2nd residential property (usually capped at 70% for a 3rd residential loan). Adjust the slider below to match your profile.</p>
@@ -630,6 +764,68 @@
             <p class="mc-wa-sub">Indicative estimate only. Actual loan margin, interest rate, legal fees, stamp duty, and foreign-buyer charges depend on your bank and conveyancing lawyer.</p>
           </aside>
         </div>
+
+        <!-- OTHER UPFRONT BUYING COSTS (LIVE BREAKDOWN) -->
+        <div class="mc-extra-card" aria-live="polite">
+          <div class="mc-extra-head">
+            <div>
+              <span class="mc-section-label">Beyond Monthly Installment</span>
+              <h2>Other Estimated Buying Costs Involved</h2>
+              <p>Besides your down payment and monthly loan repayment, factor in MOT transfer stamp duty, loan stamp duty, legal fees, and (for foreigners) Johor state consent charges.</p>
+            </div>
+            <span class="mc-extra-pill" id="mc-extra-pct-pill">Est. extra costs: ~4.2% – 4.7% of price</span>
+          </div>
+
+          <div class="mc-extra-grid">
+            <ul class="mc-cost-list">
+              <li class="mc-cost-row">
+                <div class="mc-cost-name">
+                  <strong>MOT / Transfer Stamp Duty</strong>
+                  <span id="mc-cost-mot-desc">Progressive Malaysian residential rate (1% to 4%).</span>
+                </div>
+                <div class="mc-cost-amt" id="mc-cost-mot">RM 18,000</div>
+              </li>
+              <li class="mc-cost-row hidden" id="mc-cost-levy-row">
+                <div class="mc-cost-name">
+                  <strong>Johor State Foreign Consent Levy + App. Fee</strong>
+                  <span>Published Johor rate: 3% of price (min RM 30,000) + RM 2,000 registration fee. Rules may vary in special zones.</span>
+                </div>
+                <div class="mc-cost-amt" id="mc-cost-levy">RM 32,000</div>
+              </li>
+              <li class="mc-cost-row">
+                <div class="mc-cost-name">
+                  <strong>Loan Agreement Stamp Duty</strong>
+                  <span id="mc-cost-loan-sd-desc">0.5% of total loan amount.</span>
+                </div>
+                <div class="mc-cost-amt" id="mc-cost-loan-sd">RM 3,600</div>
+              </li>
+              <li class="mc-cost-row">
+                <div class="mc-cost-name">
+                  <strong>Legal Fees &amp; Disbursements (Sale + Loan)</strong>
+                  <span>Rough guide ~1.5% – 2.0% of property price. Selected new-launch developer packages may absorb part of legal fees.</span>
+                </div>
+                <div class="mc-cost-amt" id="mc-cost-legal">RM 12,000 – RM 16,000</div>
+              </li>
+            </ul>
+
+            <div class="mc-cash-box">
+              <div class="mc-cash-row">
+                <span id="mc-cash-down-lbl">Down Payment (10%)</span>
+                <strong id="mc-cash-down">RM 80,000</strong>
+              </div>
+              <div class="mc-cash-row">
+                <span>Est. Extra Buying Costs</span>
+                <strong id="mc-cash-extra">RM 33,600 – RM 37,600</strong>
+              </div>
+              <div class="mc-cash-total">
+                <span>Estimated Total Cash Budget</span>
+                <strong id="mc-cash-total">RM 113,600 – RM 117,600</strong>
+                <div class="mc-cash-sgd" id="mc-cash-sgd"></div>
+              </div>
+              <p class="mc-cash-note" id="mc-cash-note">Illustrative estimate only — excludes valuation fees, renovation, furnishings, and management deposits. Always confirm the exact completion breakdown with your conveyancing lawyer.</p>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -654,9 +850,9 @@
           <div class="mc-note-card">
             <h3>Foreign &amp; Singaporean Buyers</h3>
             <ul>
-              <li><strong>Indicative loan margin:</strong> Commonly around 60%–70%, with higher margins possible for selected MM2H or strong-income profiles depending on the bank.</li>
-              <li><strong>Minimum price rules:</strong> Foreign-buyer minimum purchase rules in Johor depend on the zone (such as standard Johor zones vs Medini or Forest City) and unit type.</li>
-              <li><strong>Additional transaction costs:</strong> Confirm Johor foreign state consent levy, federal transfer stamp duty, and legal fees with your conveyancing lawyer before booking.</li>
+              <li><strong>Indicative loan margin:</strong> Commonly around 70%–75% (up to 80% for selected MM2H or strong-income profiles), subject to Malaysian bank assessment.</li>
+              <li><strong>Minimum price rules:</strong> Foreign-buyer minimum purchase rules in Johor are typically RM 1,000,000 for standard zones, while zones such as Medini and Forest City follow separate rules.</li>
+              <li><strong>Extra upfront costs:</strong> Remember to budget beyond the down payment for Malaysia's 8% foreign residential MOT stamp duty (from 2026), Johor's 3% foreign consent levy (min RM 30,000 + RM 2,000 fee), loan stamp duty, and legal fees.</li>
               <li><strong>Pre-check early:</strong> Share your budget and income profile with me and I can point you to matching JB projects and bank contacts.</li>
             </ul>
           </div>
@@ -725,11 +921,12 @@
         },
         foreign: {
           label: 'Foreign Buyer',
-          defaultMargin: 70,
+          defaultMargin: 75,
           maxMargin: 80,
           defaultRate: 4.20,
-          chips: [50, 60, 70, 80],
-          hint: 'Indicative foreign-buyer loan margin is typically 60%\u201370% (higher for selected MM2H or income profiles). Actual margin depends on Malaysian bank policy, income documents, and age/tenure limits.'
+          minDefaultPrice: 1000000,
+          chips: [60, 70, 75, 80],
+          hint: 'Indicative foreign-buyer loan margin is typically around 70%\u201375% (up to 80% for selected profiles), and standard Johor foreign purchases generally start from RM 1,000,000. Adjust the sliders below to match your plan.'
         }
       };
 
@@ -775,8 +972,31 @@
         barLeftLbl: document.getElementById('mc-bar-left-lbl'),
         barRightLbl: document.getElementById('mc-bar-right-lbl'),
         waBtn: document.getElementById('mc-wa-btn'),
-        projectBanner: document.getElementById('mc-project-banner')
+        projectBanner: document.getElementById('mc-project-banner'),
+        extraPctPill: document.getElementById('mc-extra-pct-pill'),
+        costMotDesc: document.getElementById('mc-cost-mot-desc'),
+        costMot: document.getElementById('mc-cost-mot'),
+        costLevyRow: document.getElementById('mc-cost-levy-row'),
+        costLevy: document.getElementById('mc-cost-levy'),
+        costLoanSdDesc: document.getElementById('mc-cost-loan-sd-desc'),
+        costLoanSd: document.getElementById('mc-cost-loan-sd'),
+        costLegal: document.getElementById('mc-cost-legal'),
+        cashDownLbl: document.getElementById('mc-cash-down-lbl'),
+        cashDown: document.getElementById('mc-cash-down'),
+        cashExtra: document.getElementById('mc-cash-extra'),
+        cashTotal: document.getElementById('mc-cash-total'),
+        cashSgd: document.getElementById('mc-cash-sgd')
       };
+
+      function calcLocalMOT(price) {
+        var duty = 0;
+        var t1 = Math.min(price, 100000);
+        duty += t1 * 0.01;
+        if (price > 100000) duty += Math.min(price - 100000, 400000) * 0.02;
+        if (price > 500000) duty += Math.min(price - 500000, 500000) * 0.03;
+        if (price > 1000000) duty += (price - 1000000) * 0.04;
+        return duty;
+      }
 
       function fmtRM(n) {
         return 'RM ' + Math.round(n).toLocaleString('en-MY');
@@ -871,6 +1091,40 @@
           els.outMonthlySgd.textContent = '';
         }
 
+        // Extra buying costs breakdown
+        var isForeign = (state.buyer === 'foreign');
+        var mot = isForeign ? (price * 0.08) : calcLocalMOT(price);
+        var levy = isForeign ? (Math.max(30000, price * 0.03) + 2000) : 0;
+        var loanSd = loan * 0.005;
+        var legalLo = price * 0.015;
+        var legalHi = price * 0.02;
+        var extraLo = mot + levy + loanSd + legalLo;
+        var extraHi = mot + levy + loanSd + legalHi;
+        var pctLo = (extraLo / price * 100).toFixed(1);
+        var pctHi = (extraHi / price * 100).toFixed(1);
+        var cashLo = down + extraLo;
+        var cashHi = down + extraHi;
+
+        els.extraPctPill.textContent = 'Est. extra costs: ~' + pctLo + '% \u2013 ' + pctHi + '% of price';
+        els.costMotDesc.textContent = isForeign
+          ? 'Flat 8% federal rate (from 1 Jan 2026) for qualifying foreign residential transfers.'
+          : 'Progressive Malaysian residential rate (1% first RM100K, 2% next RM400K, 3% next RM500K, 4% above RM1M).';
+        els.costMot.textContent = fmtRM(mot);
+        els.costLevyRow.classList.toggle('hidden', !isForeign);
+        if (isForeign) els.costLevy.textContent = fmtRM(levy);
+        els.costLoanSdDesc.textContent = '0.5% of ' + fmtRM(loan) + ' loan amount.';
+        els.costLoanSd.textContent = fmtRM(loanSd);
+        els.costLegal.textContent = fmtRM(legalLo) + ' \u2013 ' + fmtRM(legalHi);
+        els.cashDownLbl.textContent = 'Down Payment (' + downPct + '%)';
+        els.cashDown.textContent = fmtRM(down);
+        els.cashExtra.textContent = fmtRM(extraLo) + ' \u2013 ' + fmtRM(extraHi);
+        els.cashTotal.textContent = fmtRM(cashLo) + ' \u2013 ' + fmtRM(cashHi);
+        if (state.showSgd && state.sgdRate > 0) {
+          els.cashSgd.textContent = '\u2248 ' + fmtSGD(cashLo / state.sgdRate) + ' \u2013 ' + fmtSGD(cashHi / state.sgdRate) + ' (at 1 SGD = RM ' + state.sgdRate.toFixed(2) + ')';
+        } else {
+          els.cashSgd.textContent = '';
+        }
+
         var projText = state.project ? (' for ' + state.project) : '';
         var msg = 'Hi Sam, I used your mortgage calculator' + projText + ': ' +
           prof.label + ', ' + fmtRM(price) + ' property, ' + margin + '% loan (' + fmtRM(loan) +
@@ -884,6 +1138,9 @@
         state.buyer = type;
         state.margin = PROFILES[type].defaultMargin;
         state.rate = PROFILES[type].defaultRate;
+        if (type === 'foreign' && state.price < PROFILES.foreign.minDefaultPrice) {
+          state.price = PROFILES.foreign.minDefaultPrice;
+        }
         state.showSgd = (type === 'foreign');
         syncControls();
         render();
@@ -969,6 +1226,7 @@
           state.buyer = bParam;
           state.margin = PROFILES[bParam].defaultMargin;
           state.rate = PROFILES[bParam].defaultRate;
+          if (bParam === 'foreign') state.price = PROFILES.foreign.minDefaultPrice;
           state.showSgd = (bParam === 'foreign');
         }
         var pParam = Number(params.get('price'));
