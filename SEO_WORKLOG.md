@@ -738,3 +738,10 @@ Sam approved publication on 7 October 2026. The article was added to the article
 - Updated `SEO_STRATEGY.md` to reflect Sam's permanent template decision: concise ~700–1,000-word conversion pages, collapsible photo slider + lightbox, tabbed layouts, unified green `#25D366` WhatsApp CTA buttons with clear value-exchange reasons, and no visible FAQ or `FAQPage` JSON-LD on Project Pages.
 - Verification before push: static checks (all local images, internal routes, zero third-party external links, zero prohibited strings in meta/body, valid JSON-LD) and Playwright/Edge rendering checks across all 20 pages at `1440×900` and `390×844` passed with `0` static failures and `0` browser failures.
 - **Next action:** Push `main` to `origin/main`, verify live production HTML markers on `https://thejbresidence.com/projects/`, and execute Phase 2 visual upgrades once Sam supplies missing photos and individual floor plans (highest priority: Aethera visuals, R&F individual floor plans/photos, Forest City High-Rise Y225–Y223 plans, Riveria Garden plans, MBW Bay visuals, CTC SkyOne individual plans, Ascent Park exterior/map).
+
+## 2026-12-28 — Video structured data: missing uploadDate (Sam approved)
+
+- Google Search Console emailed on 28 Dec 2026: 1 Videos structured data issue, critical "Missing field 'uploadDate'".
+- Only two pages carry `VideoObject` JSON-LD. `/articles/horizon-mall-horizon-hills-property-prices` already had `uploadDate`; `/articles/foreigner-buy-johor-property-below-rm1-million` (YouTube `X1vcFh9FkBM`) did not.
+- Added `"uploadDate": "2026-07-04"`, the date the video's own YouTube page shows (checked 28 Dec 2026). Duration left out because the exact length was not confirmed.
+- **Next action:** Sam clicks Validate Fix in Search Console > Videos. Any new `VideoObject` must include `uploadDate` from the video's YouTube page.
