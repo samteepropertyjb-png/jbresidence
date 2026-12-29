@@ -5,7 +5,7 @@ Check GitHub main and this file before starting any new article. Confirm the tit
 ## Latest article
 - Title: RTS Link: Who Really Gains, and What It Means for JB Town Property
 - Path: /articles/rts-link-who-benefits-jb-town-property
-- Date: 2026-12-29 (datePublished 2026-12-28)
+- Date: 2026-12-29
 - Status: Live on production (verified 2026-12-29, commit b77bf3c)
 
 ## Previous articles (recent)
