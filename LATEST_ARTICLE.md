@@ -3,12 +3,16 @@
 Check GitHub main and this file before starting any new article. Confirm the title, path and latest main commit with Sam before writing. The GitHub main branch is the source of truth; this file is a publishing record, not a substitute for checking branch status.
 
 ## Latest article
+- Title: RTS Link: Who Really Gains, and What It Means for JB Town Property
+- Path: /articles/rts-link-who-benefits-jb-town-property
+- Date: 2026-12-29 (datePublished 2026-12-28)
+- Status: Live on production (verified 2026-12-29, commit b77bf3c)
+
+## Previous articles (recent)
 - Title: Riveria Garden vs Estuari vs The Kews: Which New Terrace House Fits You?
 - Path: /articles/riveria-garden-vs-estuari-vs-the-kews-terrace
 - Date: 2026-12-15
 - Status: Live on production (verified 2026-12-15)
-
-## Previous articles (recent)
 - Title: Sanubari Bandar Dato' Onn Review: Is It Worth Buying Near RM1M?
 - Path: /articles/sanubari-bandar-dato-onn-review
 - Date: 2026-12-15

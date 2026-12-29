@@ -745,3 +745,13 @@ Sam approved publication on 7 October 2026. The article was added to the article
 - Only two pages carry `VideoObject` JSON-LD. `/articles/horizon-mall-horizon-hills-property-prices` already had `uploadDate`; `/articles/foreigner-buy-johor-property-below-rm1-million` (YouTube `X1vcFh9FkBM`) did not.
 - Added `"uploadDate": "2026-07-04"`, the date the video's own YouTube page shows (checked 28 Dec 2026). Duration left out because the exact length was not confirmed.
 - **Next action:** Sam clicks Validate Fix in Search Console > Videos. Any new `VideoObject` must include `uploadDate` from the video's YouTube page.
+
+## 2026-12-29 — New article published: RTS Link, who really gains (Sam requested)
+
+- Sam asked (2026-12-28) for an article on how the RTS Link, the 2027 Singapore VEP change and the end of KTM Shuttle Tebrau affect JB Town, and who RTS-area property suits. Sam's direction: JB Town only (no Iskandar Puteri), say "RTS Station" not Bukit Chagar, short FAQ, CTA for CTC SkyOne and Aethera Residences, bright cover (never dark/shadowy covers).
+- URL: `/articles/rts-link-who-benefits-jb-town-property` (evergreen, no year). Thesis: RTS + VEP rise + KTM shuttle end push weekday crossings onto RTS; the main beneficiaries are Singapore renters who can live in JB. Sections: three changes table, daily cost estimates, who RTS Station property is for (investor vs Singapore renter, example rent-vs-buy table clearly labelled as example), CTA to `/projects/ctc-skyone` and `/projects/aethera-residences`, 2-question FAQ with FAQPage JSON-LD.
+- Facts checked 2026-12-28: The Star (RTS fares RM9 / S$9, 5 min, 6am-midnight, 10,000 pphpd), LTA (Feb 2027 target), soyacincau (VEP S$35 to S$50 from 1 Jan 2027, free days and evening hours end, flat S$10 ERP without OBU), paultan.org and Bernama (shuttle ends six months after RTS; extension request undecided). Source names in plain text only; no external links.
+- Cover: `photos/jb-town/jb-street.jpg` (bright, already used on `/jb-town`) with a lighter per-article hero overlay.
+- Registered in `js/main.js`, `js/main-v3.98.js`, `articles.html` (card + directory), `jb-town.html` and `sitemap.xml`. Live check 2026-12-29: page loads with the new title, H1, cover, CTA links and FAQ.
+- Overlap watch: other RTS articles exist (`rts-link-testing-johor-bahru-property-2026`, `walk-to-ciq-vs-walk-to-rts-jb-condo`, `rts-vs-second-link-singaporean-lifestyle`); this one targets the fares/VEP/KTM "who benefits" angle. Recheck GSC queries in about 4 weeks.
+- Next action: request indexing for the new URL in GSC.
