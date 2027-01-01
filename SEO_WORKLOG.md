@@ -819,3 +819,9 @@ Sam approved publication on 7 October 2026. The article was added to the article
 - Shared rule in `articles/article-style.css` (version 4.52) shows any link in an article contact box as plain text, so an old-style button cannot come back. Rule noted in `SEO_STRATEGY.md`.
 - Checked all 78 articles at phone size: exactly one floating button each, visible and green, no square button left, each tap records one `whatsapp_click`.
 - **Measuring:** each article now has one WhatsApp button instead of two or three, so compare `whatsapp_click` before and after this date with care (Nov 2026 = 9, Dec 2026 = 15).
+
+## 2027-01-01 — Enquiry form accepts phone numbers from any country (Sam's direction)
+
+- The optional phone field in `js/enquiry.js` now has a country code list of all countries and territories beside it (English and Chinese names), with Singapore, Malaysia, China, Hong Kong, Taiwan and United States first. A number typed or auto-filled with its own `+` code is accepted as it is.
+- The email to Sam shows the full international number, and the country name when it is certain. No code is assumed: a number without a code asks the visitor to choose one or leave the phone empty.
+- Checked locally with formats from seven countries, empty and wrong numbers, Tab order, and the Chinese form (stand-in for sending).
