@@ -13,3 +13,6 @@
 
 /box-fight
   X-Robots-Tag: noindex, nofollow
+
+/ask-sam
+  X-Robots-Tag: noindex, nofollow

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Ask Sam a question | The JB Residence</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body style="background:#F7F5F1">
+<main style="max-width:560px;margin:0 auto;padding:40px 22px 200px">
+  <h1 style="font-family:'Cormorant Garamond',serif;color:#0A1B2E;font-size:2rem;margin-bottom:12px">Ask Sam a question</h1>
+  <p id="ask-status" style="font-size:1.05rem">The question form is loading. If it does not appear in a few seconds, please use WhatsApp instead: <a href="https://wa.me/601156348518" rel="noopener">chat with Sam</a>.</p>
+</main>
+<script>
+(function () {
+  var s = document.createElement('script');
+  s.src = '/js/enquiry.js?h=' + Date.now();
+  s.onload = function () { if (document.querySelector('.enq-open')) document.getElementById('ask-status').textContent = 'Tap the "Ask Sam a question" button to open the form.'; };
+  document.body.appendChild(s);
+})();
+</script>
+</body>
+</html>

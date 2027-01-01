@@ -789,3 +789,8 @@ Sam approved publication on 7 October 2026. The article was added to the article
 - The form now opens with Sam's photo, name and REN and one question box. Only after the visitor writes a question does it ask for a name and number, with the reason. Budget removed. Friendly first-person voice in English and Chinese.
 - Keep this principle for future forms and CTAs: question first, details second, never "leave your details".
 - Still hidden from visitors until Sam provides the Web3Forms key.
+
+## 2027-01-01 — Enquiry form on older phones, and a short test address
+
+- Sam still could not see the form on a phone. Cause not confirmed. Added support for older phone browsers without the built-in dialog, and a short address, `/ask-sam`, that opens the form directly (noindex, not linked, not in the sitemap).
+- While the key is missing, `/ask-sam` is preview only and sends nothing.
