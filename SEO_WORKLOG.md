@@ -755,3 +755,10 @@ Sam approved publication on 7 October 2026. The article was added to the article
 - Registered in `js/main.js`, `js/main-v3.98.js`, `articles.html` (card + directory), `jb-town.html` and `sitemap.xml`. Live check 2026-12-29: page loads with the new title, H1, cover, CTA links and FAQ.
 - Overlap watch: other RTS articles exist (`rts-link-testing-johor-bahru-property-2026`, `walk-to-ciq-vs-walk-to-rts-jb-condo`, `rts-vs-second-link-singaporean-lifestyle`); this one targets the fares/VEP/KTM "who benefits" angle. Recheck GSC queries in about 4 weeks.
 - Next action: request indexing for the new URL in GSC.
+
+## 2027-01-01 — Floating WhatsApp button on every article (Sam requested)
+
+- 53 of 78 articles had no floating WhatsApp button. Added the existing `.wa-float` button to those 53, so all 78 articles now have one.
+- Set one opening message format on all 78 floating buttons, following Sam's wording: "Hi Sam, I'm enquiring from The JB Residence website. I was reading about [article topic]." The four Chinese articles use a Chinese version. No fill-in blanks, so the reader can send it straight away.
+- Checked all 78 articles at 390×844: one button each, visible at the top and middle of the page, not covered, correct number in the link, and one `whatsapp_click` event per tap.
+- **Next action:** after going live, check a few live articles on a phone, then compare `whatsapp_click` with messages actually received after about 4 weeks.
