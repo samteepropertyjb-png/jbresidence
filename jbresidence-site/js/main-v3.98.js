@@ -1323,3 +1323,10 @@ async function getProjects() {
 }
 
 
+
+// Shared enquiry form and WhatsApp button for every page: edit js/enquiry.js only.
+(function () {
+  const s = document.createElement("script");
+  s.src = "/js/enquiry.js";
+  document.head.appendChild(s);
+})();

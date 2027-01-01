@@ -762,3 +762,13 @@ Sam approved publication on 7 October 2026. The article was added to the article
 - Set one opening message format on all 78 floating buttons, following Sam's wording: "Hi Sam, I'm enquiring from The JB Residence website. I was reading about [article topic]." The four Chinese articles use a Chinese version. No fill-in blanks, so the reader can send it straight away.
 - Checked all 78 articles at 390×844: one button each, visible at the top and middle of the page, not covered, correct number in the link, and one `whatsapp_click` event per tap.
 - **Next action:** after going live, check a few live articles on a phone, then compare `whatsapp_click` with messages actually received after about 4 weeks.
+
+## 2027-01-01 — Shared enquiry form and automatic WhatsApp button (prepared, waiting for Sam)
+
+- Sam wants one general form, without adding it page by page or to each new article.
+- Added `js/enquiry.js`, loaded by both `js/main.js` and `js/main-v3.98.js`. Every page using either file gets the form. **New articles need nothing extra, as long as they load one of these two files like all current articles.**
+- The same file adds the floating WhatsApp button to any page that has none, using the page's H1 in the message.
+- The form asks for name, phone and budget, and sends the page title and address with it. It stays hidden until `WEB3FORMS_KEY` is set. Preview: add `?enquiry-preview=1` to a page address; nothing is sent.
+- Not included: `/sam-tee` (own landing page and tracking), `404` and `box-fight`.
+- Checked 109 pages at 390×844: both buttons show once each and do not overlap. Sending was tested against a stand-in, not the real service.
+- **Next action:** Sam approves the form and gets a Web3Forms key for the inbox; then set the key, merge to `main`, send one real test enquiry and mark `enquiry_form_sent` as a key event in GA4.
