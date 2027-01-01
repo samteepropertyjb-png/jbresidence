@@ -153,6 +153,7 @@
       box.showModal();
     });
     box.addEventListener('click', e => { if (e.target === box) box.close(); });
+    if (preview) open.click(); // preview links show the form straight away
   }
 
   function start() {

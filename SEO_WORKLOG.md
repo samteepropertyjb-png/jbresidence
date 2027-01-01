@@ -772,3 +772,8 @@ Sam approved publication on 7 October 2026. The article was added to the article
 - Not included: `/sam-tee` (own landing page and tracking), `404` and `box-fight`.
 - Checked 109 pages at 390×844: both buttons show once each and do not overlap. Sending was tested against a stand-in, not the real service.
 - **Next action:** Sam approves the form and gets a Web3Forms key for the inbox; then set the key, merge to `main`, send one real test enquiry and mark `enquiry_form_sent` as a key event in GA4.
+
+## 2027-01-01 — Enquiry form preview fix
+
+- Sam could not see the form on the preview link. Possible cause: a browser keeping the older `main.js` under the same `?v=` number. Set `main.js` and `main-v3.98.js` to `?v=4.50` on all pages; `enquiry.js` is now refreshed hourly.
+- The preview link now opens the form straight away. Normal pages still hide it until the key is set.

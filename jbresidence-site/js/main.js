@@ -1628,6 +1628,6 @@ async function getProjects() {
 // Shared enquiry form and WhatsApp button for every page: edit js/enquiry.js only.
 (function () {
   const s = document.createElement("script");
-  s.src = "/js/enquiry.js";
+  s.src = "/js/enquiry.js?h=" + Math.floor(Date.now() / 3600000); // changes hourly, so edits reach returning visitors
   document.head.appendChild(s);
 })();
