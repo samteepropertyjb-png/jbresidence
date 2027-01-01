@@ -782,3 +782,10 @@ Sam approved publication on 7 October 2026. The article was added to the article
 
 - Sam said "Leave your details" does not feel like a proper enquiry. Changed the button to "Ask Sam a question" and the form to "Ask about JB property", with a question box first, then name, phone and optional budget. The Chinese version matches.
 - Still hidden from visitors. **Next action:** Sam confirms the wording and provides the Web3Forms key.
+
+## 2027-01-01 — Enquiry form: build the relationship first (Sam's direction)
+
+- Sam: visitors come with a question and should not be asked for details by a stranger; "we need to build relationship". This replaces the earlier draft wording.
+- The form now opens with Sam's photo, name and REN and one question box. Only after the visitor writes a question does it ask for a name and number, with the reason. Budget removed. Friendly first-person voice in English and Chinese.
+- Keep this principle for future forms and CTAs: question first, details second, never "leave your details".
+- Still hidden from visitors until Sam provides the Web3Forms key.
