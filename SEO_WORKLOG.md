@@ -777,3 +777,8 @@ Sam approved publication on 7 October 2026. The article was added to the article
 
 - Sam could not see the form on the preview link. Possible cause: a browser keeping the older `main.js` under the same `?v=` number. Set `main.js` and `main-v3.98.js` to `?v=4.50` on all pages; `enquiry.js` is now refreshed hourly.
 - The preview link now opens the form straight away. Normal pages still hide it until the key is set.
+
+## 2027-01-01 — Enquiry form wording (draft for Sam)
+
+- Sam said "Leave your details" does not feel like a proper enquiry. Changed the button to "Ask Sam a question" and the form to "Ask about JB property", with a question box first, then name, phone and optional budget. The Chinese version matches.
+- Still hidden from visitors. **Next action:** Sam confirms the wording and provides the Web3Forms key.

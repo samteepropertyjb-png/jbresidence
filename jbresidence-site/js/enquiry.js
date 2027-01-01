@@ -27,26 +27,28 @@
 
   const TEXT = {
     en: {
-      open: 'Leave your details', title: 'Prefer not to use WhatsApp?',
-      intro: 'Leave your name and number, and I will get back to you.',
-      name: 'Name', phone: 'Phone number (with country code)', budget: 'Budget',
+      open: 'Ask Sam a question', title: 'Ask about JB property',
+      intro: 'Tell me what you want to know, and I will reply to you personally.',
+      question: 'What would you like to know?', example: 'For example: Can a foreigner buy this project? What is the price now?',
+      name: 'Name', phone: 'Phone number (with country code)', budget: 'Budget (optional)',
       budgets: ['Not sure yet', 'Below RM500,000', 'RM500,000 to RM1 million', 'RM1 million to RM1.5 million', 'RM1.5 million to RM2 million', 'Above RM2 million'],
-      send: 'Send my details', sending: 'Sending...', close: 'Close',
+      send: 'Send enquiry', sending: 'Sending...', close: 'Close',
       privacy: 'I will only use your details to reply to your enquiry.',
       badPhone: 'Please enter a full phone number, for example +65 9123 4567.',
-      ok: 'Thank you. I have received your details and will contact you soon.',
+      ok: 'Thank you. I have received your enquiry and will reply to you soon.',
       preview: 'This is a preview, so nothing was sent.',
       fail: 'Sorry, that did not send. Please try again, or use the green WhatsApp button.'
     },
     zh: {
-      open: '留下联系方式', title: '不方便用 WhatsApp？',
-      intro: '留下姓名和电话，我会联系您。',
-      name: '姓名', phone: '电话号码（请加国家区号）', budget: '预算',
+      open: '向 Sam 提问', title: '咨询新山房产',
+      intro: '告诉我您想了解什么，我会亲自回复您。',
+      question: '您想了解什么？', example: '例如：外国人可以买这个项目吗？现在价格多少？',
+      name: '姓名', phone: '电话号码（请加国家区号）', budget: '预算（可不填）',
       budgets: ['还不确定', 'RM50万以下', 'RM50万至RM100万', 'RM100万至RM150万', 'RM150万至RM200万', 'RM200万以上'],
-      send: '提交', sending: '提交中...', close: '关闭',
+      send: '发送咨询', sending: '提交中...', close: '关闭',
       privacy: '您的资料只用于回复这次咨询。',
       badPhone: '请输入完整的电话号码，例如 +65 9123 4567。',
-      ok: '谢谢，我已收到您的资料，会尽快联系您。',
+      ok: '谢谢，我已收到您的咨询，会尽快回复您。',
       preview: '这是预览，资料没有发送。',
       fail: '抱歉，提交失败。请再试一次，或点击绿色 WhatsApp 按钮。'
     }
@@ -75,7 +77,8 @@
   .enq-box h2{margin:0 40px 6px 0;font:600 1.6rem/1.2 'Cormorant Garamond',serif;color:#0A1B2E}
   .enq-box p{margin:0 0 14px;color:#5C5B57}
   .enq-box label{display:block;margin:0 0 14px;font-weight:600;color:#0A1B2E}
-  .enq-box input,.enq-box select{display:block;width:100%;box-sizing:border-box;min-height:48px;margin-top:5px;padding:0 12px;border:1px solid #8a8984;border-radius:6px;background:#fff;color:#1C1C1A;font:400 16px 'Jost',sans-serif}
+  .enq-box input,.enq-box select,.enq-box textarea{display:block;width:100%;box-sizing:border-box;min-height:48px;margin-top:5px;padding:0 12px;border:1px solid #8a8984;border-radius:6px;background:#fff;color:#1C1C1A;font:400 16px 'Jost',sans-serif}
+  .enq-box textarea{min-height:92px;padding:10px 12px;resize:vertical}
   .enq-box :focus-visible,.enq-open:focus-visible{outline:3px solid #C9933A;outline-offset:2px}
   .enq-send{width:100%;min-height:50px;border:0;border-radius:6px;background:#0A1B2E;color:#fff;font:600 16px 'Jost',sans-serif;cursor:pointer}
   .enq-send[disabled]{opacity:.6}
@@ -109,6 +112,7 @@
         <h2 id="enq-title">${t.title}</h2>
         <p>${t.intro}</p>
         <form>
+          <label>${t.question}<textarea name="question" rows="3" maxlength="1000" placeholder="${t.example}" required></textarea></label>
           <label>${t.name}<input name="name" autocomplete="name" maxlength="80" required></label>
           <label>${t.phone}<input name="phone" type="tel" autocomplete="tel" maxlength="30" placeholder="+65 / +60" required></label>
           <label>${t.budget}<select name="budget">${t.budgets.map(b => `<option>${b}</option>`).join('')}</select></label>
@@ -137,7 +141,7 @@
               access_key: WEB3FORMS_KEY,
               subject: `Website enquiry: ${pageName()}`,
               from_name: 'The JB Residence website',
-              name: v.get('name'), phone: v.get('phone'), budget: v.get('budget'),
+              question: v.get('question'), name: v.get('name'), phone: v.get('phone'), budget: v.get('budget'),
               article: pageName(), page: location.origin + location.pathname
             })
           });
