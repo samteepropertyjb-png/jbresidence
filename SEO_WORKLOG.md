@@ -799,3 +799,9 @@ Sam approved publication on 7 October 2026. The article was added to the article
 
 - Sam: people willing to give a phone number will WhatsApp directly, so the form is for those who prefer email. Step two now asks for name and email, with phone optional, in English and Chinese.
 - The visitor's email is passed as the reply-to address. Still hidden from visitors until the Web3Forms key is set.
+
+## 2027-01-01 — Enquiry form switched on (Sam approved)
+
+- Sam provided the Web3Forms access key (public by design). The form now shows on all 109 pages that load the shared file, and opens only when a visitor taps "Ask Sam a question". `/ask-sam` opens it straight away and now sends real enquiries.
+- Checked with a stand-in for sending; no real enquiry has been sent yet.
+- **Next action:** Sam sends one test enquiry, checks Inbox and Spam, and checks that Reply goes to the visitor. Then mark `enquiry_form_sent` as a key event in GA4.

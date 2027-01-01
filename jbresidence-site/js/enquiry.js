@@ -3,16 +3,15 @@
 // Loaded by js/main.js and js/main-v3.98.js, so a new page or
 // article needs nothing extra. Change the form here only.
 //
-// The form stays hidden until WEB3FORMS_KEY is filled in.
-// To preview it before that, add ?enquiry-preview=1 to any page
-// address, or open /ask-sam. In preview nothing is sent.
+// The form shows only while WEB3FORMS_KEY is filled in. Clear it to
+// hide the form everywhere. /ask-sam opens the form straight away.
 // The key is made to be public (it can only send to Sam's inbox).
 // ============================================================
 (function () {
   if (window.__jbEnquiry) return;
   window.__jbEnquiry = true;
 
-  const WEB3FORMS_KEY = '';
+  const WEB3FORMS_KEY = '00f2a1df-6fd0-4517-9cbe-169cb30da958';
   const WHATSAPP = '601156348518';
   const ON_ASK_PAGE = /^\/ask-sam(\.html|\/)?$/.test(location.pathname); // short address for testing
   const ICON = '<svg viewBox="0 0 32 32" fill="white" aria-hidden="true"><path d="M16.001 3C9.108 3 3.5 8.609 3.5 15.502c0 2.61.788 5.038 2.131 7.066L4 29l6.61-1.598a12.39 12.39 0 0 0 5.39 1.245h.001c6.892 0 12.499-5.609 12.499-12.502C28.5 9.252 22.892 3 16.001 3zm0 22.7h-.001a10.18 10.18 0 0 1-5.196-1.43l-.373-.222-3.892.942.97-3.83-.243-.394a10.16 10.16 0 0 1-1.567-5.464c0-5.628 4.587-10.205 10.305-10.205 2.752 0 5.34 1.073 7.286 3.021a10.235 10.235 0 0 1 3.014 7.287c0 5.627-4.692 10.295-10.303 10.295zm5.633-7.713c-.309-.155-1.827-.901-2.11-1.005-.282-.103-.488-.155-.694.155-.205.31-.797 1.005-.977 1.211-.18.206-.36.232-.668.078-.309-.155-1.302-.48-2.481-1.532-.917-.817-1.536-1.826-1.716-2.134-.18-.31-.02-.477.16-.633.155-.155.36-.41.539-.617.18-.206.232-.36.36-.6.13-.232.065-.438-.04-.617-.103-.18-.694-1.677-.952-2.296-.258-.617-.523-.51-.719-.52-.18-.012-.388-.012-.594-.012-.205 0-.539.077-.822.387-.283.31-1.077 1.057-1.077 2.58s1.103 2.992 1.257 3.198c.155.206 2.146 3.278 5.2 4.466 3.054 1.188 3.054.793 3.606.742.553-.052 1.827-.747 2.084-1.468.257-.72.257-1.338.18-1.468-.077-.13-.283-.206-.591-.36z"/></svg>';
@@ -185,7 +184,7 @@
               access_key: WEB3FORMS_KEY,
               subject: `Website enquiry: ${pageName()}`,
               from_name: 'The JB Residence website',
-              question: v.get('question'), name: v.get('name'), email: v.get('email'), replyto: v.get('email'), phone: phone || 'Not given',
+              message: v.get('question'), name: v.get('name'), email: v.get('email'), replyto: v.get('email'), phone: phone || 'Not given',
               article: pageName(), page: location.origin + location.pathname
             })
           });
