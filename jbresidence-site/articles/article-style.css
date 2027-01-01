@@ -208,9 +208,13 @@ body {
 .art-wrap th { background: #e8f4fa; color: var(--navy); font-weight: 700; }
 .art-wrap tr:last-child td { border-bottom: 0; }
 .soft-cta { margin-top: 52px; padding: 30px; background: #0A1B2E; border-radius: 8px; color: #fff; }
-.art-wrap .soft-cta h2 { color: #fff; margin-top: 0; }
+.art-wrap .soft-cta h2 { color: #fff; margin-top: 0; padding-top: 0; border-top: 0; }
 .art-wrap .soft-cta p { color: rgba(255,255,255,.88); }
 .soft-cta a { display: inline-block; margin-top: 4px; padding: 12px 18px; background: #C9933A; color: #fff; border-radius: 4px; font-size: .85rem; font-weight: 700; text-decoration: none; }
+/* Links inside a sentence stay as readable text links; only the action looks like a button. */
+.art-wrap .soft-cta p a { display: inline; margin: 0; padding: 0; background: none; border-radius: 0; color: #F0CF93 !important; font-size: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.art-wrap .soft-cta p a:hover { color: #fff !important; }
+.soft-cta a[href*="wa.me"] { background: #25D366; color: #0A1B2E; padding: 14px 22px; border-radius: 6px; font-size: 1rem; }
 
 /* Lead paragraph */
 .art-lead {
@@ -455,6 +459,18 @@ footer {
 .f-col a, .f-col p { display: block; font-size: 13px; color: rgba(255,255,255,0.6); text-decoration: none; margin-bottom: 9px; transition: color 0.2s; }
 .f-col a:hover { color: #AED6F1; }
 .f-bottom { padding-top: 24px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 12px; }
+
+/* Same footer with the site-wide class names (used by many articles) */
+.footer .wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+.footer-top { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 36px; padding-bottom: 36px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.footer-brand { font-family: var(--font-display); font-size: 20px; color: #fff; }
+.footer-brand span { color: var(--gold); }
+.footer-tagline { font-size: 13px; margin-top: 8px; max-width: 260px; }
+.footer-cols { display: flex; flex-wrap: wrap; gap: 28px 48px; }
+.footer-col h4, .footer-col-head { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #fff; margin-bottom: 14px; }
+.footer-col a, .footer-col p { display: block; font-size: 13px; color: rgba(255,255,255,0.75); text-decoration: none; margin-bottom: 9px; }
+.footer-col a:hover { color: #AED6F1; }
+.footer-bottom { padding-top: 24px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 12px; }
 
 /* WhatsApp float */
 .wa-float {

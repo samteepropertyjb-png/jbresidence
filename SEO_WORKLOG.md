@@ -805,3 +805,10 @@ Sam approved publication on 7 October 2026. The article was added to the article
 - Sam provided the Web3Forms access key (public by design). The form now shows on all 109 pages that load the shared file, and opens only when a visitor taps "Ask Sam a question". `/ask-sam` opens it straight away and now sends real enquiries.
 - Checked with a stand-in for sending; no real enquiry has been sent yet.
 - **Next action:** Sam sends one test enquiry, checks Inbox and Spam, and checks that Reply goes to the visitor. Then mark `enquiry_form_sent` as a key event in GA4.
+
+## 2027-01-01 — Readable contact boxes and footers, and an easier form (Sam's feedback)
+
+- Contact boxes at the end of 9 articles (`.soft-cta`): links inside a sentence were styled as gold buttons with gold text and could not be read (seen on the Singaporean retirement guide). They are now plain underlined links, and only the WhatsApp action is a button, in WhatsApp green. Changed once in `articles/article-style.css`.
+- Article footers that use the `.footer-col` class names had no styling in the article stylesheet, so links showed dark blue on navy. Added the matching footer styles. Stylesheet version set to 4.51 on all pages that load it, so returning visitors get the new look.
+- `js/enquiry.js`: dragging to highlight text no longer closes the form; text is kept if the form is closed and reopened on the same page; Tab moves question, name, email, phone, Send; name, email and phone boxes stay enabled so browsers can offer auto-fill.
+- Checked locally with a real mouse drag, keyboard only, close and reopen, and failed and successful sending (stand-in, no real enquiry sent).

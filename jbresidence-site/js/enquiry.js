@@ -124,12 +124,17 @@
     label();
     new MutationObserver(label).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 
+    let shownFor = '';
     open.addEventListener('click', () => {
-      const t = TEXT[isZh() ? 'zh' : 'en'];
+      const lang = isZh() ? 'zh' : 'en';
+      const t = TEXT[lang];
+      // Closing keeps what the visitor typed: reopen the same form.
+      if (shownFor === lang) { box.showModal(); return; }
+      shownFor = lang;
       box.innerHTML = `
         <div class="enq-who"><img src="/sam-avatar.jpg" alt="" width="52" height="52"><div><strong>Sam Tee</strong><span>${t.role}</span></div></div>
         <button type="button" class="enq-x" aria-label="${t.close}">&times;</button>
-        <form>
+        <form autocomplete="on">
           <div data-step="1">
             <h2 id="enq-title" tabindex="-1" autofocus>${t.title}</h2>
             <p>${t.intro}</p>
@@ -141,9 +146,9 @@
             <p>${t.why}</p>
             <blockquote class="enq-q"></blockquote>
             <button type="button" class="enq-back">${t.back}</button>
-            <label>${t.name}<input name="name" autocomplete="name" maxlength="80" required disabled></label>
-            <label>${t.email}<input name="email" type="email" autocomplete="email" maxlength="120" required disabled></label>
-            <label>${t.phone}<input name="phone" type="tel" autocomplete="tel" maxlength="30" placeholder="+65 / +60" disabled></label>
+            <label>${t.name}<input id="enq-name" name="name" type="text" autocomplete="name" maxlength="80" required></label>
+            <label>${t.email}<input id="enq-email" name="email" type="email" autocomplete="email" maxlength="120" required></label>
+            <label>${t.phone}<input id="enq-phone" name="phone" type="tel" autocomplete="tel" maxlength="30" placeholder="+65 / +60"></label>
             <button class="enq-send">${t.send}</button>
           </div>
           <input class="enq-hp" type="checkbox" name="botcheck" tabindex="-1" aria-hidden="true">
@@ -154,14 +159,16 @@
       const steps = box.querySelectorAll('[data-step]');
       const btn = steps[1].querySelector('.enq-send');
       let step = 1;
+      form.noValidate = true;
       const show = n => {
         step = n;
         steps.forEach((el, i) => { el.hidden = i !== n - 1; });
-        // Hidden required fields would block the first step, so switch them off.
-        steps[1].querySelectorAll('input').forEach(i => { i.disabled = n === 1; });
+        // Let step one pass while the step two boxes are still empty. They stay
+        // enabled, so browsers can offer to fill in name, email and phone.
+        form.noValidate = n === 1;
         box.querySelector('.enq-q').textContent = form.elements.question.value.trim();
         msg.textContent = '';
-        steps[n - 1].querySelector('h2').focus();
+        steps[n - 1].querySelector(n === 1 ? 'textarea' : 'input').focus();
       };
       box.querySelector('.enq-x').addEventListener('click', () => box.close());
       box.querySelector('.enq-back').addEventListener('click', () => show(1));
@@ -174,7 +181,7 @@
         if (v.get('botcheck')) return;
         const phone = String(v.get('phone')).trim();
         if (phone && phone.replace(/\D/g, '').length < 8) { msg.textContent = t.badPhone; form.elements.phone.focus(); return; }
-        if (preview) { form.innerHTML = `<p class="enq-msg" role="status">${t.ok}</p><p class="enq-note">${t.preview}</p>`; return; }
+        if (preview) { shownFor = ''; form.innerHTML = `<p class="enq-msg" role="status">${t.ok}</p><p class="enq-note">${t.preview}</p>`; return; }
         btn.disabled = true; btn.textContent = t.sending; msg.textContent = '';
         try {
           const r = await fetch('https://api.web3forms.com/submit', {
@@ -190,7 +197,7 @@
           });
           const j = await r.json();
           if (!r.ok || !j.success) throw new Error('not sent');
-          form.innerHTML = `<p class="enq-msg" role="status">${t.ok}</p>`;
+          shownFor = ''; form.innerHTML = `<p class="enq-msg" role="status">${t.ok}</p>`;
           window.dataLayer = window.dataLayer || [];
           (function () { window.dataLayer.push(arguments); })('event', 'enquiry_form_sent', { send_to: 'G-326ZP9VNEX' });
         } catch (err) {
@@ -199,7 +206,15 @@
       });
       box.showModal();
     });
-    box.addEventListener('click', e => { if (e.target === box) box.close(); });
+    // Close on a real click on the dark background only. Dragging to highlight
+    // text and letting go outside the window must not close it.
+    const outside = e => {
+      const r = box.getBoundingClientRect();
+      return e.target === box && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom);
+    };
+    let pressedOutside = false;
+    box.addEventListener('mousedown', e => { pressedOutside = outside(e); });
+    box.addEventListener('click', e => { if (pressedOutside && outside(e)) box.close(); pressedOutside = false; });
     if (preview || ON_ASK_PAGE) open.click(); // show the form straight away
   }
 
