@@ -214,7 +214,6 @@ body {
 /* Links inside a sentence stay as readable text links; only the action looks like a button. */
 .art-wrap .soft-cta p a { display: inline; margin: 0; padding: 0; background: none; border-radius: 0; color: #F0CF93 !important; font-size: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .art-wrap .soft-cta p a:hover { color: #fff !important; }
-.soft-cta a[href*="wa.me"] { background: #25D366; color: #0A1B2E; padding: 14px 22px; border-radius: 6px; font-size: 1rem; }
 
 /* Lead paragraph */
 .art-lead {
@@ -705,3 +704,20 @@ footer {
 @media (max-width: 760px) {
   .translate-bar-btn { min-height: 40px; display: inline-flex; align-items: center; }
 }
+
+/* ============================================
+   CONTACT BOXES (Sam's rule, 2027-01-01)
+   No buttons in article contact boxes: the floating WhatsApp button does that
+   job. Any link in a box, old or new, shows as plain readable text.
+   !important beats the button colours typed into older pages.
+   ============================================ */
+.inline-project-cta a, .author-box-links a, .art-cta a, .art-cta-btn, .art-wrap .soft-cta > a,
+section a[style*="background:#C9933A"], section a[style*="background:#0A1B2E"],
+:is(main, section) a[href*="wa.me/"]:not(.wa-float, nav a, footer a, dialog a) {
+  display: inline-block !important; margin-top: 0; padding: 6px 0 !important; background: none !important; border: 0 !important;
+  color: var(--navy) !important; font-size: 1rem; font-weight: 600 !important; letter-spacing: 0 !important; text-transform: none; text-align: inherit;
+  text-decoration: underline !important; text-underline-offset: 4px;
+}
+.art-cta a, .art-cta a.art-cta-btn, .art-wrap .soft-cta a { color: #F0CF93 !important; }
+.cta-say { margin: 0; font-family: var(--font-body); font-size: 1rem; font-weight: 600; line-height: 1.6; color: var(--navy); }
+.art-wrap .soft-cta .cta-say, .art-cta .cta-say { margin: 14px 0 0; font-size: 1rem; color: #fff; }

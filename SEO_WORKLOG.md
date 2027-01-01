@@ -812,3 +812,10 @@ Sam approved publication on 7 October 2026. The article was added to the article
 - Article footers that use the `.footer-col` class names had no styling in the article stylesheet, so links showed dark blue on navy. Added the matching footer styles. Stylesheet version set to 4.51 on all pages that load it, so returning visitors get the new look.
 - `js/enquiry.js`: dragging to highlight text no longer closes the form; text is kept if the form is closed and reopened on the same page; Tab moves question, name, email, phone, Send; name, email and phone boxes stay enabled so browsers can offer auto-fill.
 - Checked locally with a real mouse drag, keyboard only, close and reopen, and failed and successful sending (stand-in, no real enquiry sent).
+
+## 2027-01-01 — Square WhatsApp buttons removed from all articles (Sam's direction)
+
+- Sam: the square buttons at the bottom of articles duplicate the floating WhatsApp button. Removed all 65 contact-box buttons (3 of them went to Facebook or `/sam-tee`) and the "WhatsApp Sam" button in 78 author boxes, English and Chinese. Each box keeps its text and now ends with a plain line pointing to the green button. Project links in boxes are plain underlined links.
+- Shared rule in `articles/article-style.css` (version 4.52) shows any link in an article contact box as plain text, so an old-style button cannot come back. Rule noted in `SEO_STRATEGY.md`.
+- Checked all 78 articles at phone size: exactly one floating button each, visible and green, no square button left, each tap records one `whatsapp_click`.
+- **Measuring:** each article now has one WhatsApp button instead of two or three, so compare `whatsapp_click` before and after this date with care (Nov 2026 = 9, Dec 2026 = 15).

@@ -24,6 +24,7 @@ SEO/GEO Article -> Organic/AI traffic -> CTA -> Project Page -> WhatsApp -> Enqu
 - **Priority clients:** China/foreign buyers and Singapore-based buyers. English content is enough for these buyers.
 - **Main question clients ask:** price and value. Lead key pages with a clear price-and-value answer.
 - **Preferred next step:** WhatsApp. Every WhatsApp link should carry a short, warm, page-specific opening message.
+- **Article contact boxes (Sam's rule, 2027-01-01):** no WhatsApp buttons inside articles or author boxes; the floating WhatsApp button (added to every page by `js/enquiry.js`) does that job and carries the article topic. End a contact box with a plain line, `<p class="cta-say">…</p>`, that points to the green button. Other links in the box are plain text.
 - **New launches Sam can sell:** only the projects listed on the Projects tab (`/projects`). Ascent Park and Riveria Garden Wawari are the main landed new launches; Forest City units are the main foreign-buyer product. Check the current Projects tab before promoting any project.
 - **Eco Botanic and Horizon Hills:** core landed focus areas, but Sam sells **subsale only** there (developers use their own agencies for new phases). Content for these areas should lead to subsale advice, price guidance and "tell me your budget" WhatsApp invitations, not new-launch sales.
 - **East Ledang:** low priority. Keep existing ranking content; do not invest in new East Ledang content.
