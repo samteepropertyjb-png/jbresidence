@@ -32,10 +32,10 @@
       intro: 'Buying a home is a big decision, so ask me anything. No question is too small.',
       question: 'Your question', example: 'For example: Can a foreigner buy this project? What is the price now?',
       next: 'Next', back: 'Change question',
-      title2: 'Thanks for asking. Who am I speaking to?', why: 'I only need your name and number so I can reply to you myself.',
-      name: 'Your name', phone: 'Phone number (with country code)',
+      title2: 'Thanks for asking. Who am I speaking to?', why: 'I only need your name and email so I can reply to you myself.',
+      name: 'Your name', email: 'Your email', phone: 'Phone number (optional)',
       send: 'Send my question', sending: 'Sending...', close: 'Close',
-      badPhone: 'Please enter a full phone number, for example +65 9123 4567.',
+      badPhone: 'Please enter a full phone number, for example +65 9123 4567, or leave it empty.',
       ok: 'Thank you. I have your question and will reply to you myself.',
       preview: 'This is a preview, so nothing was sent.',
       fail: 'Sorry, that did not send. Please try again, or use the green WhatsApp button.'
@@ -45,10 +45,10 @@
       intro: '买房是大事，有什么想问的都可以问我，小问题也没关系。',
       question: '您的问题', example: '例如：外国人可以买这个项目吗？现在价格多少？',
       next: '下一步', back: '修改问题',
-      title2: '谢谢您的提问，请问怎么称呼您？', why: '留个姓名和电话，只为了让我亲自回复您。',
-      name: '您的姓名', phone: '电话号码（请加国家区号）',
+      title2: '谢谢您的提问，请问怎么称呼您？', why: '留个姓名和邮箱，只为了让我亲自回复您。',
+      name: '您的姓名', email: '您的邮箱', phone: '电话号码（可不填）',
       send: '发送问题', sending: '发送中...', close: '关闭',
-      badPhone: '请输入完整的电话号码，例如 +65 9123 4567。',
+      badPhone: '请输入完整的电话号码，例如 +65 9123 4567，或者留空。',
       ok: '谢谢您，我已收到您的问题，会亲自回复您。',
       preview: '这是预览，问题没有发送。',
       fail: '抱歉，发送失败。请再试一次，或点击绿色 WhatsApp 按钮。'
@@ -143,7 +143,8 @@
             <blockquote class="enq-q"></blockquote>
             <button type="button" class="enq-back">${t.back}</button>
             <label>${t.name}<input name="name" autocomplete="name" maxlength="80" required disabled></label>
-            <label>${t.phone}<input name="phone" type="tel" autocomplete="tel" maxlength="30" placeholder="+65 / +60" required disabled></label>
+            <label>${t.email}<input name="email" type="email" autocomplete="email" maxlength="120" required disabled></label>
+            <label>${t.phone}<input name="phone" type="tel" autocomplete="tel" maxlength="30" placeholder="+65 / +60" disabled></label>
             <button class="enq-send">${t.send}</button>
           </div>
           <input class="enq-hp" type="checkbox" name="botcheck" tabindex="-1" aria-hidden="true">
@@ -172,7 +173,8 @@
         if (step === 1) { show(2); return; }
         const v = new FormData(form);
         if (v.get('botcheck')) return;
-        if (String(v.get('phone')).replace(/\D/g, '').length < 8) { msg.textContent = t.badPhone; form.elements.phone.focus(); return; }
+        const phone = String(v.get('phone')).trim();
+        if (phone && phone.replace(/\D/g, '').length < 8) { msg.textContent = t.badPhone; form.elements.phone.focus(); return; }
         if (preview) { form.innerHTML = `<p class="enq-msg" role="status">${t.ok}</p><p class="enq-note">${t.preview}</p>`; return; }
         btn.disabled = true; btn.textContent = t.sending; msg.textContent = '';
         try {
@@ -183,7 +185,7 @@
               access_key: WEB3FORMS_KEY,
               subject: `Website enquiry: ${pageName()}`,
               from_name: 'The JB Residence website',
-              question: v.get('question'), name: v.get('name'), phone: v.get('phone'),
+              question: v.get('question'), name: v.get('name'), email: v.get('email'), replyto: v.get('email'), phone: phone || 'Not given',
               article: pageName(), page: location.origin + location.pathname
             })
           });

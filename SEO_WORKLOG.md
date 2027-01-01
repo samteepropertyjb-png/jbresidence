@@ -794,3 +794,8 @@ Sam approved publication on 7 October 2026. The article was added to the article
 
 - Sam still could not see the form on a phone. Cause not confirmed. Added support for older phone browsers without the built-in dialog, and a short address, `/ask-sam`, that opens the form directly (noindex, not linked, not in the sitemap).
 - While the key is missing, `/ask-sam` is preview only and sends nothing.
+
+## 2027-01-01 — Enquiry form asks for email, phone optional (Sam's direction)
+
+- Sam: people willing to give a phone number will WhatsApp directly, so the form is for those who prefer email. Step two now asks for name and email, with phone optional, in English and Chinese.
+- The visitor's email is passed as the reply-to address. Still hidden from visitors until the Web3Forms key is set.
